@@ -76,8 +76,8 @@ const breathingProtocols = [
       'Six breaths a minute, 5 minutes.',
     ),
     instructions: Bilingual(
-      "Inspirez par le nez pendant que le cercle grandit, expirez pendant qu'il rétrécit. Ne forcez pas. Si le rythme vous gêne, respirez un peu plus vite. L'important est de ralentir.",
-      'Breathe in through your nose while the circle grows, breathe out while it shrinks. Do not force it. If the pace is uncomfortable, go a little faster. What counts is slowing down.',
+      "Inspirez par le nez quand le cercle grandit ou que la courbe monte, expirez quand ils redescendent. Ne forcez pas. Si le rythme vous gêne, respirez un peu plus vite. L'important est de ralentir.",
+      'Breathe in through your nose while the circle grows or the wave rises, breathe out while they come back down. Do not force it. If the pace is uncomfortable, go a little faster. What counts is slowing down.',
     ),
     phases: [
       BreathPhase(BreathKind.inhale, 5),
@@ -94,8 +94,8 @@ const breathingProtocols = [
       'Double inhale, long exhale, 5 minutes.',
     ),
     instructions: Bilingual(
-      "Inspirez par le nez, puis prenez une seconde inspiration courte pour remplir complètement les poumons. Expirez ensuite lentement par la bouche, jusqu'au bout. Le cercle donne un rythme indicatif. Gardez une expiration plus longue que l'inspiration.",
-      'Breathe in through your nose, then take a second short breath in to fill your lungs completely. Then breathe out slowly through your mouth, all the way. The circle gives a suggested pace. Keep the exhale longer than the inhale.',
+      "Inspirez par le nez, puis prenez une seconde inspiration courte pour remplir complètement les poumons. Expirez ensuite lentement par la bouche, jusqu'au bout. Le cercle ou la courbe donne un rythme indicatif. Gardez une expiration plus longue que l'inspiration.",
+      'Breathe in through your nose, then take a second short breath in to fill your lungs completely. Then breathe out slowly through your mouth, all the way. The circle or the wave gives a suggested pace. Keep the exhale longer than the inhale.',
     ),
     phases: [
       BreathPhase(BreathKind.inhale, 3),

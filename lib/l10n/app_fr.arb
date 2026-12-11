@@ -67,6 +67,8 @@
   "breatheIn": "Inspirez",
   "breatheInAgain": "Encore un peu",
   "breatheOut": "Expirez lentement",
+  "breathingViewCircle": "Cercle",
+  "breathingViewWave": "Courbe",
   "timeLeft": "Reste {time}",
   "@timeLeft": {
     "placeholders": {

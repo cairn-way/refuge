@@ -30,6 +30,8 @@
   "breatheIn": "Breathe in",
   "breatheInAgain": "A little more",
   "breatheOut": "Breathe out slowly",
+  "breathingViewCircle": "Circle",
+  "breathingViewWave": "Wave",
   "timeLeft": "{time} left",
   "finishNow": "Stop",
   "measureIntro": "Validated questionnaires used by doctors. The PHQ-9 and GAD-7 track mood and anxiety over the last two weeks, so there is no point filling them in more often. The AQ-10 helps decide whether to ask for an autism assessment, and you only take it once.",

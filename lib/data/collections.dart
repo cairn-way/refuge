@@ -150,6 +150,15 @@ const reminders = SettingDocument(
   ReminderSettings(),
 );
 
+const breathingPreferences = SettingDocument(
+  'breathing_preferences',
+  BreathingPreferences.fromJson,
+  _breathingPreferencesJson,
+  BreathingPreferences(),
+);
+
+Map<String, Object?> _breathingPreferencesJson(BreathingPreferences p) =>
+    p.toJson();
 Map<String, Object?> _crisisPlanJson(CrisisPlan plan) => plan.toJson();
 Map<String, Object?> _remindersJson(ReminderSettings s) => s.toJson();
 
@@ -166,4 +175,8 @@ final List<EntryCollection> entryCollections = [
   exposureAttempts,
 ];
 
-const List<SettingDocument> settingDocuments = [crisisPlan, reminders];
+const List<SettingDocument> settingDocuments = [
+  crisisPlan,
+  reminders,
+  breathingPreferences,
+];

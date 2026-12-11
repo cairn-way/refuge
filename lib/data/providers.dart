@@ -67,6 +67,12 @@ final reminderSettingsProvider =
       () => SettingNotifier(c.reminders),
     );
 
+final breathingPreferencesProvider =
+    AsyncNotifierProvider<
+      SettingNotifier<BreathingPreferences>,
+      BreathingPreferences
+    >(() => SettingNotifier(c.breathingPreferences));
+
 void invalidateStoredData(WidgetRef ref) {
   for (final provider in [
     breathingSessionsProvider,
@@ -81,6 +87,7 @@ void invalidateStoredData(WidgetRef ref) {
     exposureAttemptsProvider,
     crisisPlanProvider,
     reminderSettingsProvider,
+    breathingPreferencesProvider,
   ]) {
     ref.invalidate(provider);
   }

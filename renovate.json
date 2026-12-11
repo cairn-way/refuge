@@ -40,6 +40,18 @@
       "matchPackageNames": ["drift", "drift_dev", "sqlite3"],
       "groupName": "drift and sqlite3",
       "automerge": false
+    },
+    {
+      "description": "Provided by the Flutter SDK, not published to any Maven repository.",
+      "matchPackageNames": ["dev.flutter.flutter-plugin-loader"],
+      "enabled": false
+    },
+    {
+      "description": "The Linux bundle is built on Ubuntu 24.04 so that its glibc stays older than the one in the Flatpak runtime.",
+      "matchDatasources": ["github-runners"],
+      "matchPackageNames": ["ubuntu"],
+      "matchCurrentValue": "24.04",
+      "enabled": false
     }
   ]
 }

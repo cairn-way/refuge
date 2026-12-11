@@ -88,7 +88,10 @@ void main() {
     expect(find.text('Breathe in'), findsOneWidget);
     final screenCenter =
         tester.view.physicalSize.width / tester.view.devicePixelRatio / 2;
-    expect(tester.getCenter(find.text('Breathe in')).dx, screenCenter);
+    expect(
+      tester.getCenter(find.text('Breathe in')).dx,
+      moreOrLessEquals(screenCenter),
+    );
     expect(
       tester
           .getCenter(
@@ -99,11 +102,38 @@ void main() {
             ),
           )
           .dx,
-      screenCenter,
+      moreOrLessEquals(screenCenter),
     );
     await tester.tap(find.text('Stop'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Session finished'), findsOneWidget);
+  });
+
+  testWidgets('the breathing guide switches to a wave and remembers it', (
+    tester,
+  ) async {
+    final db = testDatabase();
+    final circle = find.byWidgetPredicate(
+      (w) =>
+          w is Container &&
+          (w.decoration as BoxDecoration?)?.shape == BoxShape.circle,
+    );
+    await tester.pumpWidget(testApp(db, locale: const Locale('en')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Start').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(circle, findsOneWidget);
+
+    await tester.tap(find.text('Wave'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(circle, findsNothing);
+    expect(find.text('Breathe in'), findsOneWidget);
+    expect(await db.setting('breathing_preferences'), '{"view":"wave"}');
+
+    await tester.tap(find.text('Stop'));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('progressive relaxation alternates tensing and releasing', (

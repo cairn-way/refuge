@@ -263,6 +263,23 @@ class CrisisEntry implements Entry {
   };
 }
 
+enum BreathingView { circle, wave }
+
+class BreathingPreferences {
+  const BreathingPreferences({this.view = BreathingView.circle});
+
+  factory BreathingPreferences.fromJson(Map<String, Object?> json) =>
+      BreathingPreferences(
+        view:
+            BreathingView.values.asNameMap()[json['view']] ??
+            BreathingView.circle,
+      );
+
+  final BreathingView view;
+
+  Map<String, Object?> toJson() => {'view': view.name};
+}
+
 class CrisisPlan {
   const CrisisPlan({
     this.warningSigns = '',

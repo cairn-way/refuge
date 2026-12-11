@@ -1,13 +1,16 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/content/breathing.dart';
+import 'package:refuge/data/models.dart';
+import 'package:refuge/data/providers.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 
-class BreathingGuide extends StatefulWidget {
+class BreathingGuide extends ConsumerStatefulWidget {
   const BreathingGuide({
     super.key,
     required this.protocol,
@@ -18,12 +21,12 @@ class BreathingGuide extends StatefulWidget {
   final ValueChanged<int> onFinished;
 
   @override
-  State<BreathingGuide> createState() => _BreathingGuideState();
+  ConsumerState<BreathingGuide> createState() => _BreathingGuideState();
 }
 
-class _BreathingGuideState extends State<BreathingGuide>
+class _BreathingGuideState extends ConsumerState<BreathingGuide>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _cycle = AnimationController(
+  late final AnimationController _ticker = AnimationController(
     vsync: this,
     duration: widget.protocol.cycle,
   )..repeat();
@@ -45,7 +48,7 @@ class _BreathingGuideState extends State<BreathingGuide>
   void _finish() {
     if (!_timer.isActive) return;
     _timer.cancel();
-    _cycle.stop();
+    _ticker.stop();
     _clock.stop();
     widget.onFinished(_clock.elapsed.inSeconds);
   }
@@ -53,9 +56,11 @@ class _BreathingGuideState extends State<BreathingGuide>
   @override
   void dispose() {
     _timer.cancel();
-    _cycle.dispose();
+    _ticker.dispose();
     super.dispose();
   }
+
+  double get _seconds => _clock.elapsedMicroseconds / 1e6;
 
   String _phaseLabel(AppLocalizations l10n, BreathKind kind) => switch (kind) {
     BreathKind.inhale => l10n.breatheIn,
@@ -67,10 +72,35 @@ class _BreathingGuideState extends State<BreathingGuide>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final remaining = widget.protocol.duration - _clock.elapsed;
+    final protocol = widget.protocol;
+    final remaining = protocol.duration - _clock.elapsed;
+    final view =
+        ref.watch(breathingPreferencesProvider).value?.view ??
+        BreathingView.circle;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const SizedBox(height: 16),
+        Center(
+          child: SegmentedButton<BreathingView>(
+            segments: [
+              ButtonSegment(
+                value: BreathingView.circle,
+                icon: const Icon(Icons.circle_outlined),
+                label: Text(l10n.breathingViewCircle),
+              ),
+              ButtonSegment(
+                value: BreathingView.wave,
+                icon: const Icon(Icons.show_chart),
+                label: Text(l10n.breathingViewWave),
+              ),
+            ],
+            selected: {view},
+            onSelectionChanged: (s) => ref
+                .read(breathingPreferencesProvider.notifier)
+                .save(BreathingPreferences(view: s.single)),
+          ),
+        ),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -79,33 +109,32 @@ class _BreathingGuideState extends State<BreathingGuide>
                 min(constraints.maxWidth, constraints.maxHeight) * 0.7,
               );
               return AnimatedBuilder(
-                animation: _cycle,
+                animation: _ticker,
                 builder: (context, _) {
-                  final (kind, progress) = widget.protocol.phaseAt(
-                    _cycle.value * widget.protocol.cycleSeconds,
+                  final seconds = _seconds;
+                  final (kind, progress) = protocol.phaseAt(
+                    seconds % protocol.cycleSeconds,
                   );
-                  final volume = widget.protocol.lungVolume(kind, progress);
-                  final size = maxSize * (0.4 + 0.6 * volume);
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox.square(
-                        dimension: maxSize,
-                        child: Center(
-                          child: Container(
-                            width: size,
-                            height: size,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: theme.colorScheme.primaryContainer,
-                              border: Border.all(
-                                color: theme.colorScheme.primary,
-                                width: 2,
-                              ),
+                      switch (view) {
+                        BreathingView.circle => _Circle(
+                          size: maxSize,
+                          volume: protocol.lungVolume(kind, progress),
+                        ),
+                        BreathingView.wave => Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: CustomPaint(
+                            size: Size(constraints.maxWidth - 32, maxSize),
+                            painter: _WavePainter(
+                              protocol: protocol,
+                              seconds: seconds,
+                              colors: theme.colorScheme,
                             ),
                           ),
                         ),
-                      ),
+                      },
                       const SizedBox(height: 24),
                       Semantics(
                         liveRegion: true,
@@ -137,4 +166,107 @@ class _BreathingGuideState extends State<BreathingGuide>
       ],
     );
   }
+}
+
+class _Circle extends StatelessWidget {
+  const _Circle({required this.size, required this.volume});
+
+  final double size;
+  final double volume;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final diameter = size * (0.4 + 0.6 * volume);
+    return SizedBox.square(
+      dimension: size,
+      child: Center(
+        child: Container(
+          width: diameter,
+          height: diameter,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: colors.primaryContainer,
+            border: Border.all(color: colors.primary, width: 2),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WavePainter extends CustomPainter {
+  _WavePainter({
+    required this.protocol,
+    required this.seconds,
+    required this.colors,
+  });
+
+  final BreathingProtocol protocol;
+  final double seconds;
+  final ColorScheme colors;
+
+  static const _cursor = 0.25;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final window = max(2 * protocol.cycleSeconds, 12.0);
+    final pad = 12.0;
+    final cursorX = size.width * _cursor;
+    double yAt(double t) {
+      final (kind, progress) = protocol.phaseAt(t % protocol.cycleSeconds);
+      final volume = protocol.lungVolume(kind, progress);
+      return pad + (1 - volume) * (size.height - 2 * pad);
+    }
+
+    double timeAt(double x) => seconds + (x - cursorX) / size.width * window;
+
+    Path curve(double from, double to) {
+      final path = Path()..moveTo(from, yAt(timeAt(from)));
+      for (var x = from + 2; x < to; x += 2) {
+        path.lineTo(x, yAt(timeAt(x)));
+      }
+      return path..lineTo(to, yAt(timeAt(to)));
+    }
+
+    final pastStart = seconds * size.width / window >= cursorX
+        ? 0.0
+        : cursorX - seconds * size.width / window;
+    final past = curve(pastStart, cursorX);
+    final future = curve(cursorX, size.width);
+
+    canvas.drawPath(
+      Path.from(past)
+        ..lineTo(cursorX, size.height)
+        ..lineTo(pastStart, size.height)
+        ..close(),
+      Paint()..color = colors.primaryContainer,
+    );
+    final stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(
+      future,
+      stroke..color = colors.primary.withValues(alpha: .35),
+    );
+    canvas.drawPath(past, stroke..color = colors.primary);
+    canvas.drawLine(
+      Offset(cursorX, 0),
+      Offset(cursorX, size.height),
+      Paint()
+        ..color = colors.outlineVariant
+        ..strokeWidth = 1,
+    );
+    final dot = Offset(cursorX, yAt(seconds));
+    canvas.drawCircle(dot, 10, Paint()..color = colors.primary);
+    canvas.drawCircle(dot, 4, Paint()..color = colors.onPrimary);
+  }
+
+  @override
+  bool shouldRepaint(_WavePainter old) =>
+      old.seconds != seconds ||
+      old.protocol != protocol ||
+      old.colors != colors;
 }

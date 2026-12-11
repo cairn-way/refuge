@@ -110,6 +110,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get breatheOut => 'Expirez lentement';
 
   @override
+  String get breathingViewCircle => 'Cercle';
+
+  @override
+  String get breathingViewWave => 'Courbe';
+
+  @override
   String timeLeft(String time) {
     return 'Reste $time';
   }

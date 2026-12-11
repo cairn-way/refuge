@@ -275,6 +275,18 @@ abstract class AppLocalizations {
   /// **'Expirez lentement'**
   String get breatheOut;
 
+  /// No description provided for @breathingViewCircle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cercle'**
+  String get breathingViewCircle;
+
+  /// No description provided for @breathingViewWave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courbe'**
+  String get breathingViewWave;
+
   /// No description provided for @timeLeft.
   ///
   /// In fr, this message translates to:

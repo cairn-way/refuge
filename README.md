@@ -101,6 +101,14 @@ Pure logic (statistics, schedules, summaries) lives in its own file next to the 
 
 Adding a tool means adding its evidence entry first. If the evidence is not there, the tool goes to the "left out" list instead.
 
+## Releases
+
+Bump `version` in `pubspec.yaml`, merge, then push the matching tag (`git tag v0.2.0 && git push origin v0.2.0`). The release workflow builds the Android APKs, the Linux archive and Flatpak bundle, the Windows archive, the macOS disk image and the web version, publishes them as a GitHub release, and deploys the web version to https://cairn-way.github.io/refuge/.
+
+There is no iOS build, as distributing one needs an Apple Developer account. The macOS build only has an ad-hoc signature: open it the first time with a right click, then Open.
+
+The Android signing key is in the repository secrets. Losing it means existing installations can no longer be updated.
+
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). The Roboto fonts are under the Apache License 2.0 (`assets/fonts/Roboto_LICENSE.txt`) and the sounds under CC0 1.0 (see above).

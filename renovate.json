@@ -36,12 +36,6 @@
       "automerge": false
     },
     {
-      "description": "web/drift_worker.js and web/sqlite3.wasm are copied from the drift and sqlite3 releases and must be replaced by hand with each bump.",
-      "matchPackageNames": ["drift", "drift_dev", "sqlite3"],
-      "groupName": "drift and sqlite3",
-      "automerge": false
-    },
-    {
       "description": "Provided by the Flutter SDK, not published to any Maven repository.",
       "matchPackageNames": ["dev.flutter.flutter-plugin-loader"],
       "enabled": false

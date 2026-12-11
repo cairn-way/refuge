@@ -61,6 +61,13 @@ flutter pub get
 flutter run
 ```
 
+The web version needs `web/sqlite3.wasm` and `web/drift_worker.js`, which are not in the repository. `dart run tool/web_assets.dart` downloads the first from the sqlite3 release matching `pubspec.lock`, checks it against the hash pinned in that package, and compiles the second from drift. Run it again after upgrading drift or sqlite3.
+
+```sh
+dart run tool/web_assets.dart
+flutter run -d chrome
+```
+
 ### Test
 
 ```sh

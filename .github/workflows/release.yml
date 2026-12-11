@@ -228,6 +228,7 @@ jobs:
           VERSION: ${{ needs.version.outputs.name }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
+          dart run tool/web_assets.dart
           flutter build web --release --no-wasm-dry-run --no-web-resources-cdn --base-href /refuge/ --build-name "${VERSION}" --build-number "${BUILD_NUMBER}"
           mkdir dist
           (cd build/web && zip -qr "../../dist/refuge-${VERSION}-web.zip" .)

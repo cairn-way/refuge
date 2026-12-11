@@ -31,9 +31,11 @@ jobs:
           flutter-version: 3.50.2
           channel: stable
       - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze
       - run: flutter test
+      - run: dart run tool/web_assets.dart
+      - run: flutter build web --no-wasm-dry-run --no-web-resources-cdn
 
   pr-title:
     name: Pull request title

@@ -1,0 +1,779 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Refuge",
+  "navBreathe": "Apaiser",
+  "navMeasure": "Mesurer",
+  "navActivities": "Activités",
+  "navThoughts": "Pensées",
+  "getHelp": "Aide",
+  "start": "Commencer",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+  "done": "Terminé",
+  "history": "Historique",
+  "none": "Aucun",
+  "storageError": "Impossible de lire les données enregistrées : {error}",
+  "@storageError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "evidenceStrong": "Preuves solides",
+  "evidenceModerate": "Preuves modérées",
+  "evidenceLimited": "Preuves limitées",
+  "evidenceMeasure": "Questionnaire validé",
+  "breatheIntro": "Trois exercices pour faire baisser le stress sur le moment. Notez votre stress avant et après. Au fil des séances, vous verrez ce que l'exercice change pour vous.",
+  "noBreathingYet": "Aucune séance pour l'instant.",
+  "breathingAverage": "Votre stress change en moyenne de {change} points sur {count} séances.",
+  "@breathingAverage": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breathingAverageNote": "C'est votre ressenti juste après l'exercice. Ça ne dit rien d'un effet durable.",
+  "stressChange": "{before} → {after}",
+  "@stressChange": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "stressNow": "Votre niveau de stress maintenant",
+  "stressLow": "Aucun stress",
+  "stressHigh": "Le pire possible",
+  "sessionDone": "Séance terminée : {minutes} min {seconds} s.",
+  "@sessionDone": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "breatheIn": "Inspirez",
+  "breatheInAgain": "Encore un peu",
+  "breatheOut": "Expirez lentement",
+  "timeLeft": "Reste {time}",
+  "@timeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "finishNow": "Arrêter",
+  "measureIntro": "Des questionnaires validés, utilisés par les médecins. Le PHQ-9 et le GAD-7 suivent l'humeur et l'anxiété sur les deux dernières semaines, donc inutile de les remplir plus souvent. L'AQ-10 aide à savoir s'il faut demander un bilan pour l'autisme. Il se passe une seule fois.",
+  "lastScore": "Dernier score : {score} ({date})",
+  "@lastScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "retakeFrom": "Vous pourrez le refaire à partir du {date}.",
+  "@retakeFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fillIn": "Remplir",
+  "historyCount": "{count, plural, =1{1 résultat} other{{count} résultats}}",
+  "@historyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteResultQuestion": "Supprimer ce résultat ?",
+  "seeResult": "Voir le résultat",
+  "severity": "Niveau {band}",
+  "@severity": {
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "aboveThreshold": "Votre score est de {threshold} ou plus. C'est le seuil à partir duquel on conseille d'en parler à un médecin ou à un psychologue.",
+  "@aboveThreshold": {
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "belowThreshold": "Votre score est sous {threshold}, le seuil habituel pour consulter. Si vous allez mal malgré tout, votre ressenti compte plus que ce chiffre. Parlez-en.",
+  "@belowThreshold": {
+    "placeholders": {
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "screeningNotDiagnosis": "Ce questionnaire sert au dépistage et au suivi. Il ne pose pas de diagnostic, seul un professionnel peut le faire.",
+  "safetyMessage": "Vous avez indiqué avoir pensé à la mort ou à vous faire du mal. Vous n'êtes pas seul(e). Le 3114 répond 24 h/24, gratuitement, et vous pouvez aussi l'appeler juste pour en parler.",
+  "planActivity": "Planifier",
+  "activitiesIntro": "Quand le moral baisse, on fait moins de choses, et faire moins de choses fait baisser le moral. Pour casser ce cercle, planifiez de petites activités qui font plaisir ou qui donnent un sentiment d'avoir accompli quelque chose. Faites-les même sans envie, puis notez ce qu'elles vous ont apporté.",
+  "whatHelped": "Ce qui vous fait du bien",
+  "whatHelpedHint": "Les activités les mieux notées, à replanifier.",
+  "pleasureMastery": "plaisir {pleasure}, accomplissement {mastery}",
+  "@pleasureMastery": {
+    "placeholders": {
+      "pleasure": {
+        "type": "int"
+      },
+      "mastery": {
+        "type": "int"
+      }
+    }
+  },
+  "planned": "À faire",
+  "nothingPlanned": "Rien de prévu. Commencez petit, par exemple une marche de 10 minutes, un appel à quelqu'un ou un tiroir à ranger.",
+  "plannedLate": "Prévu le {date}",
+  "@plannedLate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markDone": "C'est fait",
+  "doneActivities": "Faites",
+  "activityTitle": "Activité",
+  "activityTitleHint": "Quelque chose de précis et faisable, par exemple « marcher 10 minutes après le déjeuner ».",
+  "pleasure": "Plaisir",
+  "pleasureHigh": "Très agréable",
+  "mastery": "Accomplissement",
+  "masteryHigh": "Très fier(e) de l'avoir fait",
+  "newThoughtRecord": "Nouvelle fiche",
+  "thoughtsIntro": "Une émotion forte vient souvent avec une pensée automatique, qu'on prend pour un fait sans la vérifier. La fiche aide à la repérer, à la confronter aux faits et à trouver une pensée plus juste. Le but est d'arriver à une pensée exacte, même si elle n'est pas positive.",
+  "noThoughtRecordYet": "Aucune fiche pour l'instant.",
+  "thoughtRecord": "Fiche de pensées",
+  "deleteThoughtRecordQuestion": "Supprimer cette fiche ?",
+  "stepWhatHappened": "1. Ce qui s'est passé",
+  "stepExamine": "2. Examiner la pensée",
+  "situation": "Situation",
+  "situationHint": "Où, quand, avec qui. Les faits, comme une caméra les aurait filmés.",
+  "emotion": "Émotion",
+  "emotionHint": "Un mot, par exemple tristesse, colère, peur, honte, culpabilité…",
+  "intensity": "Intensité de l'émotion",
+  "intensityHigh": "La plus forte possible",
+  "automaticThought": "Pensée automatique",
+  "automaticThoughtHint": "Ce qui vous est passé par la tête à ce moment-là, mot pour mot si possible.",
+  "evidenceFor": "Ce qui va dans le sens de cette pensée",
+  "evidenceForHint": "Des faits, pas des impressions.",
+  "evidenceAgainst": "Ce qui ne colle pas avec cette pensée",
+  "evidenceAgainstHint": "Y a-t-il d'autres explications ? Que diriez-vous à un ami qui penserait ça ?",
+  "balancedThought": "Pensée plus juste",
+  "balancedThoughtHint": "Une pensée qui tient compte de tous les faits. Elle n'a pas besoin d'être positive.",
+  "intensityNow": "Intensité de l'émotion maintenant",
+  "sourcesIntro": "Refuge ne propose que des outils étudiés dans des travaux publiés dans des revues à comité de lecture. Pour chacun, cette page dit ce que montrent les études et quelles sont leurs limites. Quand un outil repose sur une recommandation clinique sans essai, c'est indiqué.",
+  "notMedicalDevice": "Refuge n'est pas un dispositif médical et ne remplace pas un suivi. Vos données restent sur cet appareil, dans une base chiffrée dont la clé est gardée par le trousseau du système.",
+  "notMedicalDeviceWeb": "Refuge n'est pas un dispositif médical et ne remplace pas un suivi. Dans la version web, vos données restent dans ce navigateur, sans chiffrement : utilisez-la pour essayer, pas pour vos vraies données.",
+  "inTheApp": "Dans l'application",
+  "leftOut": "Laissé de côté",
+  "leftOutIntro": "Ces approches sont courantes dans les applications de bien-être. Elles ne sont pas dans Refuge faute de preuves suffisantes.",
+  "helpIntro": "Si vous pensez au suicide, si vous êtes en danger ou si quelqu'un l'est, appelez maintenant.",
+  "callNumber": "Appeler le {number}",
+  "@callNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "textNumber": "Écrire au {number}",
+  "@textNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "allHelpLines": "Tous les numéros",
+  "helpAbroad": "Numéros valables en France. Le 112 marche dans toute l'Union européenne.",
+  "navCrisis": "Journal",
+  "evidenceConsensus": "Recommandé, sans essai",
+  "logCrisis": "Noter une crise",
+  "crisisPlan": "Plan de crise",
+  "crisisPlanEmpty": "Écrivez-le maintenant, à froid. Pendant un meltdown ou un shutdown, on ne peut plus réfléchir à ce qu'il faut faire.",
+  "crisisPlanReady": "Il s'ouvre aussi en un geste avec le bouclier en haut de l'écran.",
+  "openPlan": "Ouvrir",
+  "writePlan": "Écrire mon plan",
+  "editPlan": "Modifier",
+  "crisisIntro": "Après une crise, quand vous êtes reposé(e), notez ce qui l'a précédée. Au fil des crises, les déclencheurs qui reviennent deviennent visibles, et vous pouvez agir avant que ça déborde, par exemple en prévoyant des pauses, en réduisant le bruit ou en refusant une sortie un jour de fatigue.",
+  "patterns": "Ce qui revient",
+  "crisisCount": "{count, plural, =1{1 fois} other{{count} fois}}",
+  "@crisisCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "averageLoad": "Avant une crise, charge sensorielle moyenne {load}/10, fatigue moyenne {fatigue}/10.",
+  "@averageLoad": {
+    "placeholders": {
+      "load": {
+        "type": "String"
+      },
+      "fatigue": {
+        "type": "String"
+      }
+    }
+  },
+  "patternsNote": "Ces pistes ne prouvent aucune cause, mais elles sont utiles à montrer à un professionnel.",
+  "noCrisisYet": "Aucune crise notée.",
+  "crisisEntry": "Crise",
+  "deleteCrisisQuestion": "Supprimer cette crise ?",
+  "deleteSleepQuestion": "Supprimer cette nuit ?",
+  "deleteActivityQuestion": "Supprimer « {title} » ?",
+  "@deleteActivityQuestion": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "crisisEntryHint": "Remplissez quand vous êtes reposé(e), pas pendant la crise. Rien n'est obligatoire : notez ce qui vous revient.",
+  "whatKind": "Type de crise",
+  "whatCameBefore": "Ce qu'il y avait avant",
+  "sensoryLoad": "Charge sensorielle avant la crise",
+  "sensoryLoadHigh": "Saturation complète",
+  "fatigue": "Fatigue avant la crise",
+  "fatigueHigh": "Épuisement",
+  "crisisSituationHint": "Où, quand, ce que vous faisiez.",
+  "warningSigns": "Signes avant-coureurs",
+  "warningSignsHint": "Ce que vous avez senti ou fait juste avant, par exemple irritabilité, besoin de fuir, sons trop forts, mots qui ne viennent plus...",
+  "crisisHelped": "Ce qui a aidé",
+  "crisisHelpedHint": "Ce qui a raccourci ou adouci la crise.",
+  "madeWorse": "Ce qui a empiré",
+  "madeWorseHint": "Ce qu'on vous a dit ou fait, ce que vous avez essayé et qui n'a pas marché.",
+  "close": "Fermer",
+  "planDoNow": "Ce que je fais maintenant",
+  "planGoTo": "Où je vais",
+  "showMessage": "Montrer mon message",
+  "textContact": "Écrire à {name}",
+  "@textContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planSigns": "Mes signes que ça monte",
+  "planAskOthers": "Ce que je demande aux autres",
+  "planEditIntro": "Écrivez court, avec des mots simples, car vous lirez ce plan à un moment où réfléchir est difficile. Une action par ligne. Pendant la crise, l'écran s'affiche en sombre, en gros caractères, sans animation.",
+  "planDoNowHint": "Par exemple, mettre le casque antibruit, m'allonger dans le noir, me couvrir avec la couverture lestée, ne pas parler.",
+  "planGoToHint": "Un endroit calme et sombre où vous pouvez rester seul(e).",
+  "planSignsHint": "Pour les repérer à temps et partir avant que ça déborde.",
+  "planAskOthersHint": "Par exemple, ne pas me toucher, ne pas me poser de questions, baisser la lumière, attendre que je revienne.",
+  "planMessage": "Message à montrer",
+  "planMessageHint": "S'affiche en grand pour quelqu'un qui est avec vous, par exemple : « Je suis autiste et en surcharge. Je ne peux pas parler. Laissez-moi 20 minutes au calme, je vais bien. »",
+  "planContactName": "Personne à prévenir",
+  "planContactNameHint": "Quelqu'un qui sait quoi faire.",
+  "planContactPhone": "Son numéro",
+  "planContactPhoneHint": "Le plan propose de lui écrire par SMS, sans devoir parler.",
+  "about": "À propos",
+  "ambientSounds": "Sons d'ambiance",
+  "soundsIntro": "Des sons de nature pour se poser, ou pour couvrir les bruits autour de soi avec un casque.",
+  "soundTimer": "Arrêt automatique",
+  "noTimer": "Jamais",
+  "minutes": "{minutes} min",
+  "@minutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "stopsAt": "S'arrête à {time}, en baissant doucement.",
+  "@stopsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breathingHistory": "Séances",
+  "reminders": "Rappels",
+  "backup": "Sauvegarde",
+  "remindersIntro": "Les notifications affichent seulement un rappel neutre, sans rien de personnel.",
+  "activityReminder": "Activité du jour",
+  "activityReminderHint": "Un rappel chaque jour pour prévoir ou noter une activité.",
+  "checkInReminder": "Refaire le point",
+  "checkInReminderHint": "Un rappel deux semaines après votre dernier PHQ-9 ou GAD-7, puis une fois par semaine tant que vous ne l'avez pas refait.",
+  "reminderTime": "Heure : {time}",
+  "@reminderTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nextReminder": "Prochain rappel le {date}",
+  "@nextReminder": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDenied": "Les notifications sont bloquées. Autorisez-les pour Refuge dans les réglages du téléphone.",
+  "reminderChannel": "Rappels",
+  "activityNotification": "Avez-vous prévu une activité aujourd'hui ?",
+  "checkInNotification": "Cela fait deux semaines. Vous pouvez refaire le point.",
+  "backupIntro": "Vos données restent sur ce téléphone. Si vous désinstallez Refuge ou si vous changez de téléphone, elles sont perdues. Une sauvegarde les copie dans un fichier protégé par un mot de passe, que vous rangez où vous voulez.",
+  "createBackup": "Créer une sauvegarde",
+  "restoreBackup": "Restaurer une sauvegarde",
+  "backupPassword": "Mot de passe",
+  "backupPasswordConfirm": "Le même mot de passe",
+  "backupPasswordHint": "8 caractères minimum. Sans lui, personne ne peut lire le fichier, vous non plus.",
+  "passwordTooShort": "8 caractères minimum",
+  "passwordMismatch": "Les deux mots de passe ne sont pas les mêmes",
+  "backupWorking": "Chiffrement en cours, cela prend quelques secondes.",
+  "backupSaved": "Sauvegarde enregistrée.",
+  "restoreWarning": "Les données du fichier vont remplacer toutes celles qui sont dans Refuge.",
+  "restore": "Restaurer",
+  "restoreDone": "Données restaurées.",
+  "wrongPassword": "Mot de passe incorrect.",
+  "invalidBackup": "Ce fichier n'est pas une sauvegarde Refuge.",
+  "calendar": "Calendrier",
+  "calendarHint": "Notez aussi les jours sans crise, d'un geste. Sur plusieurs semaines, vous voyez combien de crises il y a vraiment, et si ça s'améliore.",
+  "todayQuestion": "Et aujourd'hui ?",
+  "markGood": "Ça va",
+  "markHard": "Difficile",
+  "markCrisis": "Une crise",
+  "legendGood": "Ça allait",
+  "legendHard": "Difficile, sans crise",
+  "legendCrisis": "Crises",
+  "clearDay": "Effacer ce jour",
+  "findWords": "Trouver le mot avec la roue",
+  "whatYouFelt": "Ce que vous ressentiez",
+  "wheelPickFamily": "Quelle famille d'émotions est la plus proche de ce que vous ressentez ? Si vous hésitez, choisissez au hasard, vous pourrez revenir en arrière.",
+  "wheelPickWord": "Quel mot colle le mieux ? Vous pouvez en choisir plusieurs, dans plusieurs familles. Le centre garde le mot général.",
+  "allEmotions": "Toutes les émotions",
+  "noWordBody": "Pas de mot ? Partez du corps",
+  "noWordBodyHint": "Mettre un nom sur une émotion est difficile pour beaucoup de personnes autistes. Noter ce que le corps ressent est déjà une information utile.",
+  "sleep": "Sommeil",
+  "lastNight": "Cette nuit",
+  "logNight": "Noter ma nuit",
+  "sleepDiary": "Journal du sommeil",
+  "sleepEntryHint": "À remplir le matin, de mémoire. Des estimations suffisent, inutile de regarder l'heure pendant la nuit.",
+  "nightEndingOn": "Nuit qui se termine le {date}",
+  "@nightEndingOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bedAndWake": "Coucher et lever",
+  "wentToBed": "Couché(e) à",
+  "gotUp": "Levé(e) à",
+  "timeInBed": "{duration} au lit",
+  "@timeInBed": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "timeToFallAsleep": "Temps pour vous endormir",
+  "latencyUnder10": "Moins de 10 min",
+  "latency10to20": "10 à 20 min",
+  "latency20to40": "20 à 40 min",
+  "latency40to60": "40 min à 1 h",
+  "latency60to90": "1 h à 1 h 30",
+  "latencyOver90": "Plus de 1 h 30",
+  "nightAwakenings": "Réveils pendant la nuit",
+  "threeOrMore": "3 ou plus",
+  "sleepQuality": "Qualité de la nuit",
+  "sleepQualityLow": "Très mauvaise",
+  "sleepQualityHigh": "Très bonne",
+  "nightLine": "{bed} à {wake}, environ {asleep} de sommeil, qualité {quality}/10",
+  "@nightLine": {
+    "placeholders": {
+      "bed": {
+        "type": "String"
+      },
+      "wake": {
+        "type": "String"
+      },
+      "asleep": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepIntro": "Noter ses nuits pendant deux semaines est la première étape de la thérapie cognitive et comportementale de l'insomnie (TCC-I), le traitement recommandé en premier contre l'insomnie chronique. Le journal montre vos vrais horaires, qui sont souvent différents de l'impression qu'on en a.",
+  "lastTwoWeeks": "{count, plural, =1{La dernière nuit notée} other{Les {count} dernières nuits notées}}",
+  "@lastTwoWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepAverages": "En moyenne {inBed} au lit, environ {asleep} de sommeil, qualité {quality}/10.",
+  "@sleepAverages": {
+    "placeholders": {
+      "inBed": {
+        "type": "String"
+      },
+      "asleep": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "slowNights": "{count, plural, =1{1 nuit} other{{count} nuits}} avec plus de 20 minutes pour vous endormir.",
+  "@slowNights": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepAndCrises": "Sommeil et crises",
+  "sleepBeforeCrisis": "Qualité moyenne des nuits avant un jour de crise {before}/10 ({beforeCount} nuits). Les autres nuits {other}/10 ({otherCount} nuits).",
+  "@sleepBeforeCrisis": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "beforeCount": {
+        "type": "int"
+      },
+      "other": {
+        "type": "String"
+      },
+      "otherCount": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepTips": "Ce que conseille la TCC de l'insomnie",
+  "sleepTipGetUp": "Si vous ne dormez pas au bout d'environ 20 minutes, levez-vous, faites quelque chose de calme dans la pénombre, et revenez au lit quand le sommeil arrive.",
+  "sleepTipBedForSleep": "Gardez le lit pour dormir. Pas d'écran, de travail ni de ruminations au lit.",
+  "sleepTipSameTime": "Levez-vous à la même heure tous les jours, week-end compris, même après une mauvaise nuit.",
+  "sleepTipNaps": "Si vous faites une sieste, gardez-la courte et en début d'après-midi.",
+  "sleepTipRestriction": "La restriction du temps passé au lit est très efficace, mais elle se fait avec un professionnel, car elle fatigue beaucoup au début et ne convient pas à tout le monde.",
+  "noNightYet": "Aucune nuit notée.",
+  "problemSolving": "Résoudre un problème",
+  "solveProblem": "Commencer",
+  "problems": "Problèmes",
+  "thoughtRecords": "Fiches de pensées",
+  "problemCardHint": "Quand le problème est réel (une démarche, un conflit, une décision) et pas une pensée à examiner.",
+  "problemIntro": "Cinq étapes, à faire à votre rythme. Vous pouvez enregistrer à tout moment et revenir plus tard.",
+  "problemStepDefine": "Définir le problème",
+  "problemField": "Le problème",
+  "problemFieldHint": "Le plus concret possible. Qui, quoi, quand.",
+  "goalField": "Ce que vous voulez obtenir",
+  "goalFieldHint": "Un résultat que vous pourrez constater, par exemple « avoir rappelé la CAF avant vendredi ».",
+  "problemStepOptions": "Toutes les solutions",
+  "problemStepOptionsHint": "Notez tout ce qui vient, même ce qui paraît impossible ou bizarre. On trie après.",
+  "optionN": "Solution {n}",
+  "@optionN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addOption": "Ajouter une solution",
+  "problemStepWeigh": "Peser et choisir",
+  "problemStepWeighHint": "Pour chaque solution, le pour et le contre, puis choisissez celle qui vous paraît la plus faisable. Elle n'a pas besoin d'être parfaite.",
+  "pros": "Pour",
+  "cons": "Contre",
+  "chosenOption": "Solution choisie",
+  "problemStepPlan": "Le plan",
+  "planField": "Ce que vous allez faire",
+  "planFieldHint": "Le premier petit pas, et quand. Par exemple « mardi 10 h, écrire le mail ».",
+  "problemStepReview": "Le bilan",
+  "problemStepReviewHint": "Après avoir essayé. Si ça n'a pas marché, revenez à l'étape 3 et prenez une autre solution.",
+  "outcomeField": "Comment ça s'est passé",
+  "solvedField": "Le problème est-il réglé ?",
+  "solvedLow": "Pas du tout",
+  "solvedHigh": "Complètement",
+  "solvedScore": "réglé à {score}/10",
+  "@solvedScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteProblemQuestion": "Supprimer ce problème ?",
+  "reportTitle": "Résumé pour un professionnel",
+  "reportIntro": "Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées et les problèmes n'y sont pas.",
+  "reportPeriodTitle": "Période",
+  "lastMonths": "{count, plural, =1{Le dernier mois} other{{count} derniers mois}}",
+  "@lastMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportIncludeNotes": "Inclure les notes écrites des crises",
+  "reportIncludeNotesHint": "La situation, les signes, ce qui a aidé et ce qui a aggravé. Sinon, seuls les choix cochés apparaissent.",
+  "reportPrivacy": "Le PDF n'est pas chiffré. Envoyez-le seulement à quelqu'un en qui vous avez confiance.",
+  "reportShare": "Partager le PDF",
+  "reportSave": "Enregistrer le PDF",
+  "reportPeriod": "Du {from} au {to}",
+  "@reportPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDisclaimer": "Notes personnelles tenues avec l'application Refuge. Ce ne sont pas des données cliniques. Les questionnaires sont des outils de dépistage et ne posent pas de diagnostic.",
+  "reportQuestionnaires": "Questionnaires",
+  "reportNothing": "Rien de noté sur cette période.",
+  "reportDate": "Date",
+  "reportQuestionnaire": "Questionnaire",
+  "reportScore": "Score",
+  "reportAboveThreshold": "au-dessus du seuil",
+  "reportBelowThreshold": "sous le seuil",
+  "reportPhq9Item9": "PHQ-9, question 9 (pensées de mort ou de se faire du mal) : réponse non nulle le {dates}.",
+  "@reportPhq9Item9": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCrisesAndDays": "Crises et calendrier",
+  "reportCrisisCounts": "{total, plural, =0{Aucune crise} =1{1 crise} other{{total} crises}} (meltdown {meltdowns}, shutdown {shutdowns}) sur {days, plural, =0{aucun jour} =1{1 jour} other{{days} jours}}. Jours notés sans crise : {good} où ça allait, {hard} difficiles.",
+  "@reportCrisisCounts": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "meltdowns": {
+        "type": "int"
+      },
+      "shutdowns": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "good": {
+        "type": "int"
+      },
+      "hard": {
+        "type": "int"
+      }
+    }
+  },
+  "reportMonth": "Mois",
+  "reportTopTriggers": "Déclencheurs les plus fréquents",
+  "reportTopFeelings": "Émotions et sensations les plus fréquentes",
+  "reportCrisisList": "Liste des crises",
+  "reportKind": "Type",
+  "reportLoadFatigue": "Charge / fatigue (0-10)",
+  "reportCrisisNotes": "Notes des crises",
+  "reportSleepSummary": "{nights, plural, =1{1 nuit notée} other{{nights} nuits notées}}. Coucher moyen {bed}, lever moyen {wake}, {inBed} au lit, environ {asleep} de sommeil, qualité moyenne {quality}/10.",
+  "@reportSleepSummary": {
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      },
+      "bed": {
+        "type": "String"
+      },
+      "wake": {
+        "type": "String"
+      },
+      "inBed": {
+        "type": "String"
+      },
+      "asleep": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSleepDifficulties": "Endormissement de plus de 20 minutes : {slow, plural, =0{aucune nuit} =1{1 nuit} other{{slow} nuits}}. Deux réveils ou plus : {woken, plural, =0{aucune nuit} =1{1 nuit} other{{woken} nuits}}.",
+  "@reportSleepDifficulties": {
+    "placeholders": {
+      "slow": {
+        "type": "int"
+      },
+      "woken": {
+        "type": "int"
+      }
+    }
+  },
+  "reportActivities": "{done, plural, =0{Aucune activité faite} =1{1 activité faite} other{{done} activités faites}} sur {planned} prévues.",
+  "@reportActivities": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "reportFooter": "Document créé par l'utilisateur avec Refuge, une application d'auto-assistance qui n'est pas un dispositif médical.",
+  "reportLevel": "Niveau",
+  "reportTriggers": "Déclencheurs",
+  "reportFeelings": "Émotions et sensations",
+  "muscleGroupOf": "Groupe {number} sur {count}",
+  "@muscleGroupOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tenseNow": "Contractez",
+  "releaseNow": "Relâchez",
+  "releaseHint": "Laissez aller d'un coup. Remarquez la différence entre la tension et la détente.",
+  "edit": "Modifier",
+  "exposure": "Exposition graduée",
+  "exposureCardHint": "Quand une peur vous fait éviter des situations. On les affronte petit à petit, de la plus facile à la plus difficile.",
+  "newLadder": "Nouvelle échelle",
+  "exposureLadders": "Échelles d'exposition",
+  "exposureLadder": "Échelle d'exposition",
+  "stepCount": "{count, plural, =0{aucune étape} =1{1 étape} other{{count} étapes}}",
+  "@stepCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exposureIntro": "Listez des situations que vous évitez à cause de cette peur, des plus faciles aux plus difficiles. Pour chacune, notez la peur que vous pensez ressentir, de 0 à 10. Prévoyez au moins une étape facile, autour de 3 sur 10, pour commencer.",
+  "exposureWarning": "L'exposition sert pour une peur trop forte par rapport au danger réel. Elle ne sert pas à vous habituer à une surcharge sensorielle ni à cacher votre autisme. Si une étape vous rapproche d'un meltdown ou d'un shutdown, arrêtez et choisissez une étape plus facile. Pour une peur très intense ou liée à un traumatisme, faites-vous accompagner par un professionnel.",
+  "ladderFear": "Ce que je crains ou évite",
+  "ladderFearHint": "Par exemple : téléphoner à des inconnus.",
+  "ladderGoal": "Ce que je voudrais pouvoir faire",
+  "ladderGoalHint": "Par exemple : appeler moi-même le cabinet médical.",
+  "ladderGoalShown": "Objectif : {goal}",
+  "@ladderGoalShown": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "ladderSteps": "Étapes",
+  "ladderStepsHint": "Elles seront rangées de la plus facile à la plus difficile.",
+  "stepN": "Étape {number}",
+  "@stepN": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "expectedFear": "Peur prévue",
+  "expectedFearShown": "Peur prévue : {fear}/10",
+  "@expectedFearShown": {
+    "placeholders": {
+      "fear": {
+        "type": "int"
+      }
+    }
+  },
+  "fearNone": "Aucune peur",
+  "fearWorst": "La pire possible",
+  "addStep": "Ajouter une étape",
+  "removeStep": "Retirer l'étape",
+  "deleteLadderQuestion": "Supprimer cette échelle et tous ses essais ?",
+  "exposureHowTo": "Commencez par l'étape la plus facile. Avant, notez ce que vous craignez qu'il arrive. Restez dans la situation sans fuir et sans vos protections (garder le téléphone en main, partir avant la fin, vous faire accompagner...), assez longtemps pour vérifier si votre crainte se réalise. Après, notez ce qui s'est vraiment passé. Refaites la même étape plusieurs fois, et passez à la suivante quand elle vous paraît faisable.",
+  "noStepYet": "Aucune étape. Modifiez l'échelle pour en ajouter.",
+  "attemptCount": "{count, plural, =0{pas encore essayée} =1{1 essai} other{{count} essais}}",
+  "@attemptCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastPeakFear": "peur max la dernière fois : {fear}/10",
+  "@lastPeakFear": {
+    "placeholders": {
+      "fear": {
+        "type": "int"
+      }
+    }
+  },
+  "exposureStep": "Étape",
+  "newAttempt": "Noter un essai",
+  "attempts": "Essais",
+  "noAttemptYet": "Aucun essai pour l'instant.",
+  "fearBeforeShort": "avant : {fear}/10",
+  "@fearBeforeShort": {
+    "placeholders": {
+      "fear": {
+        "type": "int"
+      }
+    }
+  },
+  "fearPeakShort": "max : {fear}/10",
+  "@fearPeakShort": {
+    "placeholders": {
+      "fear": {
+        "type": "int"
+      }
+    }
+  },
+  "fearAfterShort": "fin : {fear}/10",
+  "@fearAfterShort": {
+    "placeholders": {
+      "fear": {
+        "type": "int"
+      }
+    }
+  },
+  "attempt": "Essai",
+  "attemptBefore": "Avant",
+  "attemptExpectation": "Ce que je crains qu'il arrive",
+  "attemptExpectationHint": "Soyez précis : qu'est-ce qui se passerait, et à quel point en êtes-vous sûr(e) ?",
+  "fearBefore": "Peur avant de commencer",
+  "attemptAfter": "Après",
+  "fearPeak": "Peur la plus forte pendant l'essai",
+  "fearAfter": "Peur à la fin",
+  "attemptOutcome": "Ce qui s'est passé",
+  "attemptOutcomeHint": "Ce que vous craigniez est-il arrivé ? Qu'en retenez-vous ?",
+  "deleteAttemptQuestion": "Supprimer cet essai ?"
+}

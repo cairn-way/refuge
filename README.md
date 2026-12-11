@@ -1,0 +1,102 @@
+# Refuge
+
+Refuge is a self-help app for mood and anxiety that only ships tools backed by peer-reviewed research. Each tool shows what the studies found, how strong the evidence is, and the references. Approaches common in wellbeing apps but not supported by evidence are listed in the app with the reason they were left out.
+
+Refuge is not a medical device and does not replace care.
+
+## Tools
+
+| Tool | Evidence |
+|---|---|
+| Behavioural activation: plan activities, rate pleasure and achievement | strong (Cuijpers 2007, Ekers 2014, COBRA 2016) |
+| Thought record from CBT | moderate as a self-guided exercise (Hofmann 2012, Karyotaki 2021) |
+| Slow breathing at six breaths a minute | moderate (Zaccaro 2018, Fincham 2023) |
+| Cyclic sighing | limited, one randomised trial (Balban 2023) |
+| Progressive muscle relaxation, 8 muscle groups | moderate (Manzoni 2008, Kim 2018, Muhammad Khir 2024) |
+| Graded exposure: fear ladder, expectation before and outcome after each attempt | moderate, weaker evidence in autistic adults (Wolitzky-Taylor 2008, Carpenter 2018, Craske 2014, Weston 2016) |
+| PHQ-9 and GAD-7 questionnaires | validated screening instruments (Kroenke 2001, Spitzer 2006, Levis 2019, Plummer 2016) |
+| AQ-10 autism screening for adults | recommended by NICE CG142, weaker in specialist clinics (Allison 2012, Ashwood 2016) |
+| Crisis log for meltdowns and shutdowns (functional analysis) | clinical recommendation, no trial (NICE CG142 1.5.3) |
+| Crisis plan: dark, large-text screen with a message to show and a contact to text | clinical practice and lived accounts, no trial (Lewis 2023, Phung 2021) |
+| Ambient sounds (waves, rain, stream, wood fire) with a sleep timer | limited (Buxton 2021, Alvarsson 2010, Lynn 2014, Riedy 2021) |
+
+Full references are in `lib/content/evidence.dart` and on the in-app Sources page.
+
+A positive answer to PHQ-9 item 9 shows the French suicide prevention line (3114). A Help button in the top bar lists emergency numbers at all times.
+
+## Sounds
+
+The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](https://bigsoundbank.com), released under CC0 1.0 (sounds 1046, 1019, 0823 and 3322). They were made into seamless loops with a 3-second crossfade, loudness-normalised and encoded as Ogg Vorbis.
+
+## Data
+
+Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup is off, since a restored database would come without its key. There is no account, server or analytics.
+
+The schema lives in `lib/data/database.dart`. After changing a table, run `dart run build_runner build` and bump `schemaVersion` with a migration.
+
+## Platforms
+
+| Platform | Status |
+|---|---|
+| Linux | builds expected, not tested yet |
+| Android | builds expected, not tested yet |
+| Windows | builds expected, not tested yet |
+| macOS | builds expected, not tested yet |
+| iOS | builds expected, not tested yet |
+
+## Installation
+
+### Requirements
+
+- [Flutter](https://docs.flutter.dev/get-started/install) (stable channel)
+- Linux desktop: `clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev`
+- Android: JDK 17 and the Android SDK
+- macOS and iOS: Xcode
+- Windows: Visual Studio with the "Desktop development with C++" workload
+
+### Run
+
+```sh
+flutter pub get
+flutter run
+```
+
+### Test
+
+```sh
+dart run build_runner build
+flutter analyze
+flutter test
+```
+
+## Layout
+
+```
+lib/
+  main.dart          opens the database, then starts the app
+  app/               MaterialApp, home shell, launcher shortcuts, reminder sync
+  core/              pure helpers (dates, statistics)
+  content/           questionnaires, soothing exercises, emotions, evidence and references
+  data/              models, drift database, collections, Riverpod providers, backup
+  services/          notifications and sound playback
+  features/
+    breathing/       guided breathing, muscle relaxation and ambient sounds
+    measure/         PHQ-9, GAD-7 and AQ-10, scores and history
+    activities/      behavioural activation
+    thoughts/        thought records
+    problems/        structured problem solving
+    exposure/        graded exposure ladders and attempts
+    emotions/        emotion wheel
+    crisis/          journal: crisis log, calendar, crisis plan
+    sleep/           sleep diary
+    report/          PDF summary for a professional
+    reminders/       reminder settings and check-in schedule
+    backup/          encrypted export and restore
+    info/            sources, about and help pages
+  ui/                shared widgets, editor frame, formatting
+  l10n/              French and English strings
+```
+
+Pure logic (statistics, schedules, summaries) lives in its own file next to the pages that show it, and has unit tests under `test/` with the same layout.
+
+Adding a tool means adding its evidence entry first. If the evidence is not there, the tool goes to the "left out" list instead.

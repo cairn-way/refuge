@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3B50"/><stop offset="1" stop-color="#3F6E8C"/></linearGradient><radialGradient id="glow" cx="54" cy="70" r="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".9"/><stop offset=".5" stop-color="#F2B880" stop-opacity=".4"/><stop offset="1" stop-color="#F2B880" stop-opacity="0"/></radialGradient><linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2B5"/><stop offset="1" stop-color="#F2B880"/></linearGradient></defs><g transform="translate(54 54) scale(0.7) translate(-54 -54)"><path d="M22 86 V54 a32 32 0 0 1 64 0 V86" fill="none" stroke="#F4EBDD" stroke-opacity=".22" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M30 86 V56 a24 24 0 0 1 48 0 V86 Z" fill="#162C3B"/>
+<circle cx="54" cy="70" r="26" fill="url(#glow)"/>
+<path d="M30 86 V56 a24 24 0 0 1 48 0 V86" fill="none" stroke="#F4EBDD" stroke-width="5" stroke-linecap="round"/>
+<path d="M54 58 C48 65 47 69 47 72 a7 7 0 0 0 14 0 C61 69 60 65 54 58 Z" fill="url(#flame)"/>
+<path d="M54 66 C51.5 69 51 71 51 72.5 a3 3 0 0 0 6 0 C57 71 56.5 69 54 66 Z" fill="#FFF6E6"/></g></svg>

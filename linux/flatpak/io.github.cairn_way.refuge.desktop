@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Refuge
+Comment=Self-help for mood and anxiety, with tools backed by research
+Comment[fr]=Auto-assistance pour l'humeur et l'anxiété, avec des outils validés par la recherche
+Exec=refuge
+Icon=io.github.cairn_way.refuge
+Categories=Utility;
+Keywords=anxiety;mood;breathing;journal;anxiété;humeur;respiration;
+StartupWMClass=io.github.cairn_way.refuge

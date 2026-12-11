@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.cairn_way.refuge</id>
+  <name>Refuge</name>
+  <summary>Self-help for mood and anxiety, with tools backed by research</summary>
+  <summary xml:lang="fr">Auto-assistance pour l'humeur et l'anxiété, avec des outils validés par la recherche</summary>
+  <developer id="io.github.cairn_way">
+    <name>Cairn Way</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Refuge only ships tools backed by peer-reviewed research: guided breathing, muscle relaxation, graded exposure, thought records, a sleep diary, a crisis log and plan, and more. Each tool shows what the studies found, how strong the evidence is, and the references.</p>
+    <p>Everything stays on the device, in an encrypted database. Refuge is not a medical device and does not replace care.</p>
+  </description>
+  <launchable type="desktop-id">io.github.cairn_way.refuge.desktop</launchable>
+  <url type="homepage">https://github.com/cairn-way/refuge</url>
+  <url type="bugtracker">https://github.com/cairn-way/refuge/issues</url>
+  <url type="vcs-browser">https://github.com/cairn-way/refuge</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-11"/>
+  </releases>
+</component>

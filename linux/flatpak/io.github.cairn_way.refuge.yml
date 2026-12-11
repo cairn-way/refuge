@@ -1,0 +1,34 @@
+app-id: io.github.cairn_way.refuge
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: refuge
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # flutter_secure_storage keeps the database key through libsecret.
+  - --talk-name=org.freedesktop.secrets
+modules:
+  - name: refuge
+    buildsystem: simple
+    build-commands:
+      - cp -r bundle /app/refuge
+      - mkdir -p /app/bin
+      - ln -s /app/refuge/refuge /app/bin/refuge
+      - install -Dm644 io.github.cairn_way.refuge.desktop -t /app/share/applications
+      - install -Dm644 io.github.cairn_way.refuge.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 refuge.svg /app/share/icons/hicolor/scalable/apps/io.github.cairn_way.refuge.svg
+    sources:
+      # The CI builds the Flutter bundle first and drops it here.
+      - type: dir
+        path: bundle
+        dest: bundle
+      - type: file
+        path: io.github.cairn_way.refuge.desktop
+      - type: file
+        path: io.github.cairn_way.refuge.metainfo.xml
+      - type: file
+        path: ../../assets/icon/refuge.svg

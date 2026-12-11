@@ -100,3 +100,7 @@ lib/
 Pure logic (statistics, schedules, summaries) lives in its own file next to the pages that show it, and has unit tests under `test/` with the same layout.
 
 Adding a tool means adding its evidence entry first. If the evidence is not there, the tool goes to the "left out" list instead.
+
+## License
+
+GPL-3.0-or-later, see [LICENSE](LICENSE). The Roboto fonts are under the Apache License 2.0 (`assets/fonts/Roboto_LICENSE.txt`) and the sounds under CC0 1.0 (see above).

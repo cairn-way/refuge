@@ -45,9 +45,16 @@ class _CrisisEntryEditPageState extends ConsumerState<CrisisEntryEditPage> {
   late final _helped = TextEditingController(text: widget.entry?.helped);
   late final _madeWorse = TextEditingController(text: widget.entry?.madeWorse);
 
+  List<TextEditingController> get _controllers => [
+    _situation,
+    _warningSigns,
+    _helped,
+    _madeWorse,
+  ];
+
   @override
   void dispose() {
-    for (final c in [_situation, _warningSigns, _helped, _madeWorse]) {
+    for (final c in _controllers) {
       c.dispose();
     }
     super.dispose();
@@ -106,6 +113,16 @@ class _CrisisEntryEditPageState extends ConsumerState<CrisisEntryEditPage> {
     final entry = widget.entry;
     return EditorScaffold(
       title: l10n.crisisEntry,
+      values: () => [
+        _at,
+        _kind,
+        for (final t in crisisTriggers.keys) _triggers.contains(t),
+        _sensoryLoad,
+        _fatigue,
+        _feelings.emotions.join(' '),
+        _feelings.signals.join(' '),
+        for (final c in _controllers) c.text.trim(),
+      ],
       onSave: _save,
       onDelete: entry == null
           ? null

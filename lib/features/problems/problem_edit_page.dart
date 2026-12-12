@@ -63,10 +63,11 @@ class _ProblemEditPageState extends ConsumerState<ProblemEditPage> {
     super.dispose();
   }
 
+  ({List<ProblemOption> options, int? chosen}) get _compact =>
+      compactOptions([for (final o in _options) o.value], _chosen);
+
   Future<void> _save() {
-    final compact = compactOptions([
-      for (final o in _options) o.value,
-    ], _chosen);
+    final compact = _compact;
     return ref
         .read(problemRecordsProvider.notifier)
         .save(
@@ -101,6 +102,15 @@ class _ProblemEditPageState extends ConsumerState<ProblemEditPage> {
         return EditorScaffold(
           title: l10n.problemSolving,
           canSave: _problem.text.trim().isNotEmpty,
+          values: () {
+            final compact = _compact;
+            return [
+              for (final c in [_problem, _goal, _plan, _outcome]) c.text.trim(),
+              for (final o in compact.options) ...[o.text, o.pros, o.cons],
+              compact.chosen,
+              _solved,
+            ];
+          },
           onSave: _save,
           onDelete: record == null
               ? null

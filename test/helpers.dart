@@ -10,6 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:refuge/app/app.dart';
 import 'package:refuge/data/collections.dart';
 import 'package:refuge/data/database.dart';
+import 'package:refuge/l10n/app_localizations.dart';
+import 'package:refuge/ui/routes.dart';
 
 AppDatabase testDatabase() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -25,6 +27,22 @@ Widget testApp(
 }) => ProviderScope(
   overrides: [databaseProvider.overrideWithValue(db), ...overrides],
   child: RefugeApp(locale: locale),
+);
+
+/// [page] opened over a first route, so that it can be left.
+Widget testRoute(AppDatabase db, Widget page) => ProviderScope(
+  overrides: [databaseProvider.overrideWithValue(db)],
+  child: MaterialApp(
+    locale: const Locale('fr'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Builder(
+      builder: (context) => TextButton(
+        onPressed: () => pushPage<void>(context, page),
+        child: const Text('open'),
+      ),
+    ),
+  ),
 );
 
 void useTallView(WidgetTester tester) {

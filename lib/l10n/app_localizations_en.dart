@@ -40,6 +40,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String get unsavedQuestion =>
+      'Leave without saving? What you just entered will be lost.';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get leave => 'Leave';
+
+  @override
   String get done => 'Done';
 
   @override

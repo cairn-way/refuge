@@ -40,6 +40,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get delete => 'Supprimer';
 
   @override
+  String get unsavedQuestion =>
+      'Quitter sans enregistrer ? Ce que vous venez de saisir sera perdu.';
+
+  @override
+  String get stay => 'Rester';
+
+  @override
+  String get leave => 'Quitter';
+
+  @override
   String get done => 'Terminé';
 
   @override

@@ -14,6 +14,9 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  FLUTTER_VERSION: 3.50.2
+
 defaults:
   run:
     shell: bash
@@ -26,10 +29,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: ./.github/actions/setup-flutter
         with:
-          flutter-version: 3.50.2
-          channel: stable
+          version: ${{ env.FLUTTER_VERSION }}
       - run: flutter pub get
       - name: Check that generated code is up to date
         run: |
@@ -53,10 +55,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: ./.github/actions/setup-flutter
         with:
-          flutter-version: 3.50.2
-          channel: stable
+          version: ${{ env.FLUTTER_VERSION }}
       - run: flutter build apk --release --split-per-abi --target-platform android-arm64
 
   linux:
@@ -70,10 +71,9 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: ./.github/actions/setup-flutter
         with:
-          flutter-version: 3.50.2
-          channel: stable
+          version: ${{ env.FLUTTER_VERSION }}
       - run: flutter build linux --release
 
   pr-title:

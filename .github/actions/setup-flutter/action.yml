@@ -13,6 +13,8 @@ runs:
       run: |
         sdk="${RUNNER_TEMP}/flutter"
         git clone --quiet --depth 1 --branch "${VERSION}" https://github.com/flutter/flutter.git "${sdk}"
+        # Flutter takes its channel from the branch name, a detached tag reads as a user branch.
+        git -C "${sdk}" switch --quiet --create stable
         echo "${sdk}/bin" >> "${GITHUB_PATH}"
     - shell: bash
       run: flutter --version

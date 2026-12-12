@@ -39,7 +39,7 @@ The schema lives in `lib/data/database.dart`. After changing a table, run `dart 
 | Platform | Release build | Tested on a device |
 |---|---|---|
 | Android | APK, signed | yes |
-| Linux | archive and Flatpak | no |
+| Linux | archive and Flatpak | yes, on Ubuntu 26.04 (X11) |
 | Windows | archive | no |
 | macOS | disk image, ad-hoc signature | no |
 | Web | GitHub Pages | yes, in Firefox |

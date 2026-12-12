@@ -24,3 +24,10 @@ target_link_libraries(${BINARY_NAME} PRIVATE flutter)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
 
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
+
+# The Flutter engine exports an unwinder of its own. When it comes first in the
+# lookup order, a C++ exception thrown by a plugin aborts the app before the
+# plugin can catch it, and flutter_secure_storage throws whenever the keyring
+# fails. Listing libgcc_s first lets its unwinder win.
+target_link_options(${BINARY_NAME} PRIVATE
+  "LINKER:--push-state,--no-as-needed,-lgcc_s,--pop-state")

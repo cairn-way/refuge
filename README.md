@@ -30,7 +30,9 @@ The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](http
 
 ## Data
 
-Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup is off, since a restored database would come without its key. There is no account, server or analytics.
+Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup and the transfer to a new phone are off, since the database would arrive without its key. There is no account, server or analytics.
+
+The key is never replaced while a database exists. On Android the plugin is told not to erase its storage when the Keystore fails (`resetOnError: false`). If the key or the database cannot be read, Refuge opens on a recovery screen, with the help lines still in reach. It offers to try again, to restore a backup file or to start over. The last two move the database into a `set-aside-<date>` folder next to it and never delete it.
 
 The schema lives in `lib/data/database.dart`. See [Change the database schema](#change-the-database-schema) before editing a table.
 
@@ -77,6 +79,8 @@ flutter analyze
 flutter test
 ```
 
+On Linux, `tool/start_without_keyring.sh` starts the release build on a session bus that has no keyring and checks that it stays up, on its recovery screen.
+
 ### Change the database schema
 
 Raise `schemaVersion` in `lib/data/database.dart`, then run `dart run drift_dev make-migrations`. It saves the new schema in `drift_schemas/` and generates the `fromXToY` step to fill in. `test/drift/` checks every migration against the saved schemas, and the CI fails if a schema change was not saved.
@@ -85,8 +89,8 @@ Raise `schemaVersion` in `lib/data/database.dart`, then run `dart run drift_dev 
 
 ```
 lib/
-  main.dart          opens the database, then starts the app
-  app/               MaterialApp, home shell, launcher shortcuts, reminder sync
+  main.dart          starts the app
+  app/               startup and recovery screen, MaterialApp, home shell, launcher shortcuts, reminder sync
   core/              pure helpers (dates, statistics)
   content/           questionnaires, soothing exercises, emotions, evidence and references
   data/              models, drift database, collections, Riverpod providers, backup

@@ -9,9 +9,10 @@ import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/colors.dart';
 
 class RefugeApp extends StatelessWidget {
-  const RefugeApp({super.key, this.locale});
+  const RefugeApp({super.key, this.locale, this.home = const HomeShell()});
 
   final Locale? locale;
+  final Widget home;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,7 @@ class RefugeApp extends StatelessWidget {
         brightness: Brightness.dark,
         fontFamily: 'Roboto',
       ),
-      home: const HomeShell(),
+      home: home,
     );
   }
 }

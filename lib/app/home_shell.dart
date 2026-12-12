@@ -132,18 +132,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           icon: const Icon(Icons.shield_outlined),
           onPressed: _openPlan,
         ),
-        Padding(
-          padding: const EdgeInsets.only(left: 4),
-          child: FilledButton.tonalIcon(
-            style: FilledButton.styleFrom(
-              backgroundColor: theme.colorScheme.errorContainer,
-              foregroundColor: theme.colorScheme.onErrorContainer,
-            ),
-            onPressed: () => openHelp(context),
-            icon: const Icon(Icons.call, size: 18),
-            label: Text(l10n.getHelp),
-          ),
-        ),
+        const Padding(padding: EdgeInsets.only(left: 4), child: HelpButton()),
         PopupMenuButton<void>(
           itemBuilder: (context) => [
             for (final (label, page) in [

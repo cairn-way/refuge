@@ -32,7 +32,7 @@ The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](http
 
 Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup is off, since a restored database would come without its key. There is no account, server or analytics.
 
-The schema lives in `lib/data/database.dart`. After changing a table, run `dart run build_runner build` and bump `schemaVersion` with a migration.
+The schema lives in `lib/data/database.dart`. See [Change the database schema](#change-the-database-schema) before editing a table.
 
 ## Platforms
 

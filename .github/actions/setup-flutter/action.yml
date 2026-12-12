@@ -1,0 +1,20 @@
+name: Set up Flutter
+description: Install the Flutter SDK from its official repository at a release tag.
+inputs:
+  version:
+    description: Flutter release tag
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        sdk="${RUNNER_TEMP}/flutter"
+        git clone --quiet --depth 1 --branch "${VERSION}" https://github.com/flutter/flutter.git "${sdk}"
+        # Flutter takes its channel from the branch name, a detached tag reads as a user branch.
+        git -C "${sdk}" switch --quiet --create stable
+        echo "${sdk}/bin" >> "${GITHUB_PATH}"
+    - shell: bash
+      run: flutter --version

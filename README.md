@@ -36,13 +36,14 @@ The schema lives in `lib/data/database.dart`. After changing a table, run `dart 
 
 ## Platforms
 
-| Platform | Status |
-|---|---|
-| Linux | builds expected, not tested yet |
-| Android | builds expected, not tested yet |
-| Windows | builds expected, not tested yet |
-| macOS | builds expected, not tested yet |
-| iOS | builds expected, not tested yet |
+| Platform | Release build | Tested on a device |
+|---|---|---|
+| Android | APK, signed | yes |
+| Linux | archive and Flatpak | no |
+| Windows | archive | no |
+| macOS | disk image, ad-hoc signature | no |
+| Web | GitHub Pages | yes, in Firefox |
+| iOS | none (needs an Apple Developer account) | no |
 
 ## Installation
 

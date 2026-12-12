@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - v*
+  workflow_dispatch:
 
 permissions: {}
 
@@ -35,7 +36,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           pubspec="$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)"
-          if [ "v${pubspec}" != "${TAG}" ]; then
+          if [ "${GITHUB_EVENT_NAME}" = push ] && [ "v${pubspec}" != "${TAG}" ]; then
             echo "::error::Tag ${TAG} does not match pubspec version ${pubspec}"
             exit 1
           fi
@@ -234,6 +235,7 @@ jobs:
   pages:
     name: GitHub Pages
     needs: web
+    if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     permissions:
       pages: write
@@ -248,6 +250,7 @@ jobs:
   release:
     name: GitHub release
     needs: [android, flatpak, linux, windows, macos, web]
+    if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     permissions:
       contents: write

@@ -15,6 +15,23 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "The Flatpak runtime and the container that builds it move together.",
+      "managerFilePatterns": [
+        "/^linux/flatpak/.+\\.ya?ml$/",
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "runtime-version: '(?<currentValue>\\d+)'",
+        "flatpak-github-actions:gnome-(?<currentValue>\\d+)"
+      ],
+      "depNameTemplate": "ghcr.io/flathub-infra/flatpak-github-actions",
+      "packageNameTemplate": "ghcr.io/flathub-infra/flatpak-github-actions",
+      "datasourceTemplate": "docker",
+      "extractVersionTemplate": "^gnome-(?<version>\\d+)$",
+      "versioningTemplate": "regex:^(?<major>\\d+)$"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
       "matchStrings": ["(?:flutter-version|FLUTTER_VERSION): (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "depNameTemplate": "flutter",

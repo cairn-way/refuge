@@ -8,6 +8,10 @@
   ],
   "timezone": "Europe/Paris",
   "schedule": ["on monday"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["on monday"]
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -37,7 +41,7 @@
     },
     {
       "description": "Provided by the Flutter SDK, not published to any Maven repository.",
-      "matchPackageNames": ["dev.flutter.flutter-plugin-loader"],
+      "matchDepNames": ["dev.flutter.flutter-plugin-loader"],
       "enabled": false
     },
     {

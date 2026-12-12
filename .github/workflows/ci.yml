@@ -37,6 +37,8 @@ jobs:
         run: |
           flutter gen-l10n
           dart run build_runner build --delete-conflicting-outputs
+          dart run drift_dev make-migrations
+          git add --intent-to-add .
           git diff --exit-code
       - run: dart format --output=none --set-exit-if-changed lib test tool
       - run: flutter analyze

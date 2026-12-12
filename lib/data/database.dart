@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:refuge/data/database.steps.dart';
 import 'package:refuge/data/models.dart';
 
 part 'database.g.dart';
@@ -186,12 +187,12 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-    onUpgrade: (m, from, to) async {
-      if (from < 2) {
-        await m.createTable(exposureLadders);
-        await m.createTable(exposureAttempts);
-      }
-    },
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.createTable(schema.exposureLadders);
+        await m.createTable(schema.exposureAttempts);
+      },
+    ),
   );
 
   Future<String?> setting(String key) async {

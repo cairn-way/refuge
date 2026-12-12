@@ -77,6 +77,10 @@ flutter analyze
 flutter test
 ```
 
+### Change the database schema
+
+Raise `schemaVersion` in `lib/data/database.dart`, then run `dart run drift_dev make-migrations`. It saves the new schema in `drift_schemas/` and generates the `fromXToY` step to fill in. `test/drift/` checks every migration against the saved schemas, and the CI fails if a schema change was not saved.
+
 ## Layout
 
 ```

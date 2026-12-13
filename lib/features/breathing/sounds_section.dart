@@ -31,7 +31,11 @@ class SoundsSection extends ConsumerWidget {
                 showCheckmark: false,
                 label: Text(sound.name.of(context)),
                 selected: state.playing?.id == sound.id,
-                onSelected: (_) => controller.toggle(sound),
+                onSelected: (_) => controller.toggle(sound, (
+                  title: l10n.ambientSounds,
+                  text: sound.name.of(context),
+                  stopLabel: l10n.finishNow,
+                )),
               ),
           ],
         ),

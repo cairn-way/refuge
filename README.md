@@ -28,6 +28,8 @@ A positive answer to PHQ-9 item 9 shows the French suicide prevention line (3114
 
 The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](https://bigsoundbank.com), released under CC0 1.0 (sounds 1046, 1019, 0823 and 3322). They were made into seamless loops with a 3-second crossfade, loudness-normalised and encoded as Ogg Vorbis.
 
+On Android, a foreground service keeps a sound playing once the phone is locked. It shows a notification with a Stop button and holds a wake lock, so that the timer still ends the sound with the screen off. The service also holds the audio focus. A call pauses the sound, and another app that starts playing stops it, as does unplugging headphones. This is what the `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `WAKE_LOCK` permissions are for.
+
 ## Data
 
 Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup and the transfer to a new phone are off, since the database would arrive without its key. There is no account, server or analytics.

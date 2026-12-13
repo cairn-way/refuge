@@ -5,15 +5,19 @@ import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 
 class PlanActivityDialog extends StatefulWidget {
-  const PlanActivityDialog({super.key});
+  const PlanActivityDialog({super.key, this.activity});
+
+  /// The planned activity to change, or null to plan a new one.
+  final Activity? activity;
 
   @override
   State<PlanActivityDialog> createState() => PlanActivityDialogState();
 }
 
 class PlanActivityDialogState extends State<PlanActivityDialog> {
-  final _title = TextEditingController();
-  var _date = DateUtils.dateOnly(DateTime.now());
+  late final _title = TextEditingController(text: widget.activity?.title);
+  late var _date =
+      widget.activity?.plannedFor ?? DateUtils.dateOnly(DateTime.now());
 
   @override
   void dispose() {
@@ -23,27 +27,30 @@ class PlanActivityDialogState extends State<PlanActivityDialog> {
 
   Future<void> _pickDate() async {
     final today = DateUtils.dateOnly(DateTime.now());
+    final earliest = today.subtract(const Duration(days: 30));
     final picked = await showDatePicker(
       context: context,
       initialDate: _date,
-      firstDate: today.subtract(const Duration(days: 30)),
+      firstDate: _date.isBefore(earliest) ? _date : earliest,
       lastDate: today.add(const Duration(days: 365)),
     );
     if (picked != null) setState(() => _date = picked);
   }
 
   void _submit() {
-    if (_title.text.trim().isEmpty) return;
-    Navigator.of(
-      context,
-    ).pop(Activity(id: newId(), title: _title.text.trim(), plannedFor: _date));
+    final title = _title.text.trim();
+    if (title.isEmpty) return;
+    Navigator.of(context).pop(
+      widget.activity?.replan(title: title, plannedFor: _date) ??
+          Activity(id: newId(), title: title, plannedFor: _date),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
-      title: Text(l10n.planActivity),
+      title: Text(widget.activity == null ? l10n.planActivity : l10n.edit),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

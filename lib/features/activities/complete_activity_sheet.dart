@@ -14,8 +14,8 @@ class CompleteActivitySheet extends StatefulWidget {
 }
 
 class CompleteActivitySheetState extends State<CompleteActivitySheet> {
-  int? _pleasure;
-  int? _mastery;
+  late int? _pleasure = widget.activity.pleasure;
+  late int? _mastery = widget.activity.mastery;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class CompleteActivitySheetState extends State<CompleteActivitySheet> {
           FilledButton(
             onPressed: () => Navigator.of(context).pop(
               widget.activity.complete(
-                at: DateTime.now(),
+                at: widget.activity.doneAt ?? DateTime.now(),
                 pleasure: _pleasure,
                 mastery: _mastery,
               ),

@@ -122,6 +122,16 @@ class Activity implements Entry {
 
   bool get done => doneAt != null;
 
+  Activity replan({required String title, required DateTime plannedFor}) =>
+      Activity(
+        id: id,
+        title: title,
+        plannedFor: plannedFor,
+        doneAt: doneAt,
+        pleasure: pleasure,
+        mastery: mastery,
+      );
+
   Activity complete({required DateTime at, int? pleasure, int? mastery}) =>
       Activity(
         id: id,

@@ -71,6 +71,13 @@ class _AttemptEditPageState extends ConsumerState<AttemptEditPage> {
         );
     return EditorScaffold(
       title: l10n.attempt,
+      values: () => [
+        _expectation.text.trim(),
+        _outcome.text.trim(),
+        _before,
+        _peak,
+        _after,
+      ],
       onSave: _save,
       onDelete: attempt == null
           ? null

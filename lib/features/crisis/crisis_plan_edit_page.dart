@@ -32,17 +32,19 @@ class _CrisisPlanEditPageState extends ConsumerState<CrisisPlanEditPage> {
     text: widget.plan.messageForOthers,
   );
 
+  List<TextEditingController> get _controllers => [
+    _warningSigns,
+    _whatHelps,
+    _askOthers,
+    _safePlace,
+    _contactName,
+    _contactPhone,
+    _message,
+  ];
+
   @override
   void dispose() {
-    for (final c in [
-      _warningSigns,
-      _whatHelps,
-      _askOthers,
-      _safePlace,
-      _contactName,
-      _contactPhone,
-      _message,
-    ]) {
+    for (final c in _controllers) {
       c.dispose();
     }
     super.dispose();
@@ -67,6 +69,7 @@ class _CrisisPlanEditPageState extends ConsumerState<CrisisPlanEditPage> {
     final l10n = AppLocalizations.of(context);
     return EditorScaffold(
       title: l10n.crisisPlan,
+      values: () => [for (final c in _controllers) c.text.trim()],
       onSave: _save,
       children: [
         Text(l10n.planEditIntro),

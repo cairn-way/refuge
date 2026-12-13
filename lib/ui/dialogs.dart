@@ -6,6 +6,7 @@ Future<bool> confirm(
   BuildContext context,
   String message, {
   String? confirmLabel,
+  String? cancelLabel,
 }) async {
   final l10n = AppLocalizations.of(context);
   final confirmed = await showDialog<bool>(
@@ -15,7 +16,7 @@ Future<bool> confirm(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(l10n.cancel),
+          child: Text(cancelLabel ?? l10n.cancel),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),

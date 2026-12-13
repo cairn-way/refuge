@@ -76,6 +76,12 @@ class _LadderEditPageState extends ConsumerState<LadderEditPage> {
       builder: (context, _) => EditorScaffold(
         title: l10n.exposureLadder,
         canSave: _fear.text.trim().isNotEmpty,
+        values: () => [
+          _fear.text.trim(),
+          _goal.text.trim(),
+          for (final s in _steps)
+            if (s.text.text.trim().isNotEmpty) ...[s.id, s.value.text, s.fear],
+        ],
         onSave: _save,
         onDelete: ladder == null ? null : () => deleteLadder(ref, ladder),
         deleteQuestion: l10n.deleteLadderQuestion,

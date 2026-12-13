@@ -155,6 +155,24 @@ abstract class AppLocalizations {
   /// **'Supprimer'**
   String get delete;
 
+  /// No description provided for @unsavedQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter sans enregistrer ? Ce que vous venez de saisir sera perdu.'**
+  String get unsavedQuestion;
+
+  /// No description provided for @stay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rester'**
+  String get stay;
+
+  /// No description provided for @leave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter'**
+  String get leave;
+
   /// No description provided for @done.
   ///
   /// In fr, this message translates to:

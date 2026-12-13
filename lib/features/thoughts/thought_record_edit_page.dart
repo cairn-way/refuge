@@ -90,6 +90,11 @@ class _ThoughtRecordEditPageState extends ConsumerState<ThoughtRecordEditPage> {
       builder: (context, _) => EditorScaffold(
         title: l10n.thoughtRecord,
         canSave: _canSave,
+        values: () => [
+          for (final c in _controllers) c.text.trim(),
+          _before,
+          _after,
+        ],
         onSave: _save,
         onDelete: record == null
             ? null

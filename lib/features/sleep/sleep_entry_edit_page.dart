@@ -104,8 +104,11 @@ class _SleepEntryEditPageState extends ConsumerState<SleepEntryEditPage> {
     final theme = Theme.of(context);
     final entry = _entry;
     return EditorScaffold(
+      // A night loaded from the log is not an unsaved change.
+      key: ValueKey(entry?.id),
       title: l10n.logNight,
       canSave: _canSave,
+      values: () => [_night, _bed, _wake, _latency, _awakenings, _quality],
       onSave: _save,
       onDelete: entry == null
           ? null

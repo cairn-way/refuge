@@ -9,13 +9,6 @@ import 'package:refuge/services/screen_awake.dart';
 
 import '../../helpers.dart';
 
-class FakeScreen implements ScreenAwake {
-  final kept = <bool>[];
-
-  @override
-  Future<void> keep(bool on) async => kept.add(on);
-}
-
 List<MethodCall> recordPulses(WidgetTester tester) {
   final pulses = <MethodCall>[];
   final messenger = tester.binding.defaultBinaryMessenger;

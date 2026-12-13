@@ -43,64 +43,67 @@ class CrisisPlanView extends StatelessWidget {
         ],
       ),
     );
-    return Scaffold(
-      backgroundColor: AppColors.nightBackground,
-      body: SafeArea(
-        child: PageBody(
-          children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: IconButton(
-                tooltip: l10n.close,
-                iconSize: 32,
-                color: AppColors.nightText,
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ),
-            if (plan.whatHelps.isNotEmpty)
-              section(l10n.planDoNow, plan.whatHelps),
-            if (plan.safePlace.isNotEmpty)
-              section(l10n.planGoTo, plan.safePlace),
-            if (plan.messageForOthers.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 32),
-                child: OutlinedButton.icon(
-                  style: _bigButton,
-                  onPressed: () => pushInstant<void>(
-                    context,
-                    _MessageScreen(message: plan.messageForOthers),
-                  ),
-                  icon: const Icon(Icons.front_hand_outlined),
-                  label: Text(l10n.showMessage),
+    return KeepScreenOn(
+      idleLimit: const Duration(minutes: 10),
+      child: Scaffold(
+        backgroundColor: AppColors.nightBackground,
+        body: SafeArea(
+          child: PageBody(
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  tooltip: l10n.close,
+                  iconSize: 32,
+                  color: AppColors.nightText,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ),
-            if (plan.contactPhone.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 32),
-                child: OutlinedButton.icon(
-                  style: _bigButton,
-                  onPressed: () => launchUrl(
-                    Uri(
-                      scheme: 'sms',
-                      path: plan.contactPhone.replaceAll(' ', ''),
+              if (plan.whatHelps.isNotEmpty)
+                section(l10n.planDoNow, plan.whatHelps),
+              if (plan.safePlace.isNotEmpty)
+                section(l10n.planGoTo, plan.safePlace),
+              if (plan.messageForOthers.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
+                  child: OutlinedButton.icon(
+                    style: _bigButton,
+                    onPressed: () => pushInstant<void>(
+                      context,
+                      _MessageScreen(message: plan.messageForOthers),
                     ),
+                    icon: const Icon(Icons.front_hand_outlined),
+                    label: Text(l10n.showMessage),
                   ),
-                  icon: const Icon(Icons.sms_outlined),
-                  label: Text(
-                    l10n.textContact(
-                      plan.contactName.isEmpty
-                          ? plan.contactPhone
-                          : plan.contactName,
+                ),
+              if (plan.contactPhone.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
+                  child: OutlinedButton.icon(
+                    style: _bigButton,
+                    onPressed: () => launchUrl(
+                      Uri(
+                        scheme: 'sms',
+                        path: plan.contactPhone.replaceAll(' ', ''),
+                      ),
+                    ),
+                    icon: const Icon(Icons.sms_outlined),
+                    label: Text(
+                      l10n.textContact(
+                        plan.contactName.isEmpty
+                            ? plan.contactPhone
+                            : plan.contactName,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            if (plan.warningSigns.isNotEmpty)
-              section(l10n.planSigns, plan.warningSigns),
-            if (plan.askOthers.isNotEmpty)
-              section(l10n.planAskOthers, plan.askOthers),
-          ],
+              if (plan.warningSigns.isNotEmpty)
+                section(l10n.planSigns, plan.warningSigns),
+              if (plan.askOthers.isNotEmpty)
+                section(l10n.planAskOthers, plan.askOthers),
+            ],
+          ),
         ),
       ),
     );

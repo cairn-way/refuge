@@ -1187,6 +1187,66 @@ abstract class AppLocalizations {
   /// **'Ce fichier n\'est pas une sauvegarde Refuge.'**
   String get invalidBackup;
 
+  /// No description provided for @recoveryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuge n\'arrive pas à ouvrir vos données'**
+  String get recoveryTitle;
+
+  /// No description provided for @recoveryKeyUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le trousseau du système, qui garde la clé de chiffrement, ne répond pas. Vos données n\'ont pas été modifiées. Réessayez, et redémarrez l\'appareil si cela continue.'**
+  String get recoveryKeyUnreadable;
+
+  /// No description provided for @recoveryKeyLost.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé de chiffrement n\'est plus dans le trousseau du système. Sans elle, les données enregistrées ici ne peuvent plus être lues.'**
+  String get recoveryKeyLost;
+
+  /// No description provided for @recoveryUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le fichier de données est illisible. Il est abîmé, ou sa clé de chiffrement a changé.'**
+  String get recoveryUnreadable;
+
+  /// No description provided for @recoveryOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez restaurer un fichier de sauvegarde, ou repartir de zéro. Dans les deux cas, le fichier actuel reste sur l\'appareil, mis de côté.'**
+  String get recoveryOptions;
+
+  /// No description provided for @retry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get retry;
+
+  /// No description provided for @startOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repartir de zéro'**
+  String get startOver;
+
+  /// No description provided for @startOverQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuge repartira sans aucune donnée. Le fichier actuel sera mis de côté et Refuge ne s\'en servira plus.'**
+  String get startOverQuestion;
+
+  /// No description provided for @startOverKeyWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si le trousseau ne répond toujours pas, la clé de chiffrement sera effacée et les données actuelles ne pourront plus jamais être lues.'**
+  String get startOverKeyWarning;
+
+  /// No description provided for @recoveryDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail technique : {error}'**
+  String recoveryDetail(String error);
+
   /// No description provided for @calendar.
   ///
   /// In fr, this message translates to:

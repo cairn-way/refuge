@@ -657,6 +657,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidBackup => 'This file is not a Refuge backup.';
 
   @override
+  String get recoveryTitle => 'Refuge cannot open your data';
+
+  @override
+  String get recoveryKeyUnreadable =>
+      'The system keychain, which holds the encryption key, is not answering. Your data has not been changed. Try again, and restart the device if it keeps happening.';
+
+  @override
+  String get recoveryKeyLost =>
+      'The encryption key is no longer in the system keychain. Without it, the data stored here can no longer be read.';
+
+  @override
+  String get recoveryUnreadable =>
+      'The data file cannot be read. It is damaged, or its encryption key has changed.';
+
+  @override
+  String get recoveryOptions =>
+      'You can restore a backup file, or start over. Either way, the current file stays on the device, set aside.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get startOver => 'Start over';
+
+  @override
+  String get startOverQuestion =>
+      'Refuge will start with no data. The current file will be set aside and Refuge will no longer use it.';
+
+  @override
+  String get startOverKeyWarning =>
+      'If the keychain is still not answering, the encryption key will be erased and the current data can never be read again.';
+
+  @override
+  String recoveryDetail(String error) {
+    return 'Technical detail: $error';
+  }
+
+  @override
   String get calendar => 'Calendar';
 
   @override

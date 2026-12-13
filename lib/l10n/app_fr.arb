@@ -361,6 +361,23 @@
   "restoreDone": "Données restaurées.",
   "wrongPassword": "Mot de passe incorrect.",
   "invalidBackup": "Ce fichier n'est pas une sauvegarde Refuge.",
+  "recoveryTitle": "Refuge n'arrive pas à ouvrir vos données",
+  "recoveryKeyUnreadable": "Le trousseau du système, qui garde la clé de chiffrement, ne répond pas. Vos données n'ont pas été modifiées. Réessayez, et redémarrez l'appareil si cela continue.",
+  "recoveryKeyLost": "La clé de chiffrement n'est plus dans le trousseau du système. Sans elle, les données enregistrées ici ne peuvent plus être lues.",
+  "recoveryUnreadable": "Le fichier de données est illisible. Il est abîmé, ou sa clé de chiffrement a changé.",
+  "recoveryOptions": "Vous pouvez restaurer un fichier de sauvegarde, ou repartir de zéro. Dans les deux cas, le fichier actuel reste sur l'appareil, mis de côté.",
+  "retry": "Réessayer",
+  "startOver": "Repartir de zéro",
+  "startOverQuestion": "Refuge repartira sans aucune donnée. Le fichier actuel sera mis de côté et Refuge ne s'en servira plus.",
+  "startOverKeyWarning": "Si le trousseau ne répond toujours pas, la clé de chiffrement sera effacée et les données actuelles ne pourront plus jamais être lues.",
+  "recoveryDetail": "Détail technique : {error}",
+  "@recoveryDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "calendar": "Calendrier",
   "calendarHint": "Notez aussi les jours sans crise, d'un geste. Sur plusieurs semaines, vous voyez combien de crises il y a vraiment, et si ça s'améliore.",
   "todayQuestion": "Et aujourd'hui ?",

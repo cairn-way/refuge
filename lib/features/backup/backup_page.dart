@@ -6,6 +6,7 @@ import 'package:refuge/data/backup.dart';
 import 'package:refuge/data/database.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
+import 'package:refuge/features/backup/backup_file.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 
@@ -30,12 +31,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     try {
       return await task();
     } on BackupException catch (e) {
-      final l10n = AppLocalizations.of(context);
-      _tell(
-        e.error == BackupError.wrongPassword
-            ? l10n.wrongPassword
-            : l10n.invalidBackup,
-      );
+      _tell(backupErrorMessage(AppLocalizations.of(context), e));
       return null;
     } catch (e) {
       if (mounted) showError(context, e);
@@ -49,7 +45,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     final l10n = AppLocalizations.of(context);
     final password = await showDialog<String>(
       context: context,
-      builder: (_) => const _PasswordDialog(confirm: true),
+      builder: (_) => const BackupPasswordDialog(confirm: true),
     );
     if (password == null) return;
     final bytes = await _working(
@@ -67,17 +63,10 @@ class _BackupPageState extends ConsumerState<BackupPage> {
 
   Future<void> _restore() async {
     final l10n = AppLocalizations.of(context);
-    final file = await FilePicker.pickFile();
+    final file = await askForBackup(context);
     if (file == null || !mounted) return;
-    final bytes = await file.xFile.readAsBytes();
-    if (!mounted) return;
-    final password = await showDialog<String>(
-      context: context,
-      builder: (_) => const _PasswordDialog(confirm: false),
-    );
-    if (password == null) return;
     final data = await _working(
-      () => const BackupCodec().decode(bytes, password),
+      () => const BackupCodec().decode(file.bytes, file.password),
     );
     if (data == null || !mounted) return;
     if (!await confirm(
@@ -120,82 +109,6 @@ class _BackupPageState extends ConsumerState<BackupPage> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _PasswordDialog extends StatefulWidget {
-  const _PasswordDialog({required this.confirm});
-
-  final bool confirm;
-
-  @override
-  State<_PasswordDialog> createState() => _PasswordDialogState();
-}
-
-class _PasswordDialogState extends State<_PasswordDialog> {
-  final _form = GlobalKey<FormState>();
-  final _password = TextEditingController();
-  final _again = TextEditingController();
-
-  @override
-  void dispose() {
-    _password.dispose();
-    _again.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (_form.currentState!.validate()) Navigator.pop(context, _password.text);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      content: Form(
-        key: _form,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextFormField(
-              controller: _password,
-              obscureText: true,
-              autofocus: true,
-              decoration: InputDecoration(
-                labelText: l10n.backupPassword,
-                helperText: widget.confirm ? l10n.backupPasswordHint : null,
-                helperMaxLines: 3,
-              ),
-              validator: (v) => widget.confirm && (v ?? '').length < 8
-                  ? l10n.passwordTooShort
-                  : null,
-              onFieldSubmitted: widget.confirm ? null : (_) => _submit(),
-            ),
-            if (widget.confirm)
-              TextFormField(
-                controller: _again,
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: l10n.backupPasswordConfirm,
-                ),
-                validator: (v) =>
-                    v != _password.text ? l10n.passwordMismatch : null,
-                onFieldSubmitted: (_) => _submit(),
-              ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: _submit,
-          child: Text(widget.confirm ? l10n.createBackup : l10n.restore),
-        ),
-      ],
     );
   }
 }

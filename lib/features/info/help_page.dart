@@ -56,6 +56,26 @@ const helpLines = [
 Future<void> openHelp(BuildContext context) =>
     pushPage<void>(context, const HelpPage());
 
+/// Opens the help lines. It needs no stored data, so it stays usable when
+/// the database cannot be opened.
+class HelpButton extends StatelessWidget {
+  const HelpButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return FilledButton.tonalIcon(
+      style: FilledButton.styleFrom(
+        backgroundColor: scheme.errorContainer,
+        foregroundColor: scheme.onErrorContainer,
+      ),
+      onPressed: () => openHelp(context),
+      icon: const Icon(Icons.call, size: 18),
+      label: Text(AppLocalizations.of(context).getHelp),
+    );
+  }
+}
+
 class HelpPage extends StatelessWidget {
   const HelpPage({super.key});
 

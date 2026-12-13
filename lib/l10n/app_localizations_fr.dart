@@ -659,6 +659,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invalidBackup => 'Ce fichier n\'est pas une sauvegarde Refuge.';
 
   @override
+  String get recoveryTitle => 'Refuge n\'arrive pas à ouvrir vos données';
+
+  @override
+  String get recoveryKeyUnreadable =>
+      'Le trousseau du système, qui garde la clé de chiffrement, ne répond pas. Vos données n\'ont pas été modifiées. Réessayez, et redémarrez l\'appareil si cela continue.';
+
+  @override
+  String get recoveryKeyLost =>
+      'La clé de chiffrement n\'est plus dans le trousseau du système. Sans elle, les données enregistrées ici ne peuvent plus être lues.';
+
+  @override
+  String get recoveryUnreadable =>
+      'Le fichier de données est illisible. Il est abîmé, ou sa clé de chiffrement a changé.';
+
+  @override
+  String get recoveryOptions =>
+      'Vous pouvez restaurer un fichier de sauvegarde, ou repartir de zéro. Dans les deux cas, le fichier actuel reste sur l\'appareil, mis de côté.';
+
+  @override
+  String get retry => 'Réessayer';
+
+  @override
+  String get startOver => 'Repartir de zéro';
+
+  @override
+  String get startOverQuestion =>
+      'Refuge repartira sans aucune donnée. Le fichier actuel sera mis de côté et Refuge ne s\'en servira plus.';
+
+  @override
+  String get startOverKeyWarning =>
+      'Si le trousseau ne répond toujours pas, la clé de chiffrement sera effacée et les données actuelles ne pourront plus jamais être lues.';
+
+  @override
+  String recoveryDetail(String error) {
+    return 'Détail technique : $error';
+  }
+
+  @override
   String get calendar => 'Calendrier';
 
   @override

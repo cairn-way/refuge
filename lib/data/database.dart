@@ -195,6 +195,11 @@ class AppDatabase extends _$AppDatabase {
     ),
   );
 
+  /// Reads the schema, which fails on a damaged file or with the wrong key.
+  /// Without it the failure would only show later, in every screen.
+  Future<void> checkReadable() =>
+      customSelect('select count(*) from sqlite_master').get();
+
   Future<String?> setting(String key) async {
     final row = await (select(
       settings,

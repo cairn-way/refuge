@@ -11,6 +11,7 @@ import 'package:refuge/app/app.dart';
 import 'package:refuge/data/collections.dart';
 import 'package:refuge/data/database.dart';
 import 'package:refuge/l10n/app_localizations.dart';
+import 'package:refuge/services/screen_awake.dart';
 import 'package:refuge/ui/routes.dart';
 
 AppDatabase testDatabase() {
@@ -30,8 +31,12 @@ Widget testApp(
 );
 
 /// [page] opened over a first route, so that it can be left.
-Widget testRoute(AppDatabase db, Widget page) => ProviderScope(
-  overrides: [databaseProvider.overrideWithValue(db)],
+Widget testRoute(
+  AppDatabase db,
+  Widget page, {
+  List<Override> overrides = const [],
+}) => ProviderScope(
+  overrides: [databaseProvider.overrideWithValue(db), ...overrides],
   child: MaterialApp(
     locale: const Locale('fr'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -44,6 +49,13 @@ Widget testRoute(AppDatabase db, Widget page) => ProviderScope(
     ),
   ),
 );
+
+class FakeScreen implements ScreenAwake {
+  final kept = <bool>[];
+
+  @override
+  Future<void> keep(bool on) async => kept.add(on);
+}
 
 void useTallView(WidgetTester tester) {
   tester.view.physicalSize = const Size(1000, 4000);

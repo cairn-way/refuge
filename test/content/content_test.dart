@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:refuge/content/breathing.dart';
@@ -5,6 +7,7 @@ import 'package:refuge/content/evidence.dart';
 import 'package:refuge/content/exercises.dart';
 import 'package:refuge/content/questionnaires.dart';
 import 'package:refuge/content/relaxation.dart';
+import 'package:refuge/content/voice.dart';
 
 void main() {
   group('questionnaires', () {
@@ -126,5 +129,30 @@ void main() {
     for (final id in ids) {
       expect(evidenceById(id).references, isNotEmpty, reason: id);
     }
+  });
+
+  group('spoken guidance', () {
+    test('every line is recorded in every language', () {
+      for (final language in voiceLanguages) {
+        for (final line in voiceLines.keys) {
+          expect(
+            File('assets/${voiceAsset(line, language)}').existsSync(),
+            isTrue,
+            reason: '$language $line',
+          );
+        }
+      }
+    });
+
+    test('every exercise and muscle group has its lines', () {
+      for (final exercise in soothingExercises) {
+        expect(voiceLines, contains('intro_${exercise.id}'));
+      }
+      final groups = progressiveRelaxation.groups.map((g) => g.id).toList();
+      expect(groups.toSet(), hasLength(groups.length));
+      for (final group in groups) {
+        expect(voiceLines, contains('tense_$group'));
+      }
+    });
   });
 }

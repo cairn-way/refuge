@@ -126,6 +126,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breathingViewWave => 'Wave';
 
   @override
+  String get voiceCues => 'Spoken guidance';
+
+  @override
+  String get voiceCuesHint =>
+      'A voice explains the exercise, then says what to do at each step, so you can do it with your eyes closed. Mind the volume, or use headphones.';
+
+  @override
+  String get listenToInstructions => 'Listen to the instructions';
+
+  @override
+  String get skipInstructions => 'Skip the instructions';
+
+  @override
   String get vibrateCues => 'Vibrate at each change';
 
   @override

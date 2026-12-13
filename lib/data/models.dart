@@ -279,6 +279,7 @@ class BreathingPreferences {
   const BreathingPreferences({
     this.view = BreathingView.circle,
     this.vibrate = true,
+    this.voice = false,
   });
 
   factory BreathingPreferences.fromJson(Map<String, Object?> json) =>
@@ -287,6 +288,7 @@ class BreathingPreferences {
             BreathingView.values.asNameMap()[json['view']] ??
             BreathingView.circle,
         vibrate: json['vibrate'] != false,
+        voice: json['voice'] == true,
       );
 
   final BreathingView view;
@@ -294,13 +296,25 @@ class BreathingPreferences {
   /// Applies to every guided exercise, muscle relaxation included.
   final bool vibrate;
 
-  BreathingPreferences copyWith({BreathingView? view, bool? vibrate}) =>
-      BreathingPreferences(
-        view: view ?? this.view,
-        vibrate: vibrate ?? this.vibrate,
-      );
+  /// Off until asked for, so that the phone does not start talking out loud
+  /// in a public place.
+  final bool voice;
 
-  Map<String, Object?> toJson() => {'view': view.name, 'vibrate': vibrate};
+  BreathingPreferences copyWith({
+    BreathingView? view,
+    bool? vibrate,
+    bool? voice,
+  }) => BreathingPreferences(
+    view: view ?? this.view,
+    vibrate: vibrate ?? this.vibrate,
+    voice: voice ?? this.voice,
+  );
+
+  Map<String, Object?> toJson() => {
+    'view': view.name,
+    'vibrate': vibrate,
+    'voice': voice,
+  };
 }
 
 class CrisisPlan {

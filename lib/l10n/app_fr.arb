@@ -199,6 +199,8 @@
   "sourcesIntro": "Refuge ne propose que des outils étudiés dans des travaux publiés dans des revues à comité de lecture. Pour chacun, cette page dit ce que montrent les études et quelles sont leurs limites. Quand un outil repose sur une recommandation clinique sans essai, c'est indiqué.",
   "notMedicalDevice": "Refuge n'est pas un dispositif médical et ne remplace pas un suivi. Vos données restent sur cet appareil, dans une base chiffrée dont la clé est gardée par le trousseau du système.",
   "notMedicalDeviceWeb": "Refuge n'est pas un dispositif médical et ne remplace pas un suivi. Dans la version web, vos données restent dans ce navigateur, sans chiffrement : utilisez-la pour essayer, pas pour vos vraies données.",
+  "trialNotice": "Version d'essai. Vos données restent dans ce navigateur, sans chiffrement. Ne l'utilisez pas pour vos vraies données.",
+  "trialGetApp": "Installer l'application",
   "inTheApp": "Dans l'application",
   "leftOut": "Laissé de côté",
   "leftOutIntro": "Ces approches sont courantes dans les applications de bien-être. Elles ne sont pas dans Refuge faute de preuves suffisantes.",

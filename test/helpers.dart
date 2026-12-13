@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/app/app.dart';
+import 'package:refuge/app/home_shell.dart';
 import 'package:refuge/data/collections.dart';
 import 'package:refuge/data/database.dart';
 import 'package:refuge/l10n/app_localizations.dart';
@@ -25,9 +26,10 @@ Widget testApp(
   AppDatabase db, {
   Locale locale = const Locale('fr'),
   List<Override> overrides = const [],
+  Widget home = const HomeShell(),
 }) => ProviderScope(
   overrides: [databaseProvider.overrideWithValue(db), ...overrides],
-  child: RefugeApp(locale: locale),
+  child: RefugeApp(locale: locale, home: home),
 );
 
 /// [page] opened over a first route, so that it can be left.

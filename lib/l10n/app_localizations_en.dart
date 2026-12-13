@@ -342,6 +342,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Refuge is not a medical device and does not replace care. In the web version, your data stays in this browser without encryption: use it to try things out, not for your real data.';
 
   @override
+  String get trialNotice =>
+      'Trial version. Your data stays in this browser without encryption. Do not use it for your real data.';
+
+  @override
+  String get trialGetApp => 'Install the app';
+
+  @override
   String get inTheApp => 'In the app';
 
   @override

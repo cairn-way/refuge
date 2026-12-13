@@ -29,6 +29,31 @@ void main() {
     );
   });
 
+  test('a backup opens with the iteration count it was written with', () async {
+    final bytes = await const BackupCodec(iterations: 2000)
+        .encode(data, 'correct horse');
+    expect(await codec.decode(bytes, 'correct horse'), data);
+  });
+
+  test('a file that asks for no work or far too much is rejected', () async {
+    final envelope = jsonDecode(
+      utf8.decode(await codec.encode(data, 'correct horse')),
+    ) as Map;
+    for (final iterations in [0, 2000000000]) {
+      envelope['iterations'] = iterations;
+      await expectLater(
+        codec.decode(utf8.encode(jsonEncode(envelope)), 'correct horse'),
+        throwsA(
+          isA<BackupException>().having(
+            (e) => e.error,
+            'error',
+            BackupError.invalidFile,
+          ),
+        ),
+      );
+    }
+  });
+
   test('a random file is rejected', () async {
     await expectLater(
       codec.decode(utf8.encode('{"hello":1}'), 'x'),

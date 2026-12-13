@@ -9,6 +9,10 @@ import 'package:refuge/data/database.dart';
 
 const _format = 'refuge-backup';
 
+// A file says how many iterations it was written with. One that asks for far
+// more than any version of Refuge has used is not a backup.
+const _maxIterations = 10000000;
+
 enum BackupError { wrongPassword, invalidFile }
 
 class BackupException implements Exception {
@@ -18,7 +22,7 @@ class BackupException implements Exception {
 }
 
 class BackupCodec {
-  const BackupCodec({this.iterations = 310000});
+  const BackupCodec({this.iterations = 600000});
 
   final int iterations;
 
@@ -56,6 +60,9 @@ class BackupCodec {
       }
       salt = base64Decode(envelope['salt'] as String);
       fileIterations = envelope['iterations'] as int;
+      if (fileIterations < 1 || fileIterations > _maxIterations) {
+        throw const BackupException(BackupError.invalidFile);
+      }
       box = SecretBox(
         base64Decode(envelope['data'] as String),
         nonce: base64Decode(envelope['nonce'] as String),

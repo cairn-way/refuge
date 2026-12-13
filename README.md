@@ -34,6 +34,8 @@ Everything stays on the device, in a SQLite database (drift) encrypted with SQLi
 
 The key is never replaced while a database exists. On Android the plugin is told not to erase its storage when the Keystore fails (`resetOnError: false`). If the key or the database cannot be read, Refuge opens on a recovery screen, with the help lines still in reach. It offers to try again, to restore a backup file or to start over. The last two move the database into a `set-aside-<date>` folder next to it and never delete it.
 
+A backup is a file saved wherever the user wants. It is encrypted with AES-256-GCM, and its key comes from the password through PBKDF2-HMAC-SHA256 (600,000 iterations, a count written in the file so that older backups still open).
+
 The schema lives in `lib/data/database.dart`. See [Change the database schema](#change-the-database-schema) before editing a table.
 
 ## Platforms

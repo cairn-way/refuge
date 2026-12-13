@@ -33,4 +33,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.offset, 200);
   });
+
+  testWidgets('with animations turned off, a wheel notch lands at once', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final controller = SmoothScrollController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ListView(
+          controller: controller,
+          children: [
+            for (var i = 0; i < 100; i++)
+              SizedBox(height: 50, child: Text('$i')),
+          ],
+        ),
+      ),
+    );
+
+    tester.binding.handlePointerEvent(
+      PointerScrollEvent(
+        position: tester.getCenter(find.byType(ListView)),
+        scrollDelta: const Offset(0, 100),
+      ),
+    );
+    await tester.pump();
+    expect(controller.offset, 100);
+  });
 }

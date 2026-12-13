@@ -323,6 +323,12 @@ abstract class AppLocalizations {
   /// **'Une vibration pour contracter, deux pour relâcher, pour suivre sans regarder l\'écran. Dépend du réglage de retour tactile du téléphone.'**
   String get vibrateCuesRelaxation;
 
+  /// No description provided for @stillGuideNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les animations sont désactivées sur cet appareil. L\'écran affiche la consigne et un décompte, sans cercle ni courbe en mouvement.'**
+  String get stillGuideNote;
+
   /// No description provided for @timeLeft.
   ///
   /// In fr, this message translates to:
@@ -346,6 +352,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dernier score : {score} ({date})'**
   String lastScore(String score, String date);
+
+  /// No description provided for @latestScores.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers scores, du plus ancien au plus récent : {scores}'**
+  String latestScores(String scores);
 
   /// No description provided for @retakeFrom.
   ///

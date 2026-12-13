@@ -74,6 +74,11 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
               widget.exercise.instructions.of(context),
               style: theme.textTheme.bodyLarge,
             ),
+            if (widget.exercise is BreathingProtocol &&
+                MediaQuery.disableAnimationsOf(context)) ...[
+              const SizedBox(height: 12),
+              Text(l10n.stillGuideNote, style: theme.textTheme.bodyMedium),
+            ],
             const SizedBox(height: 24),
             stress(_before, (v) => setState(() => _before = v)),
             if (deviceVibrates) ...[

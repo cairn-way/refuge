@@ -305,6 +305,24 @@ abstract class AppLocalizations {
   /// **'Courbe'**
   String get breathingViewWave;
 
+  /// No description provided for @vibrateCues.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vibrer à chaque changement'**
+  String get vibrateCues;
+
+  /// No description provided for @vibrateCuesBreathing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une vibration pour inspirer, deux pour expirer, pour suivre sans regarder l\'écran. Dépend du réglage de retour tactile du téléphone.'**
+  String get vibrateCuesBreathing;
+
+  /// No description provided for @vibrateCuesRelaxation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une vibration pour contracter, deux pour relâcher, pour suivre sans regarder l\'écran. Dépend du réglage de retour tactile du téléphone.'**
+  String get vibrateCuesRelaxation;
+
   /// No description provided for @timeLeft.
   ///
   /// In fr, this message translates to:

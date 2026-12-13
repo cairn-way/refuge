@@ -72,6 +72,9 @@
   "breatheOut": "Expirez lentement",
   "breathingViewCircle": "Cercle",
   "breathingViewWave": "Courbe",
+  "vibrateCues": "Vibrer à chaque changement",
+  "vibrateCuesBreathing": "Une vibration pour inspirer, deux pour expirer, pour suivre sans regarder l'écran. Dépend du réglage de retour tactile du téléphone.",
+  "vibrateCuesRelaxation": "Une vibration pour contracter, deux pour relâcher, pour suivre sans regarder l'écran. Dépend du réglage de retour tactile du téléphone.",
   "timeLeft": "Reste {time}",
   "@timeLeft": {
     "placeholders": {

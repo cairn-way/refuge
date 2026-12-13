@@ -266,18 +266,31 @@ class CrisisEntry implements Entry {
 enum BreathingView { circle, wave }
 
 class BreathingPreferences {
-  const BreathingPreferences({this.view = BreathingView.circle});
+  const BreathingPreferences({
+    this.view = BreathingView.circle,
+    this.vibrate = true,
+  });
 
   factory BreathingPreferences.fromJson(Map<String, Object?> json) =>
       BreathingPreferences(
         view:
             BreathingView.values.asNameMap()[json['view']] ??
             BreathingView.circle,
+        vibrate: json['vibrate'] != false,
       );
 
   final BreathingView view;
 
-  Map<String, Object?> toJson() => {'view': view.name};
+  /// Applies to every guided exercise, muscle relaxation included.
+  final bool vibrate;
+
+  BreathingPreferences copyWith({BreathingView? view, bool? vibrate}) =>
+      BreathingPreferences(
+        view: view ?? this.view,
+        vibrate: vibrate ?? this.vibrate,
+      );
+
+  Map<String, Object?> toJson() => {'view': view.name, 'vibrate': vibrate};
 }
 
 class CrisisPlan {

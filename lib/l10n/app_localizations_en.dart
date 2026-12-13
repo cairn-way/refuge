@@ -126,6 +126,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breathingViewWave => 'Wave';
 
   @override
+  String get vibrateCues => 'Vibrate at each change';
+
+  @override
+  String get vibrateCuesBreathing =>
+      'One pulse to breathe in, two to breathe out, so you can follow without looking at the screen. Depends on the phone\'s touch feedback setting.';
+
+  @override
+  String get vibrateCuesRelaxation =>
+      'One pulse to tense, two to release, so you can follow without looking at the screen. Depends on the phone\'s touch feedback setting.';
+
+  @override
   String timeLeft(String time) {
     return '$time left';
   }

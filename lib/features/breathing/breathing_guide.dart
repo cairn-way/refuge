@@ -95,30 +95,32 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
         ref.watch(breathingPreferencesProvider).value ??
         const BreathingPreferences();
     final view = preferences.view;
+    final still = MediaQuery.disableAnimationsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 16),
-        Center(
-          child: SegmentedButton<BreathingView>(
-            segments: [
-              ButtonSegment(
-                value: BreathingView.circle,
-                icon: const Icon(Icons.circle_outlined),
-                label: Text(l10n.breathingViewCircle),
-              ),
-              ButtonSegment(
-                value: BreathingView.wave,
-                icon: const Icon(Icons.show_chart),
-                label: Text(l10n.breathingViewWave),
-              ),
-            ],
-            selected: {view},
-            onSelectionChanged: (s) => ref
-                .read(breathingPreferencesProvider.notifier)
-                .save(preferences.copyWith(view: s.single)),
+        if (!still)
+          Center(
+            child: SegmentedButton<BreathingView>(
+              segments: [
+                ButtonSegment(
+                  value: BreathingView.circle,
+                  icon: const Icon(Icons.circle_outlined),
+                  label: Text(l10n.breathingViewCircle),
+                ),
+                ButtonSegment(
+                  value: BreathingView.wave,
+                  icon: const Icon(Icons.show_chart),
+                  label: Text(l10n.breathingViewWave),
+                ),
+              ],
+              selected: {view},
+              onSelectionChanged: (s) => ref
+                  .read(breathingPreferencesProvider.notifier)
+                  .save(preferences.copyWith(view: s.single)),
+            ),
           ),
-        ),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -130,29 +132,34 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
                 animation: _ticker,
                 builder: (context, _) {
                   final seconds = _seconds;
-                  final (kind, progress) = protocol.phaseAt(
-                    seconds % protocol.cycleSeconds,
-                  );
+                  final inCycle = seconds % protocol.cycleSeconds;
+                  final (kind, progress) = protocol.phaseAt(inCycle);
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      switch (view) {
-                        BreathingView.circle => _Circle(
+                      if (still)
+                        _Countdown(
                           size: maxSize,
-                          volume: protocol.lungVolume(kind, progress),
-                        ),
-                        BreathingView.wave => Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: CustomPaint(
-                            size: Size(constraints.maxWidth - 32, maxSize),
-                            painter: _WavePainter(
-                              protocol: protocol,
-                              seconds: seconds,
-                              colors: theme.colorScheme,
+                          seconds: protocol.secondsLeftAt(inCycle).ceil(),
+                        )
+                      else
+                        switch (view) {
+                          BreathingView.circle => _Circle(
+                            size: maxSize,
+                            volume: protocol.lungVolume(kind, progress),
+                          ),
+                          BreathingView.wave => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: CustomPaint(
+                              size: Size(constraints.maxWidth - 32, maxSize),
+                              painter: _WavePainter(
+                                protocol: protocol,
+                                seconds: seconds,
+                                colors: theme.colorScheme,
+                              ),
                             ),
                           ),
-                        ),
-                      },
+                        },
                       const SizedBox(height: 24),
                       Semantics(
                         liveRegion: true,
@@ -182,6 +189,38 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
         ),
         const SizedBox(height: 32),
       ],
+    );
+  }
+}
+
+/// Stands in for the moving figure when the system asks for no animation.
+class _Countdown extends StatelessWidget {
+  const _Countdown({required this.size, required this.seconds});
+
+  final double size;
+  final int seconds;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      width: size * 0.7,
+      height: size * 0.7,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: colors.primaryContainer,
+        border: Border.all(color: colors.primary, width: 2),
+      ),
+      child: ExcludeSemantics(
+        child: Text(
+          '$seconds',
+          style: theme.textTheme.displayMedium?.copyWith(
+            color: colors.onPrimaryContainer,
+          ),
+        ),
+      ),
     );
   }
 }

@@ -48,6 +48,9 @@ class _SmoothScrollPosition extends ScrollPositionWithSingleContext {
 
   @override
   void pointerScroll(double delta) {
+    if (WidgetsBinding.instance.disableAnimations) {
+      return super.pointerScroll(delta);
+    }
     if (delta == 0) return;
     final from = _gliding ? _target : pixels;
     final target = (from + delta).clamp(minScrollExtent, maxScrollExtent);

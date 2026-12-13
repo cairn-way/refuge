@@ -110,11 +110,18 @@ class _RelaxationGuideState extends State<RelaxationGuide>
                 const SizedBox(height: 32),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 320),
-                  child: LinearProgressIndicator(
-                    value: 1 - moment.left / phaseLength,
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
+                  child: MediaQuery.disableAnimationsOf(context)
+                      ? ExcludeSemantics(
+                          child: Text(
+                            '${moment.left.ceil()}',
+                            style: theme.textTheme.displaySmall,
+                          ),
+                        )
+                      : LinearProgressIndicator(
+                          value: 1 - moment.left / phaseLength,
+                          minHeight: 8,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                 ),
               ],
             ),

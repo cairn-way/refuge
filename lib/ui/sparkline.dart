@@ -1,19 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
 class Sparkline extends StatelessWidget {
-  const Sparkline({super.key, required this.values, required this.max});
+  const Sparkline({
+    super.key,
+    required this.values,
+    required this.max,
+    required this.semanticLabel,
+  });
 
   final List<int> values;
   final int max;
+  final String semanticLabel;
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: const Size.fromHeight(48),
-      painter: _SparklinePainter(
-        values,
-        max,
-        Theme.of(context).colorScheme.primary,
+    return Semantics(
+      label: semanticLabel,
+      child: CustomPaint(
+        size: const Size.fromHeight(48),
+        painter: _SparklinePainter(
+          values,
+          max,
+          Theme.of(context).colorScheme.primary,
+        ),
       ),
     );
   }

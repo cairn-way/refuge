@@ -56,6 +56,15 @@ class BreathingProtocol implements SoothingExercise {
     return (phases.last.kind, 1);
   }
 
+  double secondsLeftAt(double secondsIntoCycle) {
+    var end = 0.0;
+    for (final phase in phases) {
+      end += phase.seconds;
+      if (secondsIntoCycle < end) return end - secondsIntoCycle;
+    }
+    return 0;
+  }
+
   double lungVolume(BreathKind kind, double progress) {
     final p = Curves.easeInOut.transform(progress.clamp(0, 1));
     final inhaleTop = _hasTopUp ? 0.8 : 1.0;

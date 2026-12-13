@@ -67,6 +67,7 @@ class _QuestionnaireCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final q = questionnaire;
     final last = results.lastOrNull;
+    final scores = [for (final r in results) q.scoreOf(r.answers)];
     final recall = q.recallDays;
     final nextDate = recall == null
         ? null
@@ -92,8 +93,13 @@ class _QuestionnaireCard extends ConsumerWidget {
             if (recall != null && results.length >= 2) ...[
               const SizedBox(height: 12),
               Sparkline(
-                values: [for (final r in results) q.scoreOf(r.answers)],
+                values: scores,
                 max: q.maxScore,
+                semanticLabel: l10n.latestScores(
+                  scores
+                      .skip(scores.length > 8 ? scores.length - 8 : 0)
+                      .join(', '),
+                ),
               ),
             ],
             if (nextDate != null && nextDate.isAfter(DateTime.now())) ...[

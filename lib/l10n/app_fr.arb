@@ -75,6 +75,7 @@
   "vibrateCues": "Vibrer à chaque changement",
   "vibrateCuesBreathing": "Une vibration pour inspirer, deux pour expirer, pour suivre sans regarder l'écran. Dépend du réglage de retour tactile du téléphone.",
   "vibrateCuesRelaxation": "Une vibration pour contracter, deux pour relâcher, pour suivre sans regarder l'écran. Dépend du réglage de retour tactile du téléphone.",
+  "stillGuideNote": "Les animations sont désactivées sur cet appareil. L'écran affiche la consigne et un décompte, sans cercle ni courbe en mouvement.",
   "timeLeft": "Reste {time}",
   "@timeLeft": {
     "placeholders": {
@@ -92,6 +93,14 @@
         "type": "String"
       },
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "latestScores": "Derniers scores, du plus ancien au plus récent : {scores}",
+  "@latestScores": {
+    "placeholders": {
+      "scores": {
         "type": "String"
       }
     }

@@ -137,6 +137,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une vibration pour contracter, deux pour relâcher, pour suivre sans regarder l\'écran. Dépend du réglage de retour tactile du téléphone.';
 
   @override
+  String get stillGuideNote =>
+      'Les animations sont désactivées sur cet appareil. L\'écran affiche la consigne et un décompte, sans cercle ni courbe en mouvement.';
+
+  @override
   String timeLeft(String time) {
     return 'Reste $time';
   }
@@ -151,6 +155,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String lastScore(String score, String date) {
     return 'Dernier score : $score ($date)';
+  }
+
+  @override
+  String latestScores(String scores) {
+    return 'Derniers scores, du plus ancien au plus récent : $scores';
   }
 
   @override

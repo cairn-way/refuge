@@ -137,6 +137,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'One pulse to tense, two to release, so you can follow without looking at the screen. Depends on the phone\'s touch feedback setting.';
 
   @override
+  String get stillGuideNote =>
+      'Animations are turned off on this device. The screen shows what to do and a countdown, with no moving circle or wave.';
+
+  @override
   String timeLeft(String time) {
     return '$time left';
   }
@@ -151,6 +155,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String lastScore(String score, String date) {
     return 'Last score: $score ($date)';
+  }
+
+  @override
+  String latestScores(String scores) {
+    return 'Latest scores, oldest first: $scores';
   }
 
   @override

@@ -48,6 +48,14 @@ void main() {
   });
 
   group('breathing', () {
+    test('a phase counts down to its end', () {
+      final sighing = protocolById('cyclic_sighing')!;
+      expect(sighing.secondsLeftAt(0), 3);
+      expect(sighing.secondsLeftAt(3.25), 0.75);
+      expect(sighing.secondsLeftAt(4), 6);
+      expect(sighing.secondsLeftAt(10), 0);
+    });
+
     final slow = protocolById('slow_breathing')!;
     final sigh = protocolById('cyclic_sighing')!;
 

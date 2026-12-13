@@ -55,6 +55,12 @@ Future<void> stop(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+void turnAnimationsOff(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
 void main() {
   testWidgets('the screen stays on while an exercise runs, and only then', (
     tester,
@@ -197,5 +203,61 @@ void main() {
       BreathingPreferences.fromJson(const {'vibrate': false}).vibrate,
       false,
     );
+  });
+
+  testWidgets('with animations turned off, breathing counts the seconds', (
+    tester,
+  ) async {
+    turnAnimationsOff(tester);
+    await openExercise(tester, testDatabase(), relaxation: false);
+    expect(find.textContaining('Animations are turned off'), findsOneWidget);
+
+    await begin(tester);
+    expect(find.byType(SegmentedButton<BreathingView>), findsNothing);
+    expect(find.text('Breathe in'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('3'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Breathe out slowly'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+
+    await stop(tester);
+  });
+
+  testWidgets('with animations turned off, relaxation counts the seconds', (
+    tester,
+  ) async {
+    turnAnimationsOff(tester);
+    await openExercise(tester, testDatabase(), relaxation: true);
+    expect(find.textContaining('Animations are turned off'), findsNothing);
+
+    await begin(tester);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.text('7'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('5'), findsOneWidget);
+
+    await stop(tester);
+  });
+
+  testWidgets('with animations left on, the guides move', (tester) async {
+    await openExercise(tester, testDatabase(), relaxation: false);
+    expect(find.textContaining('Animations are turned off'), findsNothing);
+    await begin(tester);
+    expect(find.byType(SegmentedButton<BreathingView>), findsOneWidget);
+    expect(find.text('5'), findsNothing);
+    await stop(tester);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(start.last);
+    await tester.pumpAndSettle();
+    await begin(tester);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await stop(tester);
   });
 }

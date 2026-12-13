@@ -1041,7 +1041,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportIntro =>
-      'A PDF to show or send to your doctor, psychologist or psychiatrist. It covers questionnaires, crises, the calendar, sleep and activities over the chosen period. Thought records and problems are left out.';
+      'A PDF to show or send to your doctor, psychologist or psychiatrist. It covers questionnaires, crises, the calendar, sleep and activities over the chosen period. Thought records, problems and self-compassion notes are left out.';
 
   @override
   String get reportPeriodTitle => 'Period';
@@ -1412,4 +1412,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAttemptQuestion => 'Delete this attempt?';
+
+  @override
+  String get selfCompassion => 'Self-compassion';
+
+  @override
+  String get compassionCardHint =>
+      'After a crisis or a moment you blame yourself for. You write to yourself as you would write to a friend.';
+
+  @override
+  String get compassionWrite => 'Write';
+
+  @override
+  String get compassionNotes => 'Self-compassion notes';
+
+  @override
+  String get compassionIntro =>
+      'We sometimes talk to ourselves more harshly than we would to a friend. This exercise has you write to yourself as you would write to them. Nothing is required, and you can save at any time and come back later.';
+
+  @override
+  String get compassionWarningTitle => 'Before you start';
+
+  @override
+  String get compassionWarning =>
+      'This exercise can bring up painful emotions or memories. It happened to more than half of the autistic adults who followed a self-compassion programme, and for many the discomfort faded with practice. If it is too much, stop. You can come back another day, or not at all. If you are in a very bad place right now or are thinking about suicide, do not do it alone. Do it with a professional or someone you trust.';
+
+  @override
+  String get compassionStepEvent => 'What happened';
+
+  @override
+  String compassionAfterCrisis(String date) {
+    return 'After the crisis on $date';
+  }
+
+  @override
+  String get compassionEvent => 'The facts';
+
+  @override
+  String get compassionEventHint =>
+      'Without judging yourself, as a camera would have filmed them.';
+
+  @override
+  String get blameNow => 'How much you blame yourself';
+
+  @override
+  String get blameLow => 'Not at all';
+
+  @override
+  String get blameHigh => 'A great deal';
+
+  @override
+  String get compassionStepSelfTalk => 'What you tell yourself';
+
+  @override
+  String get compassionSelfTalk => 'What I have been telling myself';
+
+  @override
+  String get compassionSelfTalkHint =>
+      'Word for word if you can, for example \"I ruined everything\" or \"I am useless\".';
+
+  @override
+  String get compassionStepFriend => 'If it had happened to a friend';
+
+  @override
+  String get compassionStepFriendHint =>
+      'Imagine someone you like went through exactly the same thing. If that is hard to picture, think of what someone who cares about you would say to you.';
+
+  @override
+  String get compassionToFriend => 'What I would tell them';
+
+  @override
+  String get compassionToFriendHint =>
+      'For example \"You were exhausted and it was too loud. You held on as long as you could.\"';
+
+  @override
+  String get compassionNotAlone =>
+      'In studies, other autistic adults also describe an overload, then a loss of control or a complete stop. You are not the only one going through this.';
+
+  @override
+  String get compassionStepSelf => 'What you can tell yourself';
+
+  @override
+  String get compassionStepSelfHint =>
+      'Take what you would tell that friend and write it for yourself. Accurate words are enough, no need for compliments.';
+
+  @override
+  String get compassionToSelf => 'What I tell myself now';
+
+  @override
+  String get compassionToSelfHint =>
+      'For example \"I was exhausted and it was too loud. I held on as long as I could.\"';
+
+  @override
+  String get blameAfter => 'How much you blame yourself now';
+
+  @override
+  String get compassionBackdraft =>
+      'It is stronger than at the start. That happens with this exercise, and it is not a failure. Leave it for today. The Soothe tab has ways to come back down.';
+
+  @override
+  String get deleteCompassionQuestion => 'Delete this note?';
+
+  @override
+  String get afterCrisisTitle => 'After the crisis';
+
+  @override
+  String get afterCrisisBody =>
+      'If you have been blaming yourself since your last crisis, a short exercise has you write to yourself as you would write to a friend. It can stir things up. Do it once you are rested, or not at all. The note will be kept in the Thoughts tab.';
+
+  @override
+  String get afterCrisisTry => 'Try it';
+
+  @override
+  String get notThisTime => 'Not this time';
 }

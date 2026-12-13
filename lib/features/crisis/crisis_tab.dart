@@ -6,6 +6,7 @@ import 'package:refuge/content/crisis.dart';
 import 'package:refuge/core/stats.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
+import 'package:refuge/features/compassion/after_crisis_card.dart';
 import 'package:refuge/features/crisis/crisis_calendar.dart';
 import 'package:refuge/features/crisis/crisis_entry_edit_page.dart';
 import 'package:refuge/features/crisis/crisis_plan_edit_page.dart';
@@ -58,6 +59,7 @@ class CrisisTab extends ConsumerWidget {
             ),
           const SizedBox(height: 8),
           const TodayCheck(),
+          const AfterCrisisCard(),
           SectionTitle(l10n.calendar),
           Text(l10n.calendarHint, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 8),

@@ -136,6 +136,13 @@ final exposureAttempts = EntryCollection(
   (e) => e.toInsertable(),
 );
 
+final compassionNotes = EntryCollection(
+  'compassion_notes',
+  (db) => db.compassionNotes,
+  CompassionNote.fromJson,
+  (e) => e.toInsertable(),
+);
+
 const crisisPlan = SettingDocument(
   'crisis_plan',
   CrisisPlan.fromJson,
@@ -157,8 +164,16 @@ const breathingPreferences = SettingDocument(
   BreathingPreferences(),
 );
 
+const compassionOffer = SettingDocument(
+  'compassion_offer',
+  CompassionOffer.fromJson,
+  _compassionOfferJson,
+  CompassionOffer(),
+);
+
 Map<String, Object?> _breathingPreferencesJson(BreathingPreferences p) =>
     p.toJson();
+Map<String, Object?> _compassionOfferJson(CompassionOffer o) => o.toJson();
 Map<String, Object?> _crisisPlanJson(CrisisPlan plan) => plan.toJson();
 Map<String, Object?> _remindersJson(ReminderSettings s) => s.toJson();
 
@@ -173,10 +188,12 @@ final List<EntryCollection> entryCollections = [
   problemRecords,
   exposureLadders,
   exposureAttempts,
+  compassionNotes,
 ];
 
 const List<SettingDocument> settingDocuments = [
   crisisPlan,
   reminders,
   breathingPreferences,
+  compassionOffer,
 ];

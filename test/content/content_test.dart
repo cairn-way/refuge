@@ -121,6 +121,7 @@ void main() {
       for (final q in questionnaires) q.evidenceId,
       'behavioural_activation',
       'thought_record',
+      'self_compassion',
     ];
     for (final id in ids) {
       expect(evidenceById(id).references, isNotEmpty, reason: id);

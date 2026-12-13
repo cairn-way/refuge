@@ -567,7 +567,7 @@
   },
   "deleteProblemQuestion": "Supprimer ce problème ?",
   "reportTitle": "Résumé pour un professionnel",
-  "reportIntro": "Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées et les problèmes n'y sont pas.",
+  "reportIntro": "Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées, les problèmes et les notes d'auto-compassion n'y sont pas.",
   "reportPeriodTitle": "Période",
   "lastMonths": "{count, plural, =1{Le dernier mois} other{{count} derniers mois}}",
   "@lastMonths": {
@@ -811,5 +811,45 @@
   "fearAfter": "Peur à la fin",
   "attemptOutcome": "Ce qui s'est passé",
   "attemptOutcomeHint": "Ce que vous craigniez est-il arrivé ? Qu'en retenez-vous ?",
-  "deleteAttemptQuestion": "Supprimer cet essai ?"
+  "deleteAttemptQuestion": "Supprimer cet essai ?",
+  "selfCompassion": "Auto-compassion",
+  "compassionCardHint": "Après une crise ou un moment où vous vous en voulez. Vous vous écrivez comme vous écririez à un ami.",
+  "compassionWrite": "Écrire",
+  "compassionNotes": "Notes d'auto-compassion",
+  "compassionIntro": "Il arrive qu'on se parle plus durement qu'on ne parlerait à un ami. Cet exercice propose de vous écrire comme vous lui écririez. Rien n'est obligatoire, et vous pouvez enregistrer à tout moment pour revenir plus tard.",
+  "compassionWarningTitle": "Avant de commencer",
+  "compassionWarning": "Cet exercice peut faire remonter des émotions pénibles ou des souvenirs douloureux. C'est arrivé à plus de la moitié des adultes autistes qui ont suivi un programme d'auto-compassion, et pour beaucoup la gêne a diminué avec la pratique. Si c'est trop, arrêtez. Vous pourrez y revenir un autre jour, ou pas du tout. Si vous allez très mal en ce moment ou si vous pensez au suicide, ne le faites pas seul(e). Faites-le avec un professionnel ou une personne de confiance.",
+  "compassionStepEvent": "Ce qui s'est passé",
+  "compassionAfterCrisis": "Après la crise du {date}",
+  "@compassionAfterCrisis": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compassionEvent": "Les faits",
+  "compassionEventHint": "Sans vous juger, comme une caméra les aurait filmés.",
+  "blameNow": "À quel point vous vous en voulez",
+  "blameLow": "Pas du tout",
+  "blameHigh": "Énormément",
+  "compassionStepSelfTalk": "Ce que vous vous dites",
+  "compassionSelfTalk": "Ce que je me dis depuis",
+  "compassionSelfTalkHint": "Mot pour mot si possible, par exemple « J'ai tout gâché » ou « Je suis nul(le) ».",
+  "compassionStepFriend": "Si c'était arrivé à un ami",
+  "compassionStepFriendHint": "Imaginez qu'une personne que vous aimez bien ait vécu exactement la même chose. Si c'est difficile à imaginer, pensez à ce que vous dirait quelqu'un qui tient à vous.",
+  "compassionToFriend": "Ce que je lui dirais",
+  "compassionToFriendHint": "Par exemple « Tu étais épuisé(e) et il y avait trop de bruit. Tu as tenu aussi longtemps que tu as pu. »",
+  "compassionNotAlone": "Dans les études, d'autres adultes autistes décrivent eux aussi une surcharge, puis une perte de contrôle ou un arrêt complet. Vous n'êtes pas seul(e) à vivre ça.",
+  "compassionStepSelf": "Ce que vous pouvez vous dire",
+  "compassionStepSelfHint": "Reprenez ce que vous diriez à cet ami et écrivez-le pour vous. Des mots justes suffisent, pas besoin de compliments.",
+  "compassionToSelf": "Ce que je me dis maintenant",
+  "compassionToSelfHint": "Par exemple « J'étais épuisé(e) et il y avait trop de bruit. J'ai tenu aussi longtemps que j'ai pu. »",
+  "blameAfter": "À quel point vous vous en voulez maintenant",
+  "compassionBackdraft": "C'est plus fort qu'au début. Cela arrive avec cet exercice, et ce n'est pas un échec. Laissez-le pour aujourd'hui. Il y a de quoi redescendre dans l'onglet Apaiser.",
+  "deleteCompassionQuestion": "Supprimer cette note ?",
+  "afterCrisisTitle": "Après la crise",
+  "afterCrisisBody": "Si vous vous en voulez depuis votre dernière crise, un exercice court propose de vous écrire comme vous écririez à un ami. Il peut remuer. À faire quand vous êtes reposé(e), ou pas du tout. La note sera rangée dans l'onglet Pensées.",
+  "afterCrisisTry": "Essayer",
+  "notThisTime": "Pas cette fois"
 }

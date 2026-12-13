@@ -93,6 +93,8 @@
   "sourcesIntro": "Refuge only offers tools studied in work published in peer-reviewed journals. For each one, this page says what the studies show and where they fall short. When a tool rests on a clinical recommendation without a trial, the page says so.",
   "notMedicalDevice": "Refuge is not a medical device and does not replace care. Your data stays on this device, in an encrypted database whose key is kept by the system keychain.",
   "notMedicalDeviceWeb": "Refuge is not a medical device and does not replace care. In the web version, your data stays in this browser without encryption: use it to try things out, not for your real data.",
+  "trialNotice": "Trial version. Your data stays in this browser without encryption. Do not use it for your real data.",
+  "trialGetApp": "Install the app",
   "inTheApp": "In the app",
   "leftOut": "Left out",
   "leftOutIntro": "These approaches are common in wellbeing apps. They are not in Refuge because the evidence is not good enough.",

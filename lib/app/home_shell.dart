@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,8 +20,11 @@ import 'package:refuge/features/thoughts/thoughts_tab.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/services/notifications.dart';
 import 'package:refuge/ui/ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 const wideLayoutMinWidth = 840.0;
+
+final _releases = Uri.https('github.com', '/cairn-way/refuge/releases/latest');
 
 typedef _Tab = ({
   IconData icon,
@@ -63,7 +67,11 @@ final List<_Tab> _tabs = [
 ];
 
 class HomeShell extends ConsumerStatefulWidget {
-  const HomeShell({super.key});
+  const HomeShell({super.key, this.trial = kIsWeb});
+
+  /// The web build keeps its data in the browser without encryption, and
+  /// says so when it opens.
+  final bool trial;
 
   @override
   ConsumerState<HomeShell> createState() => _HomeShellState();
@@ -72,6 +80,7 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> {
   var _index = 0;
   var _started = false;
+  late var _trialNotice = widget.trial;
 
   @override
   void didChangeDependencies() {
@@ -111,10 +120,31 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final body = IndexedStack(
+    final tabs = IndexedStack(
       index: _index,
       children: [for (final t in _tabs) t.page],
     );
+    final body = _trialNotice
+        ? Column(
+            children: [
+              MaterialBanner(
+                leading: const Icon(Icons.info_outline),
+                content: Text(l10n.trialNotice),
+                actions: [
+                  TextButton(
+                    onPressed: () => launchUrl(_releases),
+                    child: Text(l10n.trialGetApp),
+                  ),
+                  TextButton(
+                    onPressed: () => setState(() => _trialNotice = false),
+                    child: Text(l10n.close),
+                  ),
+                ],
+              ),
+              Expanded(child: tabs),
+            ],
+          )
+        : tabs;
     void select(int i) => setState(() => _index = i);
 
     final appBar = AppBar(

@@ -653,6 +653,18 @@ abstract class AppLocalizations {
   /// **'Refuge n\'est pas un dispositif médical et ne remplace pas un suivi. Dans la version web, vos données restent dans ce navigateur, sans chiffrement : utilisez-la pour essayer, pas pour vos vraies données.'**
   String get notMedicalDeviceWeb;
 
+  /// No description provided for @trialNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version d\'essai. Vos données restent dans ce navigateur, sans chiffrement. Ne l\'utilisez pas pour vos vraies données.'**
+  String get trialNotice;
+
+  /// No description provided for @trialGetApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer l\'application'**
+  String get trialGetApp;
+
   /// No description provided for @inTheApp.
   ///
   /// In fr, this message translates to:

@@ -341,6 +341,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Refuge n\'est pas un dispositif médical et ne remplace pas un suivi. Dans la version web, vos données restent dans ce navigateur, sans chiffrement : utilisez-la pour essayer, pas pour vos vraies données.';
 
   @override
+  String get trialNotice =>
+      'Version d\'essai. Vos données restent dans ce navigateur, sans chiffrement. Ne l\'utilisez pas pour vos vraies données.';
+
+  @override
+  String get trialGetApp => 'Installer l\'application';
+
+  @override
   String get inTheApp => 'Dans l\'application';
 
   @override

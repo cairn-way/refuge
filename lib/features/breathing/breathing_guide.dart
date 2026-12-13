@@ -17,11 +17,15 @@ class BreathingGuide extends ConsumerStatefulWidget {
     super.key,
     required this.protocol,
     required this.vibrate,
+    this.say,
     required this.onFinished,
   });
 
   final BreathingProtocol protocol;
   final bool vibrate;
+
+  /// Says a line of lib/content/voice.dart, when the voice is on.
+  final ValueChanged<String>? say;
   final ValueChanged<int> onFinished;
 
   @override
@@ -45,6 +49,7 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
     _ticker.addListener(_cuePhase);
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_clock.elapsed >= widget.protocol.duration) {
+        widget.say?.call('done');
         _finish();
       } else {
         setState(() {});
@@ -57,6 +62,11 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
     final (kind, _) = protocol.phaseAt(_seconds % protocol.cycleSeconds);
     if (kind == _cued) return;
     _cued = kind;
+    widget.say?.call(switch (kind) {
+      BreathKind.inhale => 'breathe_in',
+      BreathKind.topUp => 'breathe_in_again',
+      BreathKind.exhale => 'breathe_out',
+    });
     if (!widget.vibrate) return;
     kind == BreathKind.exhale ? _cue.twice() : _cue.once();
   }

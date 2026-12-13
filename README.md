@@ -31,6 +31,19 @@ The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](http
 
 On Android, a foreground service keeps a sound playing once the phone is locked. It shows a notification with a Stop button and holds a wake lock, so that the timer still ends the sound with the screen off. The service also holds the audio focus. A call pauses the sound, and another app that starts playing stops it, as does unplugging headphones. This is what the `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `WAKE_LOCK` permissions are for.
 
+## Spoken guidance
+
+The three soothing exercises can be guided by a voice, in French or English. It is off until turned on, from the screen before an exercise. The voice explains the exercise, then says each step: breathe in and out, or tense and release, with each muscle group named during the rest before it so that the whole tensing time is left for the effort.
+
+The lines are in `lib/content/voice.dart`. The recordings in `assets/voice/` are made offline with [Piper](https://github.com/OHF-Voice/piper1-gpl), so the app needs no speech engine and works the same everywhere. The voices are `fr_FR-siwis-medium` and `en_GB-alba-medium` from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices), trained on datasets published by the University of Edinburgh under CC BY 4.0 ([SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) and [Alba](https://datashare.ed.ac.uk/handle/10283/3270)).
+
+After changing a line, record it again (needs `pipx install piper-tts` and ffmpeg). The tool downloads both voices, checks them against pinned hashes, and writes one Ogg Vorbis file per line and language:
+
+```sh
+dart run tool/voice_assets.dart            # every line
+dart run tool/voice_assets.dart release    # only the lines named
+```
+
 ## Data
 
 Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup and the transfer to a new phone are off, since the database would arrive without its key. There is no account, server or analytics.

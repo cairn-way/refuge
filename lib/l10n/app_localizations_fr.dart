@@ -126,6 +126,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get breathingViewWave => 'Courbe';
 
   @override
+  String get voiceCues => 'Guidage vocal';
+
+  @override
+  String get voiceCuesHint =>
+      'Une voix explique l\'exercice puis dit quoi faire à chaque étape, pour le faire les yeux fermés. Pensez au volume, ou à des écouteurs.';
+
+  @override
+  String get listenToInstructions => 'Écoutez la consigne';
+
+  @override
+  String get skipInstructions => 'Passer la consigne';
+
+  @override
   String get vibrateCues => 'Vibrer à chaque changement';
 
   @override

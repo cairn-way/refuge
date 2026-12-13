@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,8 +8,38 @@ import 'package:material_ui/material_ui.dart';
 import 'package:refuge/data/database.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/services/screen_awake.dart';
+import 'package:refuge/services/voice_player.dart';
 
 import '../../helpers.dart';
+
+class FakeVoice implements VoicePlayer {
+  final said = <String>[];
+  Completer<void>? _saying;
+
+  /// Lines wait to be finished by [finish], like a voice still talking.
+  bool holds = false;
+
+  @override
+  Future<void> say(String asset) {
+    said.add(asset.split('/').last.replaceAll('.ogg', ''));
+    _saying?.complete();
+    final saying = _saying = Completer<void>();
+    if (!holds) finish();
+    return saying.future;
+  }
+
+  void finish() {
+    final saying = _saying;
+    _saying = null;
+    if (saying != null && !saying.isCompleted) saying.complete();
+  }
+
+  @override
+  Future<void> stop() async => finish();
+
+  @override
+  Future<void> dispose() async {}
+}
 
 List<MethodCall> recordPulses(WidgetTester tester) {
   final pulses = <MethodCall>[];
@@ -23,19 +55,27 @@ List<MethodCall> recordPulses(WidgetTester tester) {
 }
 
 final start = find.widgetWithText(FilledButton, 'Start');
+final vibrationSwitch = find.widgetWithText(
+  SwitchListTile,
+  'Vibrate at each change',
+);
+final voiceSwitch = find.widgetWithText(SwitchListTile, 'Spoken guidance');
 
 Future<void> openExercise(
   WidgetTester tester,
   AppDatabase db, {
   required bool relaxation,
   ScreenAwake? screen,
+  VoicePlayer? voice,
 }) async {
+  useTallView(tester);
   await tester.pumpWidget(
     testApp(
       db,
       locale: const Locale('en'),
       overrides: [
         screenAwakeProvider.overrideWithValue(screen ?? FakeScreen()),
+        voicePlayerProvider.overrideWithValue(voice ?? FakeVoice()),
       ],
     ),
   );
@@ -150,11 +190,11 @@ void main() {
     final pulses = recordPulses(tester);
     await openExercise(tester, db, relaxation: false);
     expect(find.textContaining('One pulse to breathe in'), findsOneWidget);
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(vibrationSwitch);
     await tester.pumpAndSettle();
     expect(
       await db.setting('breathing_preferences'),
-      '{"view":"circle","vibrate":false}',
+      '{"view":"circle","vibrate":false,"voice":false}',
     );
 
     await begin(tester);
@@ -165,7 +205,7 @@ void main() {
     expect(pulses, isEmpty);
     expect(
       await db.setting('breathing_preferences'),
-      '{"view":"wave","vibrate":false}',
+      '{"view":"wave","vibrate":false,"voice":false}',
     );
     await stop(tester);
     await tester.tap(find.text('Save'));
@@ -174,10 +214,7 @@ void main() {
     await tester.tap(start.last);
     await tester.pumpAndSettle();
     expect(find.textContaining('One pulse to tense'), findsOneWidget);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      false,
-    );
+    expect(tester.widget<SwitchListTile>(vibrationSwitch).value, false);
     await begin(tester);
     await tester.pump(const Duration(seconds: 8));
     await tester.pump(const Duration(milliseconds: 400));
@@ -191,7 +228,7 @@ void main() {
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     await openExercise(tester, testDatabase(), relaxation: false);
-    final shown = find.byType(SwitchListTile).evaluate().isNotEmpty;
+    final shown = vibrationSwitch.evaluate().isNotEmpty;
     debugDefaultTargetPlatformOverride = null;
 
     expect(shown, isFalse);
@@ -258,6 +295,107 @@ void main() {
     await tester.pumpAndSettle();
     await begin(tester);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await stop(tester);
+  });
+
+  Future<FakeVoice> turnVoiceOn(
+    WidgetTester tester,
+    AppDatabase db, {
+    required bool relaxation,
+  }) async {
+    final voice = FakeVoice()..holds = true;
+    await openExercise(tester, db, relaxation: relaxation, voice: voice);
+    await tester.tap(voiceSwitch);
+    await tester.pumpAndSettle();
+    return voice;
+  }
+
+  testWidgets('the voice is off until it is turned on', (tester) async {
+    final voice = FakeVoice();
+    await openExercise(tester, testDatabase(), relaxation: false, voice: voice);
+    expect(tester.widget<SwitchListTile>(voiceSwitch).value, isFalse);
+    await begin(tester);
+    await tester.pump(const Duration(seconds: 6));
+    expect(voice.said, isEmpty);
+    await stop(tester);
+  });
+
+  testWidgets('the voice explains breathing, then says each phase', (
+    tester,
+  ) async {
+    final db = testDatabase();
+    final voice = await turnVoiceOn(tester, db, relaxation: false);
+    expect(
+      await db.setting('breathing_preferences'),
+      '{"view":"circle","vibrate":true,"voice":true}',
+    );
+
+    await begin(tester);
+    expect(find.text('Listen to the instructions'), findsOneWidget);
+    expect(voice.said, ['intro_slow_breathing']);
+    await tester.pump(const Duration(seconds: 20));
+    expect(find.text('Breathe in'), findsNothing);
+
+    voice.finish();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Breathe in'), findsOneWidget);
+    expect(voice.said.last, 'breathe_in');
+
+    await tester.pump(const Duration(seconds: 5));
+    expect(voice.said.last, 'breathe_out');
+    await tester.pump(const Duration(seconds: 5));
+    expect(voice.said.last, 'breathe_in');
+
+    await tester.pump(const Duration(minutes: 5));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'done');
+    expect(find.text('Save'), findsOneWidget);
+  });
+
+  testWidgets('the instructions can be skipped', (tester) async {
+    final voice = await turnVoiceOn(tester, testDatabase(), relaxation: false);
+    await begin(tester);
+    await tester.tap(find.text('Skip the instructions'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Breathe in'), findsOneWidget);
+    expect(voice.said, ['intro_slow_breathing', 'breathe_in']);
+    await stop(tester);
+    expect(voice.said.last, 'breathe_in');
+  });
+
+  testWidgets('the voice names each muscle group before it is tensed', (
+    tester,
+  ) async {
+    final voice = await turnVoiceOn(tester, testDatabase(), relaxation: true);
+    await begin(tester);
+    expect(voice.said, ['intro_progressive_relaxation']);
+    voice.finish();
+    await tester.pump();
+    expect(voice.said, ['intro_progressive_relaxation', 'tense_hands']);
+    voice.finish();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Tense'), findsOneWidget);
+    expect(voice.said.last, 'tense');
+
+    await tester.pump(const Duration(seconds: 8));
+    expect(voice.said.last, 'release');
+    await tester.pump(const Duration(seconds: 18));
+    expect(voice.said.last, 'release');
+    await tester.pump(const Duration(seconds: 3));
+    expect(voice.said.last, 'tense_upper_arms');
+    await tester.pump(const Duration(seconds: 9));
+    expect(voice.said.last, 'tense');
+    expect(
+      voice.said.where((line) => line == 'tense_upper_arms'),
+      hasLength(1),
+    );
+
     await stop(tester);
   });
 }

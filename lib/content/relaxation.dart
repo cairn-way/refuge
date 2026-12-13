@@ -4,8 +4,9 @@ import 'package:refuge/content/exercises.dart';
 enum MusclePhase { tense, release }
 
 class MuscleGroup {
-  const MuscleGroup(this.name, this.howToTense);
+  const MuscleGroup(this.id, this.name, this.howToTense);
 
+  final String id;
   final Bilingual name;
   final Bilingual howToTense;
 }
@@ -74,10 +75,12 @@ const progressiveRelaxation = RelaxationProtocol(
   ),
   groups: [
     MuscleGroup(
+      'hands',
       Bilingual('Mains et avant-bras', 'Hands and forearms'),
       Bilingual('Serrez les poings.', 'Clench your fists.'),
     ),
     MuscleGroup(
+      'upper_arms',
       Bilingual('Haut des bras', 'Upper arms'),
       Bilingual(
         'Pliez les coudes et serrez les bras contre le corps.',
@@ -85,6 +88,7 @@ const progressiveRelaxation = RelaxationProtocol(
       ),
     ),
     MuscleGroup(
+      'forehead',
       Bilingual('Front et yeux', 'Forehead and eyes'),
       Bilingual(
         'Haussez les sourcils, puis fermez fort les yeux.',
@@ -92,6 +96,7 @@ const progressiveRelaxation = RelaxationProtocol(
       ),
     ),
     MuscleGroup(
+      'jaw',
       Bilingual('Mâchoire', 'Jaw'),
       Bilingual(
         "Serrez les dents et tirez les coins de la bouche vers l'arrière.",
@@ -99,6 +104,7 @@ const progressiveRelaxation = RelaxationProtocol(
       ),
     ),
     MuscleGroup(
+      'neck',
       Bilingual('Nuque et épaules', 'Neck and shoulders'),
       Bilingual(
         'Montez les épaules vers les oreilles.',
@@ -106,6 +112,7 @@ const progressiveRelaxation = RelaxationProtocol(
       ),
     ),
     MuscleGroup(
+      'back',
       Bilingual('Dos et ventre', 'Back and stomach'),
       Bilingual(
         'Rapprochez les omoplates et rentrez le ventre.',
@@ -113,6 +120,7 @@ const progressiveRelaxation = RelaxationProtocol(
       ),
     ),
     MuscleGroup(
+      'thighs',
       Bilingual('Cuisses et fesses', 'Thighs and buttocks'),
       Bilingual(
         'Serrez les fesses et poussez les talons dans le sol.',
@@ -120,6 +128,7 @@ const progressiveRelaxation = RelaxationProtocol(
       ),
     ),
     MuscleGroup(
+      'calves',
       Bilingual('Mollets et pieds', 'Calves and feet'),
       Bilingual(
         'Tirez les pointes de pied vers vous.',

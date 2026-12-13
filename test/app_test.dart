@@ -73,6 +73,7 @@ void main() {
   testWidgets('a breathing session starts without a stress rating', (
     tester,
   ) async {
+    useTallView(tester);
     await tester.pumpWidget(
       testApp(testDatabase(), locale: const Locale('en')),
     );
@@ -112,6 +113,7 @@ void main() {
   testWidgets('the breathing guide switches to a wave and remembers it', (
     tester,
   ) async {
+    useTallView(tester);
     final db = testDatabase();
     final circle = find.byWidgetPredicate(
       (w) =>
@@ -132,7 +134,7 @@ void main() {
     expect(find.text('Breathe in'), findsOneWidget);
     expect(
       await db.setting('breathing_preferences'),
-      '{"view":"wave","vibrate":true}',
+      '{"view":"wave","vibrate":true,"voice":false}',
     );
 
     await tester.tap(find.text('Stop'));
@@ -142,6 +144,7 @@ void main() {
   testWidgets('progressive relaxation alternates tensing and releasing', (
     tester,
   ) async {
+    useTallView(tester);
     await tester.pumpWidget(
       testApp(testDatabase(), locale: const Locale('en')),
     );

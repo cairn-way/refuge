@@ -305,6 +305,30 @@ abstract class AppLocalizations {
   /// **'Courbe'**
   String get breathingViewWave;
 
+  /// No description provided for @voiceCues.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guidage vocal'**
+  String get voiceCues;
+
+  /// No description provided for @voiceCuesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une voix explique l\'exercice puis dit quoi faire à chaque étape, pour le faire les yeux fermés. Pensez au volume, ou à des écouteurs.'**
+  String get voiceCuesHint;
+
+  /// No description provided for @listenToInstructions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écoutez la consigne'**
+  String get listenToInstructions;
+
+  /// No description provided for @skipInstructions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer la consigne'**
+  String get skipInstructions;
+
   /// No description provided for @vibrateCues.
   ///
   /// In fr, this message translates to:

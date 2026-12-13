@@ -4,15 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:refuge/content/breathing.dart';
 import 'package:refuge/content/exercises.dart';
 import 'package:refuge/content/relaxation.dart';
+import 'package:refuge/content/voice.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
 import 'package:refuge/features/breathing/breathing_guide.dart';
 import 'package:refuge/features/breathing/haptic_cue.dart';
 import 'package:refuge/features/breathing/relaxation_guide.dart';
 import 'package:refuge/l10n/app_localizations.dart';
+import 'package:refuge/services/voice_player.dart';
 import 'package:refuge/ui/ui.dart';
 
-enum _Step { before, running, after }
+enum _Step { before, listening, running, after }
 
 class ExerciseSessionPage extends ConsumerStatefulWidget {
   const ExerciseSessionPage({super.key, required this.exercise});
@@ -29,11 +31,62 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
   int? _before;
   int? _after;
   var _seconds = 0;
+  late final VoicePlayer _voice;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice = ref.read(voicePlayerProvider);
+  }
+
+  bool get _speaks =>
+      (ref.read(breathingPreferencesProvider).value ??
+              const BreathingPreferences())
+          .voice;
+
+  Future<void> _say(String line) => _voice.say(
+    voiceAsset(line, Localizations.localeOf(context).languageCode),
+  );
+
+  /// What the voice says before the clock starts. Muscle relaxation also
+  /// names the first group, since each next group is named while the last one
+  /// relaxes.
+  List<String> get _introLines => [
+    'intro_${widget.exercise.id}',
+    if (widget.exercise case final RelaxationProtocol p)
+      'tense_${p.groups.first.id}',
+  ];
+
+  Future<void> _begin() async {
+    if (!_speaks) return setState(() => _step = _Step.running);
+    setState(() => _step = _Step.listening);
+    for (final line in _introLines) {
+      if (!mounted || _step != _Step.listening) return;
+      await _say(line);
+    }
+    _run();
+  }
+
+  void _run() {
+    if (!mounted || _step != _Step.listening) return;
+    setState(() => _step = _Step.running);
+  }
+
+  void _skipIntro() {
+    _run();
+    _voice.stop();
+  }
 
   void _finished(int seconds) => setState(() {
     _seconds = seconds;
     _step = _Step.after;
   });
+
+  @override
+  void dispose() {
+    _voice.stop();
+    super.dispose();
+  }
 
   Future<void> _save() async {
     await ref
@@ -81,6 +134,16 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
             ],
             const SizedBox(height: 24),
             stress(_before, (v) => setState(() => _before = v)),
+            const SizedBox(height: 8),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.voiceCues),
+              subtitle: Text(l10n.voiceCuesHint),
+              value: preferences.voice,
+              onChanged: (on) => ref
+                  .read(breathingPreferencesProvider.notifier)
+                  .save(preferences.copyWith(voice: on)),
+            ),
             if (deviceVibrates) ...[
               const SizedBox(height: 8),
               SwitchListTile(
@@ -98,22 +161,42 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
               ),
             ],
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => setState(() => _step = _Step.running),
-              child: Text(l10n.start),
-            ),
+            FilledButton(onPressed: _begin, child: Text(l10n.start)),
           ],
+        ),
+        _Step.listening => KeepScreenOn(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.record_voice_over_outlined, size: 48),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.listenToInstructions,
+                  style: theme.textTheme.headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                FilledButton.tonal(
+                  onPressed: _skipIntro,
+                  child: Text(l10n.skipInstructions),
+                ),
+              ],
+            ),
+          ),
         ),
         _Step.running => KeepScreenOn(
           child: switch (widget.exercise) {
             final BreathingProtocol p => BreathingGuide(
               protocol: p,
               vibrate: preferences.vibrate,
+              say: preferences.voice ? _say : null,
               onFinished: _finished,
             ),
             final RelaxationProtocol p => RelaxationGuide(
               protocol: p,
               vibrate: preferences.vibrate,
+              say: preferences.voice ? _say : null,
               onFinished: _finished,
             ),
             _ => throw UnsupportedError(widget.exercise.id),

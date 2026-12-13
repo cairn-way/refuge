@@ -12,13 +12,17 @@ import 'package:refuge/ui/ui.dart';
 class ActivitiesTab extends ConsumerWidget {
   const ActivitiesTab({super.key});
 
-  Future<void> _plan(BuildContext context, WidgetRef ref) async {
-    final activity = await showDialog<Activity>(
+  Future<void> _plan(
+    BuildContext context,
+    WidgetRef ref, [
+    Activity? activity,
+  ]) async {
+    final planned = await showDialog<Activity>(
       context: context,
-      builder: (_) => const PlanActivityDialog(),
+      builder: (_) => PlanActivityDialog(activity: activity),
     );
-    if (activity != null) {
-      await ref.read(activitiesProvider.notifier).save(activity);
+    if (planned != null) {
+      await ref.read(activitiesProvider.notifier).save(planned);
     }
   }
 
@@ -54,6 +58,7 @@ class ActivitiesTab extends ConsumerWidget {
             value: ref.watch(activitiesProvider),
             builder: (activities) => _ActivityLists(
               activities: activities,
+              onEdit: (a) => _plan(context, ref, a),
               onComplete: (a) => _complete(context, ref, a),
               onDelete: (a) =>
                   ref.read(activitiesProvider.notifier).remove(a.id),
@@ -68,11 +73,13 @@ class ActivitiesTab extends ConsumerWidget {
 class _ActivityLists extends StatelessWidget {
   const _ActivityLists({
     required this.activities,
+    required this.onEdit,
     required this.onComplete,
     required this.onDelete,
   });
 
   final List<Activity> activities;
+  final ValueChanged<Activity> onEdit;
   final ValueChanged<Activity> onComplete;
   final ValueChanged<Activity> onDelete;
 
@@ -143,6 +150,7 @@ class _ActivityLists extends StatelessWidget {
                 icon: const Icon(Icons.check_circle_outline),
                 onPressed: () => onComplete(a),
               ),
+              onTap: () => onEdit(a),
             ),
           ),
         if (done.isNotEmpty) ...[
@@ -164,6 +172,7 @@ class _ActivityLists extends StatelessWidget {
                       l10n.pleasureMastery(a.pleasure!, a.mastery!),
                   ].join(', '),
                 ),
+                onTap: () => onComplete(a),
               ),
             ),
         ],

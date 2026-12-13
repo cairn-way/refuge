@@ -237,6 +237,25 @@ const evidence = [
     ],
   ),
   Evidence(
+    id: 'self_compassion',
+    title: Bilingual('Auto-compassion', 'Self-compassion'),
+    level: EvidenceLevel.limited,
+    summary: Bilingual(
+      "On s'écrit comme on écrirait à un ami qui vient de vivre la même chose. Cette consigne vient des programmes d'auto-compassion et de deux études d'écriture. Dans la première, en laboratoire, des étudiants repensaient à un échec ou à une humiliation. Ceux qui avaient écrit de cette façon se sentaient moins mal juste après que ceux des autres groupes. Dans la seconde, en ligne, des adultes ont écrit chaque soir pendant une semaine une lettre bienveillante sur un événement pénible de la journée. Trois mois après, ils avaient moins de symptômes dépressifs que le groupe témoin, mais quatre participants sur cinq avaient abandonné en route. Pour les programmes complets, une méta-analyse de 27 essais randomisés trouve un effet moyen sur la dépression, l'anxiété et le stress, avec un biais de publication possible. Chez les adultes autistes, qui rapportent moins d'auto-compassion que les autres dans deux enquêtes, un programme en ligne de 5 semaines (ASPAA) a été testé dans une étude pilote sans groupe témoin. Les 39 participants échangeaient chaque semaine avec un chercheur. Leur auto-compassion, leur anxiété et leur dépression se sont améliorées, mais plus de la moitié ont ressenti un retour de flamme (backdraft), c'est-à-dire des émotions pénibles qui remontent pendant les exercices. Aucune étude n'a testé cet exercice seul chez des adultes autistes, ni après un meltdown ou un shutdown.",
+      'You write to yourself as you would write to a friend who has just been through the same thing. The instruction comes from self-compassion programmes and from two writing studies. In the first, in a lab, students thought back to a failure or a humiliation. Those who wrote this way felt less bad right afterwards than those in the other groups. In the second, online, adults wrote themselves a kind letter every evening for a week about an upsetting event of the day. Three months later they had fewer depressive symptoms than the control group, but four participants out of five had dropped out along the way. For full programmes, a meta-analysis of 27 randomised trials finds a moderate effect on depression, anxiety and stress, with possible publication bias. In autistic adults, who report less self-compassion than others in two surveys, a 5-week online programme (ASPAA) was tested in a pilot study without a control group. The 39 participants were in contact with a researcher every week. Their self-compassion, anxiety and depression improved, but more than half felt backdraft, that is, painful emotions coming up during the exercises. No study has tested this exercise on its own in autistic adults, or after a meltdown or a shutdown.',
+    ),
+    references: [
+      'Leary MR, Tate EB, Adams CE, Allen AB, Hancock J. Self-compassion and reactions to unpleasant self-relevant events: the implications of treating oneself kindly. Journal of Personality and Social Psychology. 2007;92(5):887-904.',
+      'Shapira LB, Mongrain M. The benefits of self-compassion and optimism exercises for individuals vulnerable to depression. The Journal of Positive Psychology. 2010;5(5):377-389.',
+      'Ferrari M, Hunt C, Harrysunker A, Abbott MJ, Beath AP, Einstein DA. Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs. Mindfulness. 2019;10(8):1455-1473.',
+      'Cai RY, Edwards C, Love AM, Brown L, Gibbs V. Self-compassion improves emotion regulation and mental health outcomes: a pilot study of an online self-compassion program for autistic adults. Autism. 2024;28(10):2572-2585.',
+      'Edwards C, Gibbs V, Love AMA, Brown L, Cai RY. A qualitative exploration of an autism-specific self-compassion program: the ASPAA. Autism. 2024;28(6):1419-1430.',
+      "Cai RY, Galvin J. Self-compassion isn't always easy: helping autistic adults navigate difficult responses to self-compassion practices. Neurodiversity. 2025;3:27546330251334425.",
+      'Cai RY, Gibbs V, Love A, Robinson A, Fung L, Brown L. "Self-compassion changed my life": the self-compassion experiences of autistic and non-autistic adults and its relationship with mental health and psychological wellbeing. Journal of Autism and Developmental Disorders. 2023;53(3):1066-1081.',
+      'Galvin J, Richards G. The indirect effect of self-compassion in the association between autistic traits and anxiety/depression: a cross-sectional study in autistic and non-autistic adults. Autism. 2023;27(5):1256-1270.',
+    ],
+  ),
+  Evidence(
     id: 'ambient_sounds',
     title: Bilingual("Sons d'ambiance", 'Ambient sounds'),
     level: EvidenceLevel.limited,

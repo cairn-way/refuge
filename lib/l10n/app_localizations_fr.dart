@@ -1043,7 +1043,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportIntro =>
-      'Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées et les problèmes n\'y sont pas.';
+      'Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées, les problèmes et les notes d\'auto-compassion n\'y sont pas.';
 
   @override
   String get reportPeriodTitle => 'Période';
@@ -1416,4 +1416,117 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteAttemptQuestion => 'Supprimer cet essai ?';
+
+  @override
+  String get selfCompassion => 'Auto-compassion';
+
+  @override
+  String get compassionCardHint =>
+      'Après une crise ou un moment où vous vous en voulez. Vous vous écrivez comme vous écririez à un ami.';
+
+  @override
+  String get compassionWrite => 'Écrire';
+
+  @override
+  String get compassionNotes => 'Notes d\'auto-compassion';
+
+  @override
+  String get compassionIntro =>
+      'Il arrive qu\'on se parle plus durement qu\'on ne parlerait à un ami. Cet exercice propose de vous écrire comme vous lui écririez. Rien n\'est obligatoire, et vous pouvez enregistrer à tout moment pour revenir plus tard.';
+
+  @override
+  String get compassionWarningTitle => 'Avant de commencer';
+
+  @override
+  String get compassionWarning =>
+      'Cet exercice peut faire remonter des émotions pénibles ou des souvenirs douloureux. C\'est arrivé à plus de la moitié des adultes autistes qui ont suivi un programme d\'auto-compassion, et pour beaucoup la gêne a diminué avec la pratique. Si c\'est trop, arrêtez. Vous pourrez y revenir un autre jour, ou pas du tout. Si vous allez très mal en ce moment ou si vous pensez au suicide, ne le faites pas seul(e). Faites-le avec un professionnel ou une personne de confiance.';
+
+  @override
+  String get compassionStepEvent => 'Ce qui s\'est passé';
+
+  @override
+  String compassionAfterCrisis(String date) {
+    return 'Après la crise du $date';
+  }
+
+  @override
+  String get compassionEvent => 'Les faits';
+
+  @override
+  String get compassionEventHint =>
+      'Sans vous juger, comme une caméra les aurait filmés.';
+
+  @override
+  String get blameNow => 'À quel point vous vous en voulez';
+
+  @override
+  String get blameLow => 'Pas du tout';
+
+  @override
+  String get blameHigh => 'Énormément';
+
+  @override
+  String get compassionStepSelfTalk => 'Ce que vous vous dites';
+
+  @override
+  String get compassionSelfTalk => 'Ce que je me dis depuis';
+
+  @override
+  String get compassionSelfTalkHint =>
+      'Mot pour mot si possible, par exemple « J\'ai tout gâché » ou « Je suis nul(le) ».';
+
+  @override
+  String get compassionStepFriend => 'Si c\'était arrivé à un ami';
+
+  @override
+  String get compassionStepFriendHint =>
+      'Imaginez qu\'une personne que vous aimez bien ait vécu exactement la même chose. Si c\'est difficile à imaginer, pensez à ce que vous dirait quelqu\'un qui tient à vous.';
+
+  @override
+  String get compassionToFriend => 'Ce que je lui dirais';
+
+  @override
+  String get compassionToFriendHint =>
+      'Par exemple « Tu étais épuisé(e) et il y avait trop de bruit. Tu as tenu aussi longtemps que tu as pu. »';
+
+  @override
+  String get compassionNotAlone =>
+      'Dans les études, d\'autres adultes autistes décrivent eux aussi une surcharge, puis une perte de contrôle ou un arrêt complet. Vous n\'êtes pas seul(e) à vivre ça.';
+
+  @override
+  String get compassionStepSelf => 'Ce que vous pouvez vous dire';
+
+  @override
+  String get compassionStepSelfHint =>
+      'Reprenez ce que vous diriez à cet ami et écrivez-le pour vous. Des mots justes suffisent, pas besoin de compliments.';
+
+  @override
+  String get compassionToSelf => 'Ce que je me dis maintenant';
+
+  @override
+  String get compassionToSelfHint =>
+      'Par exemple « J\'étais épuisé(e) et il y avait trop de bruit. J\'ai tenu aussi longtemps que j\'ai pu. »';
+
+  @override
+  String get blameAfter => 'À quel point vous vous en voulez maintenant';
+
+  @override
+  String get compassionBackdraft =>
+      'C\'est plus fort qu\'au début. Cela arrive avec cet exercice, et ce n\'est pas un échec. Laissez-le pour aujourd\'hui. Il y a de quoi redescendre dans l\'onglet Apaiser.';
+
+  @override
+  String get deleteCompassionQuestion => 'Supprimer cette note ?';
+
+  @override
+  String get afterCrisisTitle => 'Après la crise';
+
+  @override
+  String get afterCrisisBody =>
+      'Si vous vous en voulez depuis votre dernière crise, un exercice court propose de vous écrire comme vous écririez à un ami. Il peut remuer. À faire quand vous êtes reposé(e), ou pas du tout. La note sera rangée dans l\'onglet Pensées.';
+
+  @override
+  String get afterCrisisTry => 'Essayer';
+
+  @override
+  String get notThisTime => 'Pas cette fois';
 }

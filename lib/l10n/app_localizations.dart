@@ -1825,7 +1825,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées et les problèmes n\'y sont pas.'**
+  /// **'Un PDF à montrer ou à envoyer à votre médecin, psychologue ou psychiatre. Il reprend les questionnaires, les crises, le calendrier, le sommeil et les activités sur la période choisie. Les fiches de pensées, les problèmes et les notes d\'auto-compassion n\'y sont pas.'**
   String get reportIntro;
 
   /// No description provided for @reportPeriodTitle.
@@ -2339,6 +2339,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Supprimer cet essai ?'**
   String get deleteAttemptQuestion;
+
+  /// No description provided for @selfCompassion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Auto-compassion'**
+  String get selfCompassion;
+
+  /// No description provided for @compassionCardHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après une crise ou un moment où vous vous en voulez. Vous vous écrivez comme vous écririez à un ami.'**
+  String get compassionCardHint;
+
+  /// No description provided for @compassionWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire'**
+  String get compassionWrite;
+
+  /// No description provided for @compassionNotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes d\'auto-compassion'**
+  String get compassionNotes;
+
+  /// No description provided for @compassionIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il arrive qu\'on se parle plus durement qu\'on ne parlerait à un ami. Cet exercice propose de vous écrire comme vous lui écririez. Rien n\'est obligatoire, et vous pouvez enregistrer à tout moment pour revenir plus tard.'**
+  String get compassionIntro;
+
+  /// No description provided for @compassionWarningTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant de commencer'**
+  String get compassionWarningTitle;
+
+  /// No description provided for @compassionWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet exercice peut faire remonter des émotions pénibles ou des souvenirs douloureux. C\'est arrivé à plus de la moitié des adultes autistes qui ont suivi un programme d\'auto-compassion, et pour beaucoup la gêne a diminué avec la pratique. Si c\'est trop, arrêtez. Vous pourrez y revenir un autre jour, ou pas du tout. Si vous allez très mal en ce moment ou si vous pensez au suicide, ne le faites pas seul(e). Faites-le avec un professionnel ou une personne de confiance.'**
+  String get compassionWarning;
+
+  /// No description provided for @compassionStepEvent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui s\'est passé'**
+  String get compassionStepEvent;
+
+  /// No description provided for @compassionAfterCrisis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après la crise du {date}'**
+  String compassionAfterCrisis(String date);
+
+  /// No description provided for @compassionEvent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les faits'**
+  String get compassionEvent;
+
+  /// No description provided for @compassionEventHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans vous juger, comme une caméra les aurait filmés.'**
+  String get compassionEventHint;
+
+  /// No description provided for @blameNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'À quel point vous vous en voulez'**
+  String get blameNow;
+
+  /// No description provided for @blameLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas du tout'**
+  String get blameLow;
+
+  /// No description provided for @blameHigh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Énormément'**
+  String get blameHigh;
+
+  /// No description provided for @compassionStepSelfTalk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous vous dites'**
+  String get compassionStepSelfTalk;
+
+  /// No description provided for @compassionSelfTalk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que je me dis depuis'**
+  String get compassionSelfTalk;
+
+  /// No description provided for @compassionSelfTalkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot pour mot si possible, par exemple « J\'ai tout gâché » ou « Je suis nul(le) ».'**
+  String get compassionSelfTalkHint;
+
+  /// No description provided for @compassionStepFriend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si c\'était arrivé à un ami'**
+  String get compassionStepFriend;
+
+  /// No description provided for @compassionStepFriendHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Imaginez qu\'une personne que vous aimez bien ait vécu exactement la même chose. Si c\'est difficile à imaginer, pensez à ce que vous dirait quelqu\'un qui tient à vous.'**
+  String get compassionStepFriendHint;
+
+  /// No description provided for @compassionToFriend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que je lui dirais'**
+  String get compassionToFriend;
+
+  /// No description provided for @compassionToFriendHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple « Tu étais épuisé(e) et il y avait trop de bruit. Tu as tenu aussi longtemps que tu as pu. »'**
+  String get compassionToFriendHint;
+
+  /// No description provided for @compassionNotAlone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans les études, d\'autres adultes autistes décrivent eux aussi une surcharge, puis une perte de contrôle ou un arrêt complet. Vous n\'êtes pas seul(e) à vivre ça.'**
+  String get compassionNotAlone;
+
+  /// No description provided for @compassionStepSelf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous pouvez vous dire'**
+  String get compassionStepSelf;
+
+  /// No description provided for @compassionStepSelfHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprenez ce que vous diriez à cet ami et écrivez-le pour vous. Des mots justes suffisent, pas besoin de compliments.'**
+  String get compassionStepSelfHint;
+
+  /// No description provided for @compassionToSelf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que je me dis maintenant'**
+  String get compassionToSelf;
+
+  /// No description provided for @compassionToSelfHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple « J\'étais épuisé(e) et il y avait trop de bruit. J\'ai tenu aussi longtemps que j\'ai pu. »'**
+  String get compassionToSelfHint;
+
+  /// No description provided for @blameAfter.
+  ///
+  /// In fr, this message translates to:
+  /// **'À quel point vous vous en voulez maintenant'**
+  String get blameAfter;
+
+  /// No description provided for @compassionBackdraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est plus fort qu\'au début. Cela arrive avec cet exercice, et ce n\'est pas un échec. Laissez-le pour aujourd\'hui. Il y a de quoi redescendre dans l\'onglet Apaiser.'**
+  String get compassionBackdraft;
+
+  /// No description provided for @deleteCompassionQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette note ?'**
+  String get deleteCompassionQuestion;
+
+  /// No description provided for @afterCrisisTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après la crise'**
+  String get afterCrisisTitle;
+
+  /// No description provided for @afterCrisisBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si vous vous en voulez depuis votre dernière crise, un exercice court propose de vous écrire comme vous écririez à un ami. Il peut remuer. À faire quand vous êtes reposé(e), ou pas du tout. La note sera rangée dans l\'onglet Pensées.'**
+  String get afterCrisisBody;
+
+  /// No description provided for @afterCrisisTry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayer'**
+  String get afterCrisisTry;
+
+  /// No description provided for @notThisTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas cette fois'**
+  String get notThisTime;
 }
 
 class _AppLocalizationsDelegate

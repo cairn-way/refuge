@@ -19,6 +19,7 @@ Refuge is not a medical device and does not replace care.
 | Crisis log for meltdowns and shutdowns (functional analysis) | clinical recommendation, no trial (NICE CG142 1.5.3) |
 | Crisis plan: dark, large-text screen with a message to show and a contact to text | clinical practice and lived accounts, no trial (Lewis 2023, Phung 2021) |
 | Ambient sounds (waves, rain, stream, wood fire) with a sleep timer | limited (Buxton 2021, Alvarsson 2010, Lynn 2014, Riedy 2021) |
+| Self-compassion writing offered after a logged crisis (what you would tell a friend, then yourself) | limited, one uncontrolled pilot of a full programme in autistic adults (Leary 2007, Shapira 2010, Ferrari 2019, Cai 2024) |
 
 Full references are in `lib/content/evidence.dart` and on the in-app Sources page.
 
@@ -106,6 +107,7 @@ lib/
     thoughts/        thought records
     problems/        structured problem solving
     exposure/        graded exposure ladders and attempts
+    compassion/      self-compassion writing and its offer after a crisis
     emotions/        emotion wheel
     crisis/          journal: crisis log, calendar, crisis plan
     sleep/           sleep diary

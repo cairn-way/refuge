@@ -156,6 +156,18 @@ class ExposureAttempts extends Table with EntryColumns {
   TextColumn get outcome => text()();
 }
 
+@UseRowClass(CompassionNote, generateInsertable: true)
+class CompassionNotes extends Table with EntryColumns {
+  DateTimeColumn get at => dateTime()();
+  TextColumn get crisis => text().nullable()();
+  TextColumn get event => text()();
+  TextColumn get selfTalk => text()();
+  TextColumn get toFriend => text()();
+  TextColumn get toSelf => text()();
+  IntColumn get blameBefore => integer().nullable()();
+  IntColumn get blameAfter => integer().nullable()();
+}
+
 class Settings extends Table {
   TextColumn get key => text()();
   TextColumn get value => text()();
@@ -176,6 +188,7 @@ class Settings extends Table {
     ProblemRecords,
     ExposureLadders,
     ExposureAttempts,
+    CompassionNotes,
     Settings,
   ],
 )
@@ -183,7 +196,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -192,6 +205,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.exposureLadders);
         await m.createTable(schema.exposureAttempts);
       },
+      from2To3: (m, schema) => m.createTable(schema.compassionNotes),
     ),
   );
 

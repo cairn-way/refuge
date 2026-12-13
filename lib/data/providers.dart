@@ -56,6 +56,7 @@ final sleepEntriesProvider = _entries(c.sleepEntries);
 final problemRecordsProvider = _entries(c.problemRecords);
 final exposureLaddersProvider = _entries(c.exposureLadders);
 final exposureAttemptsProvider = _entries(c.exposureAttempts);
+final compassionNotesProvider = _entries(c.compassionNotes);
 
 final crisisPlanProvider =
     AsyncNotifierProvider<SettingNotifier<CrisisPlan>, CrisisPlan>(
@@ -73,6 +74,11 @@ final breathingPreferencesProvider =
       BreathingPreferences
     >(() => SettingNotifier(c.breathingPreferences));
 
+final compassionOfferProvider =
+    AsyncNotifierProvider<SettingNotifier<CompassionOffer>, CompassionOffer>(
+      () => SettingNotifier(c.compassionOffer),
+    );
+
 void invalidateStoredData(WidgetRef ref) {
   for (final provider in [
     breathingSessionsProvider,
@@ -85,9 +91,11 @@ void invalidateStoredData(WidgetRef ref) {
     problemRecordsProvider,
     exposureLaddersProvider,
     exposureAttemptsProvider,
+    compassionNotesProvider,
     crisisPlanProvider,
     reminderSettingsProvider,
     breathingPreferencesProvider,
+    compassionOfferProvider,
   ]) {
     ref.invalidate(provider);
   }

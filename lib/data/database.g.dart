@@ -3360,6 +3360,413 @@ extension ExposureAttemptToInsertable on ExposureAttempt {
   }
 }
 
+class $CompassionNotesTable extends CompassionNotes
+    with TableInfo<$CompassionNotesTable, CompassionNote> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CompassionNotesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+    'at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _crisisMeta = const VerificationMeta('crisis');
+  @override
+  late final GeneratedColumn<String> crisis = GeneratedColumn<String>(
+    'crisis',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _eventMeta = const VerificationMeta('event');
+  @override
+  late final GeneratedColumn<String> event = GeneratedColumn<String>(
+    'event',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _selfTalkMeta = const VerificationMeta(
+    'selfTalk',
+  );
+  @override
+  late final GeneratedColumn<String> selfTalk = GeneratedColumn<String>(
+    'self_talk',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _toFriendMeta = const VerificationMeta(
+    'toFriend',
+  );
+  @override
+  late final GeneratedColumn<String> toFriend = GeneratedColumn<String>(
+    'to_friend',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _toSelfMeta = const VerificationMeta('toSelf');
+  @override
+  late final GeneratedColumn<String> toSelf = GeneratedColumn<String>(
+    'to_self',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _blameBeforeMeta = const VerificationMeta(
+    'blameBefore',
+  );
+  @override
+  late final GeneratedColumn<int> blameBefore = GeneratedColumn<int>(
+    'blame_before',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _blameAfterMeta = const VerificationMeta(
+    'blameAfter',
+  );
+  @override
+  late final GeneratedColumn<int> blameAfter = GeneratedColumn<int>(
+    'blame_after',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    at,
+    crisis,
+    event,
+    selfTalk,
+    toFriend,
+    toSelf,
+    blameBefore,
+    blameAfter,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'compassion_notes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CompassionNote> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    if (data.containsKey('crisis')) {
+      context.handle(
+        _crisisMeta,
+        crisis.isAcceptableOrUnknown(data['crisis']!, _crisisMeta),
+      );
+    }
+    if (data.containsKey('event')) {
+      context.handle(
+        _eventMeta,
+        event.isAcceptableOrUnknown(data['event']!, _eventMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventMeta);
+    }
+    if (data.containsKey('self_talk')) {
+      context.handle(
+        _selfTalkMeta,
+        selfTalk.isAcceptableOrUnknown(data['self_talk']!, _selfTalkMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_selfTalkMeta);
+    }
+    if (data.containsKey('to_friend')) {
+      context.handle(
+        _toFriendMeta,
+        toFriend.isAcceptableOrUnknown(data['to_friend']!, _toFriendMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_toFriendMeta);
+    }
+    if (data.containsKey('to_self')) {
+      context.handle(
+        _toSelfMeta,
+        toSelf.isAcceptableOrUnknown(data['to_self']!, _toSelfMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_toSelfMeta);
+    }
+    if (data.containsKey('blame_before')) {
+      context.handle(
+        _blameBeforeMeta,
+        blameBefore.isAcceptableOrUnknown(
+          data['blame_before']!,
+          _blameBeforeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('blame_after')) {
+      context.handle(
+        _blameAfterMeta,
+        blameAfter.isAcceptableOrUnknown(data['blame_after']!, _blameAfterMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CompassionNote map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CompassionNote(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      at: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}at'],
+      )!,
+      crisis: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}crisis'],
+      ),
+      event: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event'],
+      )!,
+      selfTalk: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}self_talk'],
+      )!,
+      toFriend: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}to_friend'],
+      )!,
+      toSelf: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}to_self'],
+      )!,
+      blameBefore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}blame_before'],
+      ),
+      blameAfter: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}blame_after'],
+      ),
+    );
+  }
+
+  @override
+  $CompassionNotesTable createAlias(String alias) {
+    return $CompassionNotesTable(attachedDatabase, alias);
+  }
+}
+
+class CompassionNotesCompanion extends UpdateCompanion<CompassionNote> {
+  final Value<String> id;
+  final Value<DateTime> at;
+  final Value<String?> crisis;
+  final Value<String> event;
+  final Value<String> selfTalk;
+  final Value<String> toFriend;
+  final Value<String> toSelf;
+  final Value<int?> blameBefore;
+  final Value<int?> blameAfter;
+  final Value<int> rowid;
+  const CompassionNotesCompanion({
+    this.id = const Value.absent(),
+    this.at = const Value.absent(),
+    this.crisis = const Value.absent(),
+    this.event = const Value.absent(),
+    this.selfTalk = const Value.absent(),
+    this.toFriend = const Value.absent(),
+    this.toSelf = const Value.absent(),
+    this.blameBefore = const Value.absent(),
+    this.blameAfter = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CompassionNotesCompanion.insert({
+    required String id,
+    required DateTime at,
+    this.crisis = const Value.absent(),
+    required String event,
+    required String selfTalk,
+    required String toFriend,
+    required String toSelf,
+    this.blameBefore = const Value.absent(),
+    this.blameAfter = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       at = Value(at),
+       event = Value(event),
+       selfTalk = Value(selfTalk),
+       toFriend = Value(toFriend),
+       toSelf = Value(toSelf);
+  static Insertable<CompassionNote> custom({
+    Expression<String>? id,
+    Expression<DateTime>? at,
+    Expression<String>? crisis,
+    Expression<String>? event,
+    Expression<String>? selfTalk,
+    Expression<String>? toFriend,
+    Expression<String>? toSelf,
+    Expression<int>? blameBefore,
+    Expression<int>? blameAfter,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (at != null) 'at': at,
+      if (crisis != null) 'crisis': crisis,
+      if (event != null) 'event': event,
+      if (selfTalk != null) 'self_talk': selfTalk,
+      if (toFriend != null) 'to_friend': toFriend,
+      if (toSelf != null) 'to_self': toSelf,
+      if (blameBefore != null) 'blame_before': blameBefore,
+      if (blameAfter != null) 'blame_after': blameAfter,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CompassionNotesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? at,
+    Value<String?>? crisis,
+    Value<String>? event,
+    Value<String>? selfTalk,
+    Value<String>? toFriend,
+    Value<String>? toSelf,
+    Value<int?>? blameBefore,
+    Value<int?>? blameAfter,
+    Value<int>? rowid,
+  }) {
+    return CompassionNotesCompanion(
+      id: id ?? this.id,
+      at: at ?? this.at,
+      crisis: crisis ?? this.crisis,
+      event: event ?? this.event,
+      selfTalk: selfTalk ?? this.selfTalk,
+      toFriend: toFriend ?? this.toFriend,
+      toSelf: toSelf ?? this.toSelf,
+      blameBefore: blameBefore ?? this.blameBefore,
+      blameAfter: blameAfter ?? this.blameAfter,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (crisis.present) {
+      map['crisis'] = Variable<String>(crisis.value);
+    }
+    if (event.present) {
+      map['event'] = Variable<String>(event.value);
+    }
+    if (selfTalk.present) {
+      map['self_talk'] = Variable<String>(selfTalk.value);
+    }
+    if (toFriend.present) {
+      map['to_friend'] = Variable<String>(toFriend.value);
+    }
+    if (toSelf.present) {
+      map['to_self'] = Variable<String>(toSelf.value);
+    }
+    if (blameBefore.present) {
+      map['blame_before'] = Variable<int>(blameBefore.value);
+    }
+    if (blameAfter.present) {
+      map['blame_after'] = Variable<int>(blameAfter.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CompassionNotesCompanion(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('crisis: $crisis, ')
+          ..write('event: $event, ')
+          ..write('selfTalk: $selfTalk, ')
+          ..write('toFriend: $toFriend, ')
+          ..write('toSelf: $toSelf, ')
+          ..write('blameBefore: $blameBefore, ')
+          ..write('blameAfter: $blameAfter, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class _$CompassionNoteInsertable implements Insertable<CompassionNote> {
+  CompassionNote _object;
+  _$CompassionNoteInsertable(this._object);
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    return CompassionNotesCompanion(
+      id: Value(_object.id),
+      at: Value(_object.at),
+      crisis: Value(_object.crisis),
+      event: Value(_object.event),
+      selfTalk: Value(_object.selfTalk),
+      toFriend: Value(_object.toFriend),
+      toSelf: Value(_object.toSelf),
+      blameBefore: Value(_object.blameBefore),
+      blameAfter: Value(_object.blameAfter),
+    ).toColumns(false);
+  }
+}
+
+extension CompassionNoteToInsertable on CompassionNote {
+  _$CompassionNoteInsertable toInsertable() {
+    return _$CompassionNoteInsertable(this);
+  }
+}
+
 class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -3584,6 +3991,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ExposureAttemptsTable exposureAttempts = $ExposureAttemptsTable(
     this,
   );
+  late final $CompassionNotesTable compassionNotes = $CompassionNotesTable(
+    this,
+  );
   late final $SettingsTable settings = $SettingsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -3600,6 +4010,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     problemRecords,
     exposureLadders,
     exposureAttempts,
+    compassionNotes,
     settings,
   ];
   @override
@@ -6124,6 +6535,301 @@ typedef $$ExposureAttemptsTableProcessedTableManager =
       ExposureAttempt,
       PrefetchHooks Function()
     >;
+typedef $$CompassionNotesTableCreateCompanionBuilder =
+    CompassionNotesCompanion Function({
+      required String id,
+      required DateTime at,
+      Value<String?> crisis,
+      required String event,
+      required String selfTalk,
+      required String toFriend,
+      required String toSelf,
+      Value<int?> blameBefore,
+      Value<int?> blameAfter,
+      Value<int> rowid,
+    });
+typedef $$CompassionNotesTableUpdateCompanionBuilder =
+    CompassionNotesCompanion Function({
+      Value<String> id,
+      Value<DateTime> at,
+      Value<String?> crisis,
+      Value<String> event,
+      Value<String> selfTalk,
+      Value<String> toFriend,
+      Value<String> toSelf,
+      Value<int?> blameBefore,
+      Value<int?> blameAfter,
+      Value<int> rowid,
+    });
+
+class $$CompassionNotesTableFilterComposer
+    extends Composer<_$AppDatabase, $CompassionNotesTable> {
+  $$CompassionNotesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get at => $composableBuilder(
+    column: $table.at,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get crisis => $composableBuilder(
+    column: $table.crisis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get event => $composableBuilder(
+    column: $table.event,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selfTalk => $composableBuilder(
+    column: $table.selfTalk,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get toFriend => $composableBuilder(
+    column: $table.toFriend,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get toSelf => $composableBuilder(
+    column: $table.toSelf,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get blameBefore => $composableBuilder(
+    column: $table.blameBefore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get blameAfter => $composableBuilder(
+    column: $table.blameAfter,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CompassionNotesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CompassionNotesTable> {
+  $$CompassionNotesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get at => $composableBuilder(
+    column: $table.at,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get crisis => $composableBuilder(
+    column: $table.crisis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get event => $composableBuilder(
+    column: $table.event,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selfTalk => $composableBuilder(
+    column: $table.selfTalk,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get toFriend => $composableBuilder(
+    column: $table.toFriend,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get toSelf => $composableBuilder(
+    column: $table.toSelf,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get blameBefore => $composableBuilder(
+    column: $table.blameBefore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get blameAfter => $composableBuilder(
+    column: $table.blameAfter,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CompassionNotesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CompassionNotesTable> {
+  $$CompassionNotesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+
+  GeneratedColumn<String> get crisis =>
+      $composableBuilder(column: $table.crisis, builder: (column) => column);
+
+  GeneratedColumn<String> get event =>
+      $composableBuilder(column: $table.event, builder: (column) => column);
+
+  GeneratedColumn<String> get selfTalk =>
+      $composableBuilder(column: $table.selfTalk, builder: (column) => column);
+
+  GeneratedColumn<String> get toFriend =>
+      $composableBuilder(column: $table.toFriend, builder: (column) => column);
+
+  GeneratedColumn<String> get toSelf =>
+      $composableBuilder(column: $table.toSelf, builder: (column) => column);
+
+  GeneratedColumn<int> get blameBefore => $composableBuilder(
+    column: $table.blameBefore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get blameAfter => $composableBuilder(
+    column: $table.blameAfter,
+    builder: (column) => column,
+  );
+}
+
+class $$CompassionNotesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CompassionNotesTable,
+          CompassionNote,
+          $$CompassionNotesTableFilterComposer,
+          $$CompassionNotesTableOrderingComposer,
+          $$CompassionNotesTableAnnotationComposer,
+          $$CompassionNotesTableCreateCompanionBuilder,
+          $$CompassionNotesTableUpdateCompanionBuilder,
+          (
+            CompassionNote,
+            BaseReferences<
+              _$AppDatabase,
+              $CompassionNotesTable,
+              CompassionNote
+            >,
+          ),
+          CompassionNote,
+          PrefetchHooks Function()
+        > {
+  $$CompassionNotesTableTableManager(
+    _$AppDatabase db,
+    $CompassionNotesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CompassionNotesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CompassionNotesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CompassionNotesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> at = const Value.absent(),
+                Value<String?> crisis = const Value.absent(),
+                Value<String> event = const Value.absent(),
+                Value<String> selfTalk = const Value.absent(),
+                Value<String> toFriend = const Value.absent(),
+                Value<String> toSelf = const Value.absent(),
+                Value<int?> blameBefore = const Value.absent(),
+                Value<int?> blameAfter = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CompassionNotesCompanion(
+                id: id,
+                at: at,
+                crisis: crisis,
+                event: event,
+                selfTalk: selfTalk,
+                toFriend: toFriend,
+                toSelf: toSelf,
+                blameBefore: blameBefore,
+                blameAfter: blameAfter,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime at,
+                Value<String?> crisis = const Value.absent(),
+                required String event,
+                required String selfTalk,
+                required String toFriend,
+                required String toSelf,
+                Value<int?> blameBefore = const Value.absent(),
+                Value<int?> blameAfter = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CompassionNotesCompanion.insert(
+                id: id,
+                at: at,
+                crisis: crisis,
+                event: event,
+                selfTalk: selfTalk,
+                toFriend: toFriend,
+                toSelf: toSelf,
+                blameBefore: blameBefore,
+                blameAfter: blameAfter,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CompassionNotesTable, CompassionNote>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CompassionNotesTable,
+                    CompassionNote
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CompassionNotesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CompassionNotesTable,
+      CompassionNote,
+      $$CompassionNotesTableFilterComposer,
+      $$CompassionNotesTableOrderingComposer,
+      $$CompassionNotesTableAnnotationComposer,
+      $$CompassionNotesTableCreateCompanionBuilder,
+      $$CompassionNotesTableUpdateCompanionBuilder,
+      (
+        CompassionNote,
+        BaseReferences<_$AppDatabase, $CompassionNotesTable, CompassionNote>,
+      ),
+      CompassionNote,
+      PrefetchHooks Function()
+    >;
 typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   required String key,
   required String value,
@@ -6282,6 +6988,8 @@ class $AppDatabaseManager {
       $$ExposureLaddersTableTableManager(_db, _db.exposureLadders);
   $$ExposureAttemptsTableTableManager get exposureAttempts =>
       $$ExposureAttemptsTableTableManager(_db, _db.exposureAttempts);
+  $$CompassionNotesTableTableManager get compassionNotes =>
+      $$CompassionNotesTableTableManager(_db, _db.compassionNotes);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
 }

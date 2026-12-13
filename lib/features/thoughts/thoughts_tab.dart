@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
+import 'package:refuge/features/compassion/compassion_section.dart';
 import 'package:refuge/features/exposure/exposure_section.dart';
 import 'package:refuge/features/problems/problem_edit_page.dart';
 import 'package:refuge/features/thoughts/thought_record_edit_page.dart';
@@ -79,6 +80,7 @@ class ThoughtsTab extends ConsumerWidget {
             },
           ),
           const ExposureSection(),
+          const CompassionSection(),
           SectionTitle(l10n.thoughtRecords),
           AsyncBody(
             value: ref.watch(thoughtRecordsProvider),

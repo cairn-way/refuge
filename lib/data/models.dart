@@ -607,6 +607,72 @@ class ExposureAttempt implements Entry {
   };
 }
 
+class CompassionNote implements Entry {
+  const CompassionNote({
+    required this.id,
+    required this.at,
+    this.crisis,
+    this.event = '',
+    this.selfTalk = '',
+    this.toFriend = '',
+    this.toSelf = '',
+    this.blameBefore,
+    this.blameAfter,
+  });
+
+  factory CompassionNote.fromJson(Map<String, Object?> json) => CompassionNote(
+    id: json['id'] as String,
+    at: _date(json['at']),
+    crisis: json['crisis'] as String?,
+    event: json['event'] as String? ?? '',
+    selfTalk: json['selfTalk'] as String? ?? '',
+    toFriend: json['toFriend'] as String? ?? '',
+    toSelf: json['toSelf'] as String? ?? '',
+    blameBefore: json['blameBefore'] as int?,
+    blameAfter: json['blameAfter'] as int?,
+  );
+
+  @override
+  final String id;
+  final DateTime at;
+
+  /// The id of the [CrisisEntry] this note follows, if any.
+  final String? crisis;
+  final String event;
+  final String selfTalk;
+  final String toFriend;
+  final String toSelf;
+  final int? blameBefore;
+  final int? blameAfter;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'at': at.toIso8601String(),
+    'crisis': crisis,
+    'event': event,
+    'selfTalk': selfTalk,
+    'toFriend': toFriend,
+    'toSelf': toSelf,
+    'blameBefore': blameBefore,
+    'blameAfter': blameAfter,
+  };
+}
+
+class CompassionOffer {
+  const CompassionOffer({this.declinedUpTo});
+
+  factory CompassionOffer.fromJson(Map<String, Object?> json) =>
+      CompassionOffer(declinedUpTo: _optionalDate(json['declinedUpTo']));
+
+  /// The exercise is no longer offered for crises up to this moment.
+  final DateTime? declinedUpTo;
+
+  Map<String, Object?> toJson() => {
+    'declinedUpTo': declinedUpTo?.toIso8601String(),
+  };
+}
+
 typedef TimeOfDayValue = ({int hour, int minute});
 
 class ReminderSettings {

@@ -125,7 +125,18 @@ void main() {
       db,
       ExposureAttempt(id: 'a', ladder: 'l', step: 's', at: day, fearPeak: 4),
     );
+    await compassionNotes.save(
+      db,
+      CompassionNote(
+        id: 'n',
+        at: day,
+        crisis: 'c',
+        toSelf: "J'étais épuisé",
+        blameBefore: 8,
+      ),
+    );
     await crisisPlan.write(db, const CrisisPlan(safePlace: 'chambre'));
+    await compassionOffer.write(db, CompassionOffer(declinedUpTo: day));
 
     final codec = const BackupCodec(iterations: 1000);
     final bytes = await codec.encode(await exportData(db), 'pw');
@@ -142,7 +153,13 @@ void main() {
     );
     expect((await exposureLadders.all(copy)).single.steps.single.fear, 3);
     expect((await exposureAttempts.all(copy)).single.fearPeak, 4);
+    final note = (await compassionNotes.all(copy)).single;
+    expect(note.crisis, 'c');
+    expect(note.toSelf, "J'étais épuisé");
+    expect(note.blameBefore, 8);
+    expect(note.blameAfter, isNull);
     expect((await crisisPlan.read(copy)).safePlace, 'chambre');
+    expect((await compassionOffer.read(copy)).declinedUpTo, day);
   });
 
   test('the database file is encrypted', () async {

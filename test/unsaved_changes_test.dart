@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/data/collections.dart';
 import 'package:refuge/data/models.dart';
+import 'package:refuge/features/compassion/compassion_edit_page.dart';
 import 'package:refuge/features/crisis/crisis_entry_edit_page.dart';
 import 'package:refuge/features/crisis/crisis_plan_edit_page.dart';
 import 'package:refuge/features/exposure/attempt_edit_page.dart';
@@ -36,6 +37,7 @@ void main() {
     'problem': const ProblemEditPage(),
     'exposure ladder': const LadderEditPage(),
     'exposure attempt': const AttemptEditPage(ladderId: 'l', stepId: 's'),
+    'self-compassion': const CompassionEditPage(),
   };
   for (final MapEntry(key: name, value: page) in editors.entries) {
     testWidgets('the $name editor asks before dropping what was typed', (

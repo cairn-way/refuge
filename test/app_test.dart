@@ -130,7 +130,10 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(circle, findsNothing);
     expect(find.text('Breathe in'), findsOneWidget);
-    expect(await db.setting('breathing_preferences'), '{"view":"wave"}');
+    expect(
+      await db.setting('breathing_preferences'),
+      '{"view":"wave","vibrate":true}',
+    );
 
     await tester.tap(find.text('Stop'));
     await tester.pumpAndSettle();

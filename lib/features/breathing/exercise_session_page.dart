@@ -7,6 +7,7 @@ import 'package:refuge/content/relaxation.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
 import 'package:refuge/features/breathing/breathing_guide.dart';
+import 'package:refuge/features/breathing/haptic_cue.dart';
 import 'package:refuge/features/breathing/relaxation_guide.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
@@ -54,6 +55,9 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final preferences =
+        ref.watch(breathingPreferencesProvider).value ??
+        const BreathingPreferences();
     Widget stress(int? value, ValueChanged<int> onChanged) => ScaleSlider(
       label: l10n.stressNow,
       value: value,
@@ -72,6 +76,22 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
             ),
             const SizedBox(height: 24),
             stress(_before, (v) => setState(() => _before = v)),
+            if (deviceVibrates) ...[
+              const SizedBox(height: 8),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.vibrateCues),
+                subtitle: Text(
+                  widget.exercise is BreathingProtocol
+                      ? l10n.vibrateCuesBreathing
+                      : l10n.vibrateCuesRelaxation,
+                ),
+                value: preferences.vibrate,
+                onChanged: (on) => ref
+                    .read(breathingPreferencesProvider.notifier)
+                    .save(preferences.copyWith(vibrate: on)),
+              ),
+            ],
             const SizedBox(height: 24),
             FilledButton(
               onPressed: () => setState(() => _step = _Step.running),
@@ -79,17 +99,21 @@ class _ExerciseSessionPageState extends ConsumerState<ExerciseSessionPage> {
             ),
           ],
         ),
-        _Step.running => switch (widget.exercise) {
-          final BreathingProtocol p => BreathingGuide(
-            protocol: p,
-            onFinished: _finished,
-          ),
-          final RelaxationProtocol p => RelaxationGuide(
-            protocol: p,
-            onFinished: _finished,
-          ),
-          _ => throw UnsupportedError(widget.exercise.id),
-        },
+        _Step.running => KeepScreenOn(
+          child: switch (widget.exercise) {
+            final BreathingProtocol p => BreathingGuide(
+              protocol: p,
+              vibrate: preferences.vibrate,
+              onFinished: _finished,
+            ),
+            final RelaxationProtocol p => RelaxationGuide(
+              protocol: p,
+              vibrate: preferences.vibrate,
+              onFinished: _finished,
+            ),
+            _ => throw UnsupportedError(widget.exercise.id),
+          },
+        ),
         _Step.after => PageBody(
           children: [
             Text(

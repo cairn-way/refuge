@@ -126,6 +126,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get breathingViewWave => 'Courbe';
 
   @override
+  String get vibrateCues => 'Vibrer à chaque changement';
+
+  @override
+  String get vibrateCuesBreathing =>
+      'Une vibration pour inspirer, deux pour expirer, pour suivre sans regarder l\'écran. Dépend du réglage de retour tactile du téléphone.';
+
+  @override
+  String get vibrateCuesRelaxation =>
+      'Une vibration pour contracter, deux pour relâcher, pour suivre sans regarder l\'écran. Dépend du réglage de retour tactile du téléphone.';
+
+  @override
   String timeLeft(String time) {
     return 'Reste $time';
   }

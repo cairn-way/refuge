@@ -1,8 +1,8 @@
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/content/relaxation.dart';
+import 'package:refuge/features/breathing/haptic_cue.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 
@@ -10,10 +10,12 @@ class RelaxationGuide extends StatefulWidget {
   const RelaxationGuide({
     super.key,
     required this.protocol,
+    required this.vibrate,
     required this.onFinished,
   });
 
   final RelaxationProtocol protocol;
+  final bool vibrate;
   final ValueChanged<int> onFinished;
 
   @override
@@ -25,6 +27,7 @@ class _RelaxationGuideState extends State<RelaxationGuide>
   late final Ticker _ticker;
   var _elapsed = Duration.zero;
   late RelaxationMoment? _moment = widget.protocol.momentAt(0);
+  final _cue = HapticCue();
 
   @override
   void initState() {
@@ -36,7 +39,9 @@ class _RelaxationGuideState extends State<RelaxationGuide>
     final moment = widget.protocol.momentAt(elapsed.inMilliseconds / 1000);
     _elapsed = elapsed;
     if (moment == null) return _finish();
-    if (moment.phase != _moment?.phase) HapticFeedback.mediumImpact();
+    if (widget.vibrate && moment.phase != _moment?.phase) {
+      moment.phase == MusclePhase.tense ? _cue.once() : _cue.twice();
+    }
     setState(() => _moment = moment);
   }
 
@@ -49,6 +54,7 @@ class _RelaxationGuideState extends State<RelaxationGuide>
   @override
   void dispose() {
     _ticker.dispose();
+    _cue.dispose();
     super.dispose();
   }
 

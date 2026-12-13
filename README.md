@@ -94,7 +94,7 @@ lib/
   core/              pure helpers (dates, statistics)
   content/           questionnaires, soothing exercises, emotions, evidence and references
   data/              models, drift database, collections, Riverpod providers, backup
-  services/          notifications and sound playback
+  services/          notifications, sound playback and keeping the screen on
   features/
     breathing/       guided breathing, muscle relaxation and ambient sounds
     measure/         PHQ-9, GAD-7 and AQ-10, scores and history

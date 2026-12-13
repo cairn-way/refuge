@@ -3,6 +3,7 @@ export 'colors.dart';
 export 'dialogs.dart';
 export 'editor_scaffold.dart';
 export 'format.dart';
+export 'keep_screen_on.dart';
 export 'layout.dart';
 export 'note_field.dart';
 export 'routes.dart';

@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/content/breathing.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
+import 'package:refuge/features/breathing/haptic_cue.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 
@@ -14,10 +16,12 @@ class BreathingGuide extends ConsumerStatefulWidget {
   const BreathingGuide({
     super.key,
     required this.protocol,
+    required this.vibrate,
     required this.onFinished,
   });
 
   final BreathingProtocol protocol;
+  final bool vibrate;
   final ValueChanged<int> onFinished;
 
   @override
@@ -30,12 +34,15 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
     vsync: this,
     duration: widget.protocol.cycle,
   )..repeat();
-  final _clock = Stopwatch()..start();
+  final _clock = clock.stopwatch()..start();
   late final Timer _timer;
+  final _cue = HapticCue();
+  BreathKind? _cued;
 
   @override
   void initState() {
     super.initState();
+    _ticker.addListener(_cuePhase);
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_clock.elapsed >= widget.protocol.duration) {
         _finish();
@@ -43,6 +50,15 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
         setState(() {});
       }
     });
+  }
+
+  void _cuePhase() {
+    final protocol = widget.protocol;
+    final (kind, _) = protocol.phaseAt(_seconds % protocol.cycleSeconds);
+    if (kind == _cued) return;
+    _cued = kind;
+    if (!widget.vibrate) return;
+    kind == BreathKind.exhale ? _cue.twice() : _cue.once();
   }
 
   void _finish() {
@@ -57,6 +73,7 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
   void dispose() {
     _timer.cancel();
     _ticker.dispose();
+    _cue.dispose();
     super.dispose();
   }
 
@@ -74,9 +91,10 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
     final theme = Theme.of(context);
     final protocol = widget.protocol;
     final remaining = protocol.duration - _clock.elapsed;
-    final view =
-        ref.watch(breathingPreferencesProvider).value?.view ??
-        BreathingView.circle;
+    final preferences =
+        ref.watch(breathingPreferencesProvider).value ??
+        const BreathingPreferences();
+    final view = preferences.view;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -98,7 +116,7 @@ class _BreathingGuideState extends ConsumerState<BreathingGuide>
             selected: {view},
             onSelectionChanged: (s) => ref
                 .read(breathingPreferencesProvider.notifier)
-                .save(BreathingPreferences(view: s.single)),
+                .save(preferences.copyWith(view: s.single)),
           ),
         ),
         Expanded(

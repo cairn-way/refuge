@@ -47,7 +47,6 @@ class SleepPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final decimal = NumberFormat(
       '0.0',
       Localizations.localeOf(context).toString(),
@@ -90,7 +89,7 @@ class SleepPage extends ConsumerWidget {
                 ],
               ],
               if (link != null) ...[
-                SectionTitle(l10n.sleepAndCrises),
+                SectionTitle(l10n.sleepAndCrises, info: l10n.patternsNote),
                 Text(
                   l10n.sleepBeforeCrisis(
                     decimal.format(link.before),
@@ -99,8 +98,6 @@ class SleepPage extends ConsumerWidget {
                     link.otherCount,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(l10n.patternsNote, style: theme.textTheme.bodySmall),
               ],
               SectionTitle(l10n.sleepTips),
               for (final tip in [

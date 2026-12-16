@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
+import 'package:refuge/features/crisis/imagined_place_edit_page.dart';
+import 'package:refuge/features/self_messages/self_messages_page.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 
@@ -67,6 +69,18 @@ class _CrisisPlanEditPageState extends ConsumerState<CrisisPlanEditPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final place = ref.watch(imaginedPlaceProvider).value;
+    Widget link(String label, IconData icon, Widget page) => Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: OutlinedButton.icon(
+          onPressed: () => pushPage<void>(context, page),
+          icon: Icon(icon),
+          label: Text(label),
+        ),
+      ),
+    );
     return EditorScaffold(
       title: l10n.crisisPlan,
       values: () => [for (final c in _controllers) c.text.trim()],
@@ -80,12 +94,23 @@ class _CrisisPlanEditPageState extends ConsumerState<CrisisPlanEditPage> {
           hint: l10n.planDoNowHint,
           maxLines: 5,
         ),
+        link(
+          l10n.selfMessages,
+          Icons.record_voice_over_outlined,
+          const SelfMessagesPage(),
+        ),
         NoteField(
           controller: _safePlace,
           label: l10n.planGoTo,
           hint: l10n.planGoToHint,
           maxLines: 2,
         ),
+        if (place != null)
+          link(
+            l10n.imaginedPlace,
+            Icons.landscape_outlined,
+            ImaginedPlaceEditPage(place: place),
+          ),
         NoteField(
           controller: _warningSigns,
           label: l10n.planSigns,

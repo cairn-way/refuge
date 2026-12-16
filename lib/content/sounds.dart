@@ -16,6 +16,7 @@ const ambientSounds = [
   AmbientSound('waves', Bilingual('Vagues', 'Waves'), Icons.waves),
   AmbientSound('rain', Bilingual('Pluie', 'Rain'), Icons.water_drop_outlined),
   AmbientSound('stream', Bilingual('Ruisseau', 'Stream'), Icons.water),
+  AmbientSound('breeze', Bilingual('Brise', 'Breeze'), Icons.air),
   AmbientSound(
     'fire',
     Bilingual('Feu de bois', 'Wood fire'),

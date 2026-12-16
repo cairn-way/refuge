@@ -19,7 +19,7 @@ Refuge is not a medical device and does not replace care.
 | Crisis log for meltdowns and shutdowns (functional analysis) | clinical recommendation, no trial (NICE CG142 1.5.3) |
 | Crisis plan: dark, large-text screen with a message to show and a contact to text | clinical practice and lived accounts, no trial (Lewis 2023, Phung 2021) |
 | Imagined safe place, described sense by sense while calm and recalled one sense at a time from the crisis plan | limited, two small lab studies, none in autistic adults (Sun 2025, Drujan 2023, Griessenauer 2026, Dance 2022) |
-| Ambient sounds (waves, rain, stream, wood fire) with a sleep timer | limited (Buxton 2021, Alvarsson 2010, Lynn 2014, Riedy 2021) |
+| Ambient sounds (waves, rain, stream, breeze, wood fire) with a sleep timer | limited (Buxton 2021, Alvarsson 2010, Lynn 2014, Riedy 2021) |
 | Self-compassion writing offered after a logged crisis (what you would tell a friend, then yourself) | limited, one uncontrolled pilot of a full programme in autistic adults (Leary 2007, Shapira 2010, Ferrari 2019, Cai 2024) |
 | Messages to oneself for a crisis, written, spoken or filmed on a calm day, opened from the crisis plan | limited, from complete crisis tools set up with a clinician (Bryan 2017, Bush 2017), not tested on their own |
 
@@ -29,7 +29,7 @@ A positive answer to PHQ-9 item 9 shows the French suicide prevention line (3114
 
 ## Sounds
 
-The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](https://bigsoundbank.com), released under CC0 1.0 (sounds 1046, 1019, 0823 and 3322). They were made into seamless loops with a 3-second crossfade, loudness-normalised and encoded as Ogg Vorbis.
+The recordings in `assets/sounds/` are by Joseph Sardin, [BigSoundBank.com](https://bigsoundbank.com), released under CC0 1.0 (sounds 1046, 1019, 0823, 0908 and 3322). They were made into seamless loops with a 3-second crossfade, loudness-normalised and encoded as Ogg Vorbis.
 
 On Android, a foreground service keeps a sound playing once the phone is locked. It shows a notification with a Stop button and holds a wake lock, so that the timer still ends the sound with the screen off. The service also holds the audio focus. A call pauses the sound, and another app that starts playing stops it, as does unplugging headphones. This is what the `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `WAKE_LOCK` permissions are for.
 

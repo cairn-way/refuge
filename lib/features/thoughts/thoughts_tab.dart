@@ -29,7 +29,11 @@ class ThoughtsTab extends ConsumerWidget {
       body: PageBody(
         bottomPadding: fabClearance,
         children: [
-          IntroCard(text: l10n.thoughtsIntro),
+          IntroCard(
+            text: l10n.thoughtsIntro,
+            collapsed:
+                ref.watch(thoughtRecordsProvider).value?.isNotEmpty ?? false,
+          ),
           const SizedBox(height: 8),
           ActionCard(
             outlined: true,

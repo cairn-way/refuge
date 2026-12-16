@@ -471,5 +471,6 @@
   "nextMessage": "Next message",
   "previousMessage": "Previous",
   "messagePosition": "{index} of {count}",
-  "film": "Film"
+  "film": "Film",
+  "howItWorks": "How it works"
 }

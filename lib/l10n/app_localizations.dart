@@ -2945,6 +2945,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Filmer'**
   String get film;
+
+  /// No description provided for @howItWorks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment ça marche'**
+  String get howItWorks;
 }
 
 class _AppLocalizationsDelegate

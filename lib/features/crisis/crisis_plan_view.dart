@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:refuge/data/models.dart';
 import 'package:refuge/data/providers.dart';
 import 'package:refuge/features/crisis/imagined_place_view.dart';
+import 'package:refuge/features/self_messages/self_messages_view.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -26,6 +27,7 @@ class CrisisPlanView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final place = ref.watch(imaginedPlaceProvider).value;
+    final messages = ref.watch(selfMessagesProvider).value ?? const [];
     Widget section(String title, String body) => Padding(
       padding: const EdgeInsets.only(bottom: 32),
       child: Column(
@@ -66,6 +68,19 @@ class CrisisPlanView extends ConsumerWidget {
               ),
               if (plan.whatHelps.isNotEmpty)
                 section(l10n.planDoNow, plan.whatHelps),
+              if (messages.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
+                  child: OutlinedButton.icon(
+                    style: nightButton,
+                    onPressed: () => pushInstant<void>(
+                      context,
+                      SelfMessagesView(messages: messages),
+                    ),
+                    icon: const Icon(Icons.record_voice_over_outlined),
+                    label: Text(l10n.mySelfMessages),
+                  ),
+                ),
               if (plan.safePlace.isNotEmpty)
                 section(l10n.planGoTo, plan.safePlace),
               if (place != null && !place.isEmpty)

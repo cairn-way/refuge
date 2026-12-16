@@ -143,6 +143,20 @@ final compassionNotes = EntryCollection(
   (e) => e.toInsertable(),
 );
 
+final selfMessages = EntryCollection(
+  'self_messages',
+  (db) => db.selfMessages,
+  SelfMessage.fromJson,
+  (e) => e.toInsertable(),
+);
+
+final mediaFiles = EntryCollection(
+  'media_files',
+  (db) => db.mediaFiles,
+  MediaFile.fromJson,
+  (e) => e.toInsertable(),
+);
+
 const crisisPlan = SettingDocument(
   'crisis_plan',
   CrisisPlan.fromJson,
@@ -197,6 +211,8 @@ final List<EntryCollection> entryCollections = [
   exposureLadders,
   exposureAttempts,
   compassionNotes,
+  selfMessages,
+  mediaFiles,
 ];
 
 const List<SettingDocument> settingDocuments = [

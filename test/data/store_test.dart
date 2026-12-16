@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -138,6 +139,24 @@ void main() {
     await crisisPlan.write(db, const CrisisPlan(safePlace: 'chambre'));
     await imaginedPlace.write(db, const ImaginedPlace(sound: 'la pluie'));
     await compassionOffer.write(db, CompassionOffer(declinedUpTo: day));
+    await selfMessages.save(
+      db,
+      const SelfMessage(
+        id: 'm',
+        position: 0,
+        kind: SelfMessageKind.audio,
+        body: 'Ça passe',
+        seconds: 12,
+      ),
+    );
+    await mediaFiles.save(
+      db,
+      MediaFile(
+        id: 'm',
+        mime: 'audio/mp4',
+        bytes: Uint8List.fromList([0, 1, 255]),
+      ),
+    );
 
     final codec = const BackupCodec(iterations: 1000);
     final bytes = await codec.encode(await exportData(db), 'pw');
@@ -162,6 +181,65 @@ void main() {
     expect((await crisisPlan.read(copy)).safePlace, 'chambre');
     expect((await imaginedPlace.read(copy)).sound, 'la pluie');
     expect((await compassionOffer.read(copy)).declinedUpTo, day);
+    final message = (await selfMessages.all(copy)).single;
+    expect(message.kind, SelfMessageKind.audio);
+    expect(message.body, 'Ça passe');
+    expect(message.seconds, 12);
+    final media = (await mediaFiles.all(copy)).single;
+    expect(media.mime, 'audio/mp4');
+    expect(media.bytes, [0, 1, 255]);
+  });
+
+  test('messages to oneself keep their order and their recordings', () async {
+    final notifier = container.read(selfMessagesProvider.notifier);
+    await container.read(selfMessagesProvider.future);
+    SelfMessage message(String id, SelfMessageKind kind) => SelfMessage(
+      id: id,
+      position: notifier.nextPosition,
+      kind: kind,
+      body: id,
+    );
+    await notifier.saveWith(message('a', SelfMessageKind.text), null);
+    await notifier.saveWith(
+      message('b', SelfMessageKind.video),
+      MediaFile(id: 'b', mime: 'video/mp4', bytes: Uint8List(4)),
+    );
+    await notifier.saveWith(message('c', SelfMessageKind.text), null);
+
+    final saved = await container.read(selfMessagesProvider.future);
+    expect(saved.map((m) => m.id), ['a', 'b', 'c']);
+    await notifier.reorder([saved[2], saved[0], saved[1]]);
+    expect(
+      (await container.read(selfMessagesProvider.future)).map((m) => m.id),
+      ['c', 'a', 'b'],
+    );
+    container.invalidate(selfMessagesProvider);
+    expect(
+      (await container.read(selfMessagesProvider.future)).map((m) => m.id),
+      ['c', 'a', 'b'],
+    );
+
+    final video = (await container.read(selfMessagesProvider.future)).last;
+    await notifier.save(
+      SelfMessage(
+        id: video.id,
+        position: video.position,
+        kind: video.kind,
+        body: 'renamed',
+      ),
+    );
+    expect(
+      (await container.read(mediaFileProvider('b').future))!.bytes,
+      hasLength(4),
+      reason: 'renaming keeps the recording',
+    );
+
+    await notifier.remove('b');
+    expect(await mediaFiles.all(db), isEmpty);
+    expect(
+      (await container.read(selfMessagesProvider.future)).map((m) => m.id),
+      ['c', 'a'],
+    );
   });
 
   test('the database file is encrypted', () async {

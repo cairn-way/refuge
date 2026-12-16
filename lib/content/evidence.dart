@@ -273,6 +273,22 @@ const evidence = [
     ],
   ),
   Evidence(
+    id: 'self_messages',
+    title: Bilingual('Messages pour soi', 'Messages to oneself'),
+    level: EvidenceLevel.limited,
+    summary: Bilingual(
+      "On prépare à froid ce qu'on aura besoin de se dire pendant une crise, par écrit, avec sa voix ou en vidéo. L'idée vient des cartes d'adaptation (coping cards) de la thérapie cognitive, où l'on note des pensées de rechange à relire quand ça monte, et des plans de crise qui les reprennent. Dans un essai randomisé auprès de 97 soldats américains à risque suicidaire, un plan de crise écrit avec un clinicien a réduit les tentatives de suicide sur six mois par rapport à un simple engagement à rester en sécurité. Dans un autre, auprès de 118 vétérans, une application où l'on range ses propres messages, photos, vidéos et exercices (Virtual Hope Box) a renforcé le sentiment de pouvoir faire face aux émotions pénibles, comparée à des documents papier, sans différence nette sur les idées suicidaires. Ces deux essais testaient des outils complets, mis en place avec un soignant. Les messages à soi-même, seuls, n'ont été testés ni chez des adultes autistes, ni contre la rumination. Les rejouer en boucle pour se rassurer peut au contraire entretenir l'anxiété, comme le montrent les travaux sur la recherche de réassurance.",
+      'On a calm day you prepare what you will need to tell yourself during a crisis, in writing, with your voice or on video. The idea comes from the coping cards of cognitive therapy, where you note alternative thoughts to read again when things build up, and from the crisis plans that include them. In a randomised trial of 97 US soldiers at risk of suicide, a crisis plan written with a clinician reduced suicide attempts over six months compared with a simple commitment to stay safe. In another, of 118 veterans, an app where you keep your own messages, photos, videos and exercises (Virtual Hope Box) increased the sense of being able to cope with painful emotions compared with printed material, with no clear difference in suicidal thoughts. Both trials tested complete tools, set up with a clinician. Messages to oneself on their own have not been tested in autistic adults, or against rumination. Replaying them again and again for reassurance can instead keep anxiety going, as research on reassurance seeking shows.',
+    ),
+    references: [
+      'Wenzel A, Brown GK, Beck AT. Cognitive therapy for suicidal patients: scientific and clinical applications. Washington, DC: American Psychological Association; 2009.',
+      'Bryan CJ, Mintz J, Clemans TA, et al. Effect of crisis response planning vs. contracts for safety on suicide risk in U.S. Army soldiers: a randomized clinical trial. Journal of Affective Disorders. 2017;212:64-72.',
+      'Bush NE, Smolenski DJ, Denneson LM, Williams HB, Thomas EK, Dobscha SK. A Virtual Hope Box: randomized controlled trial of a smartphone app for emotional regulation and coping with distress. Psychiatric Services. 2017;68(4):330-336.',
+      'Parrish CL, Radomsky AS. Why do people seek reassurance and check repeatedly? An investigation of factors involved in compulsive behavior in OCD and depression. Journal of Anxiety Disorders. 2010;24(2):211-222.',
+      'Kobori O, Salkovskis PM. Patterns of reassurance seeking and reassurance-related behaviours in OCD and anxiety disorders. Behavioural and Cognitive Psychotherapy. 2013;41(1):1-23.',
+    ],
+  ),
+  Evidence(
     id: 'ambient_sounds',
     title: Bilingual("Sons d'ambiance", 'Ambient sounds'),
     level: EvidenceLevel.limited,

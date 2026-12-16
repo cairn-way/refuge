@@ -1636,4 +1636,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeDone => 'Done';
+
+  @override
+  String get selfMessages => 'Messages to myself';
+
+  @override
+  String get mySelfMessages => 'My messages';
+
+  @override
+  String get selfMessagesIntro =>
+      'During a crisis, the same thoughts go round and round and you lose perspective. On a calm day, write, record or film what you will need to hear then. During the crisis they open from the plan, one at a time, in the order of this list.';
+
+  @override
+  String get selfMessagesIdeas =>
+      'A few ideas: \"What I perceived is not necessarily what happened.\" \"I don\'t have to sort anything out now.\" \"It always passes, even if I can\'t believe it right now.\" \"I\'ll look at it again tomorrow, once I\'m rested.\"';
+
+  @override
+  String get selfMessagesLoopTitle => 'Once, not on a loop';
+
+  @override
+  String get selfMessagesLoop =>
+      'Read or listen to your messages once, then move on to what your plan says. Replaying them again and again for reassurance keeps anxiety going instead of calming it. If you catch yourself doing it, close the screen and do something else.';
+
+  @override
+  String get noSelfMessage => 'No message yet.';
+
+  @override
+  String get reorderHint => 'Drag a message to change the order.';
+
+  @override
+  String get addTextMessage => 'Write';
+
+  @override
+  String get addAudioMessage => 'Record my voice';
+
+  @override
+  String get addVideoMessage => 'Film myself';
+
+  @override
+  String get textMessage => 'Written message';
+
+  @override
+  String get audioMessage => 'Audio message';
+
+  @override
+  String get videoMessage => 'Video message';
+
+  @override
+  String get selfMessageBody => 'Message';
+
+  @override
+  String get selfMessageBodyHint =>
+      'Short, in simple words, as if you were talking to yourself at the worst moment.';
+
+  @override
+  String get selfMessageTitle => 'Title';
+
+  @override
+  String get selfMessageTitleHint =>
+      'Optional. Shown under the recording during the crisis.';
+
+  @override
+  String get deleteSelfMessageQuestion => 'Delete this message?';
+
+  @override
+  String get stopRecording => 'Stop';
+
+  @override
+  String get recordAgain => 'Record again';
+
+  @override
+  String get filmAgain => 'Film again';
+
+  @override
+  String get switchCamera => 'Switch camera';
+
+  @override
+  String recordLimit(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes at most.',
+      one: '1 minute at most.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get microphoneDenied =>
+      'Refuge has no access to the microphone. Allow it in the settings.';
+
+  @override
+  String get cameraDenied =>
+      'Refuge has no access to the camera or the microphone. Allow them in the settings.';
+
+  @override
+  String get noCamera => 'No camera found.';
+
+  @override
+  String recordingFailed(String error) {
+    return 'The recording failed: $error';
+  }
+
+  @override
+  String get videoUnavailable =>
+      'Videos play on the phone or in the web version, not on this computer.';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get nextMessage => 'Next message';
+
+  @override
+  String get previousMessage => 'Previous';
+
+  @override
+  String messagePosition(int index, int count) {
+    return '$index of $count';
+  }
+
+  @override
+  String get film => 'Film';
 }

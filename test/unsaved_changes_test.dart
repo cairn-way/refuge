@@ -10,6 +10,7 @@ import 'package:refuge/features/crisis/imagined_place_edit_page.dart';
 import 'package:refuge/features/exposure/attempt_edit_page.dart';
 import 'package:refuge/features/exposure/ladder_edit_page.dart';
 import 'package:refuge/features/problems/problem_edit_page.dart';
+import 'package:refuge/features/self_messages/self_message_edit_page.dart';
 import 'package:refuge/features/thoughts/thought_record_edit_page.dart';
 import 'package:refuge/ui/ui.dart';
 
@@ -40,6 +41,7 @@ void main() {
     'exposure ladder': const LadderEditPage(),
     'exposure attempt': const AttemptEditPage(ladderId: 'l', stepId: 's'),
     'self-compassion': const CompassionEditPage(),
+    'message to oneself': const SelfMessageEditPage(),
   };
   for (final MapEntry(key: name, value: page) in editors.entries) {
     testWidgets('the $name editor asks before dropping what was typed', (

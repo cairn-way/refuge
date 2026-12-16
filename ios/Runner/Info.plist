@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Refuge films the messages you leave yourself for a crisis.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Refuge records the messages you leave yourself for a crisis.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

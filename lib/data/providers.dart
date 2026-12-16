@@ -25,6 +25,72 @@ class EntryList<D extends Entry> extends AsyncNotifier<List<D>> {
   }
 }
 
+class SelfMessageList extends EntryList<SelfMessage> {
+  SelfMessageList() : super(c.selfMessages);
+
+  @override
+  Future<List<SelfMessage>> build() async => _ordered(await super.build());
+
+  static List<SelfMessage> _ordered(List<SelfMessage> messages) =>
+      [...messages]..sort((a, b) => a.position.compareTo(b.position));
+
+  Future<void> _reload() async =>
+      state = AsyncData(_ordered(await collection.all(_db)));
+
+  /// Saves [message] with its recording, or drops the recording it had when
+  /// [media] is null.
+  Future<void> saveWith(SelfMessage message, MediaFile? media) async {
+    await _db.transaction(() async {
+      await collection.save(_db, message);
+      if (media == null) {
+        await c.mediaFiles.remove(_db, message.id);
+      } else {
+        await c.mediaFiles.save(_db, media);
+      }
+    });
+    await _reload();
+  }
+
+  @override
+  Future<void> save(SelfMessage entry) async {
+    await collection.save(_db, entry);
+    await _reload();
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    await _db.transaction(() async {
+      await collection.remove(_db, id);
+      await c.mediaFiles.remove(_db, id);
+    });
+    await _reload();
+  }
+
+  Future<void> reorder(List<SelfMessage> messages) async {
+    state = AsyncData([for (final (i, m) in messages.indexed) m.movedTo(i)]);
+    await _db.batch(
+      (b) => b.insertAllOnConflictUpdate(_db.selfMessages, [
+        for (final m in state.requireValue) m.toInsertable(),
+      ]),
+    );
+  }
+
+  int get nextPosition => switch (state.value) {
+    [..., final last] => last.position + 1,
+    _ => 0,
+  };
+}
+
+/// A recording, read from the database only when it is about to be played.
+final mediaFileProvider = FutureProvider.autoDispose.family<MediaFile?, String>(
+  (ref, id) async {
+    final db = ref.watch(databaseProvider);
+    return (db.select(
+      db.mediaFiles,
+    )..where((m) => m.id.equals(id))).getSingleOrNull();
+  },
+);
+
 class SettingNotifier<D> extends AsyncNotifier<D> {
   SettingNotifier(this.document);
 
@@ -57,6 +123,10 @@ final problemRecordsProvider = _entries(c.problemRecords);
 final exposureLaddersProvider = _entries(c.exposureLadders);
 final exposureAttemptsProvider = _entries(c.exposureAttempts);
 final compassionNotesProvider = _entries(c.compassionNotes);
+final selfMessagesProvider =
+    AsyncNotifierProvider<SelfMessageList, List<SelfMessage>>(
+      SelfMessageList.new,
+    );
 
 final crisisPlanProvider =
     AsyncNotifierProvider<SettingNotifier<CrisisPlan>, CrisisPlan>(
@@ -97,6 +167,8 @@ void invalidateStoredData(WidgetRef ref) {
     exposureLaddersProvider,
     exposureAttemptsProvider,
     compassionNotesProvider,
+    selfMessagesProvider,
+    mediaFileProvider,
     crisisPlanProvider,
     imaginedPlaceProvider,
     reminderSettingsProvider,

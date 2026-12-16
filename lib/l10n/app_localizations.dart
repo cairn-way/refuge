@@ -2735,6 +2735,216 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Terminer'**
   String get placeDone;
+
+  /// No description provided for @selfMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages pour moi'**
+  String get selfMessages;
+
+  /// No description provided for @mySelfMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes messages'**
+  String get mySelfMessages;
+
+  /// No description provided for @selfMessagesIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pendant une crise, les mêmes pensées tournent en boucle et le recul disparaît. Un jour calme, écrivez, enregistrez ou filmez ce que vous aurez besoin d\'entendre à ce moment-là. Pendant la crise, ils s\'ouvrent depuis le plan, un par un, dans l\'ordre de cette liste.'**
+  String get selfMessagesIntro;
+
+  /// No description provided for @selfMessagesIdeas.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelques idées : « Ce que j\'ai perçu n\'est pas forcément la réalité. » « Je n\'ai rien à régler maintenant. » « Ça passe toujours, même si je n\'y crois pas sur le moment. » « Je relirai la situation demain, reposé(e). »'**
+  String get selfMessagesIdeas;
+
+  /// No description provided for @selfMessagesLoopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fois, pas en boucle'**
+  String get selfMessagesLoopTitle;
+
+  /// No description provided for @selfMessagesLoop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lisez ou écoutez vos messages une fois, puis passez à ce que dit votre plan. Les rejouer sans arrêt pour se rassurer entretient l\'anxiété au lieu de la calmer. Si vous vous surprenez à le faire, fermez l\'écran et changez d\'activité.'**
+  String get selfMessagesLoop;
+
+  /// No description provided for @noSelfMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message pour l\'instant.'**
+  String get noSelfMessage;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faites glisser un message pour changer l\'ordre.'**
+  String get reorderHint;
+
+  /// No description provided for @addTextMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire'**
+  String get addTextMessage;
+
+  /// No description provided for @addAudioMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer ma voix'**
+  String get addAudioMessage;
+
+  /// No description provided for @addVideoMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me filmer'**
+  String get addVideoMessage;
+
+  /// No description provided for @textMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message écrit'**
+  String get textMessage;
+
+  /// No description provided for @audioMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message audio'**
+  String get audioMessage;
+
+  /// No description provided for @videoMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message vidéo'**
+  String get videoMessage;
+
+  /// No description provided for @selfMessageBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message'**
+  String get selfMessageBody;
+
+  /// No description provided for @selfMessageBodyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Court, avec des mots simples, comme si vous parliez à vous-même au pire moment.'**
+  String get selfMessageBodyHint;
+
+  /// No description provided for @selfMessageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get selfMessageTitle;
+
+  /// No description provided for @selfMessageTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif. S\'affiche sous l\'enregistrement pendant la crise.'**
+  String get selfMessageTitleHint;
+
+  /// No description provided for @deleteSelfMessageQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce message ?'**
+  String get deleteSelfMessageQuestion;
+
+  /// No description provided for @stopRecording.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get stopRecording;
+
+  /// No description provided for @recordAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommencer'**
+  String get recordAgain;
+
+  /// No description provided for @filmAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refilmer'**
+  String get filmAgain;
+
+  /// No description provided for @switchCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de caméra'**
+  String get switchCamera;
+
+  /// No description provided for @recordLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes, plural, =1{1 minute au plus.} other{{minutes} minutes au plus.}}'**
+  String recordLimit(int minutes);
+
+  /// No description provided for @microphoneDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuge n\'a pas accès au micro. Autorisez-le dans les réglages.'**
+  String get microphoneDenied;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuge n\'a pas accès à la caméra ou au micro. Autorisez-les dans les réglages.'**
+  String get cameraDenied;
+
+  /// No description provided for @noCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune caméra trouvée.'**
+  String get noCamera;
+
+  /// No description provided for @recordingFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'enregistrement n\'a pas marché : {error}'**
+  String recordingFailed(String error);
+
+  /// No description provided for @videoUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les vidéos se lisent sur le téléphone ou dans la version web, pas sur cet ordinateur.'**
+  String get videoUnavailable;
+
+  /// No description provided for @play.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @nextMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message suivant'**
+  String get nextMessage;
+
+  /// No description provided for @previousMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précédent'**
+  String get previousMessage;
+
+  /// No description provided for @messagePosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'{index} sur {count}'**
+  String messagePosition(int index, int count);
+
+  /// No description provided for @film.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filmer'**
+  String get film;
 }
 
 class _AppLocalizationsDelegate

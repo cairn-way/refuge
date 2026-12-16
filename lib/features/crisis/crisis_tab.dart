@@ -100,9 +100,7 @@ class CrisisTab extends ConsumerWidget {
           const SizedBox(height: 8),
           const TodayCheck(),
           const AfterCrisisCard(),
-          SectionTitle(l10n.calendar),
-          Text(l10n.calendarHint, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 8),
+          SectionTitle(l10n.calendar, info: l10n.calendarHint),
           const CrisisCalendar(),
           const SleepSection(),
           const SizedBox(height: 16),
@@ -145,7 +143,7 @@ class _CrisisHistory extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (entries.length >= minEntriesForPatterns) ...[
-          SectionTitle(l10n.patterns),
+          SectionTitle(l10n.patterns, info: l10n.patternsNote),
           for (final t in top)
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -166,8 +164,6 @@ class _CrisisHistory extends StatelessWidget {
               l10n.averageLoad(decimal.format(load), decimal.format(fatigue)),
             ),
           ],
-          const SizedBox(height: 4),
-          Text(l10n.patternsNote, style: theme.textTheme.bodySmall),
         ],
         SectionTitle(l10n.history),
         if (entries.isEmpty) Text(l10n.noCrisisYet),

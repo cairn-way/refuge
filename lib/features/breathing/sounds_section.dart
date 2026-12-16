@@ -18,9 +18,7 @@ class SoundsSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(l10n.ambientSounds),
-        Text(l10n.soundsIntro, style: theme.textTheme.bodyMedium),
-        const SizedBox(height: 12),
+        SectionTitle(l10n.ambientSounds, info: l10n.soundsIntro),
         Wrap(
           spacing: 8,
           runSpacing: 8,

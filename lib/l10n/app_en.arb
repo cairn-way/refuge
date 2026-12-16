@@ -472,5 +472,6 @@
   "previousMessage": "Previous",
   "messagePosition": "{index} of {count}",
   "film": "Film",
-  "howItWorks": "How it works"
+  "howItWorks": "How it works",
+  "moreInfo": "More information"
 }

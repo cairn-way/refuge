@@ -45,15 +45,64 @@ class _PageBodyState extends State<PageBody> {
 }
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key});
+  const SectionTitle(this.text, {super.key, this.info});
 
   final String text;
 
+  /// A note on how to read the section, opened from an icon beside the title.
+  final String? info;
+
   @override
   Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleMedium;
     return Padding(
-      padding: const EdgeInsets.only(top: 24, bottom: 8),
-      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+      padding: EdgeInsets.only(top: info == null ? 24 : 12, bottom: 8),
+      child: info == null
+          ? Text(text, style: style)
+          : Row(
+              children: [
+                Flexible(child: Text(text, style: style)),
+                InfoButton(title: text, text: info!),
+              ],
+            ),
+    );
+  }
+}
+
+class InfoButton extends StatelessWidget {
+  const InfoButton({super.key, required this.text, this.title});
+
+  final String text;
+  final String? title;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: AppLocalizations.of(context).moreInfo,
+      icon: const Icon(Icons.info_outline, size: 20),
+      onPressed: () => showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        builder: (context) {
+          final theme = Theme.of(context);
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (title case final title?) ...[
+                    Text(title, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                  ],
+                  Text(text, style: theme.textTheme.bodyLarge),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

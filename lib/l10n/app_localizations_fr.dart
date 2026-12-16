@@ -1769,4 +1769,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get howItWorks => 'Comment ça marche';
+
+  @override
+  String get moreInfo => 'En savoir plus';
 }

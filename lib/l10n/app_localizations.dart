@@ -2951,6 +2951,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Comment ça marche'**
   String get howItWorks;
+
+  /// No description provided for @moreInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'En savoir plus'**
+  String get moreInfo;
 }
 
 class _AppLocalizationsDelegate

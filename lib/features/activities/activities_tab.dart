@@ -156,26 +156,30 @@ class _ActivityLists extends StatelessWidget {
           ),
         if (done.isNotEmpty) ...[
           SectionTitle(l10n.doneActivities),
-          for (final a in done)
-            dismissible(
-              a,
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  Icons.check_circle,
-                  color: theme.colorScheme.primary,
+          ShortList(
+            children: [
+              for (final a in done)
+                dismissible(
+                  a,
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      Icons.check_circle,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(a.title),
+                    subtitle: Text(
+                      [
+                        formatDate(context, a.doneAt!),
+                        if (a.pleasure != null && a.mastery != null)
+                          l10n.pleasureMastery(a.pleasure!, a.mastery!),
+                      ].join(', '),
+                    ),
+                    onTap: () => onComplete(a),
+                  ),
                 ),
-                title: Text(a.title),
-                subtitle: Text(
-                  [
-                    formatDate(context, a.doneAt!),
-                    if (a.pleasure != null && a.mastery != null)
-                      l10n.pleasureMastery(a.pleasure!, a.mastery!),
-                  ].join(', '),
-                ),
-                onTap: () => onComplete(a),
-              ),
-            ),
+            ],
+          ),
         ],
       ],
     );

@@ -57,28 +57,34 @@ class ThoughtsTab extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SectionTitle(l10n.problems),
-                  for (final r in sorted)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.lightbulb_outline),
-                      title: Text(
-                        r.problem,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      subtitle: Text(
-                        [
-                          formatDate(context, r.at),
-                          if (r.chosenOption case final o?) o.text,
-                          if (r.solved != null) l10n.solvedScore(r.solved!),
-                        ].join(', '),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () =>
-                          pushPage<void>(context, ProblemEditPage(record: r)),
-                    ),
+                  ShortList(
+                    children: [
+                      for (final r in sorted)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.lightbulb_outline),
+                          title: Text(
+                            r.problem,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text(
+                            [
+                              formatDate(context, r.at),
+                              if (r.chosenOption case final o?) o.text,
+                              if (r.solved != null) l10n.solvedScore(r.solved!),
+                            ].join(', '),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => pushPage<void>(
+                            context,
+                            ProblemEditPage(record: r),
+                          ),
+                        ),
+                    ],
+                  ),
                 ],
               );
             },
@@ -93,27 +99,36 @@ class ThoughtsTab extends ConsumerWidget {
               final sorted = [...records]..sort((a, b) => b.at.compareTo(a.at));
               return Column(
                 children: [
-                  for (final r in sorted)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        r.situation.isEmpty ? r.automaticThought : r.situation,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      subtitle: Text(
-                        [
-                          formatDate(context, r.at),
-                          if (r.emotion.isNotEmpty) r.emotion,
-                          if (r.intensityBefore case final before?)
-                            r.intensityAfter == null
-                                ? '$before'
-                                : l10n.stressChange(before, r.intensityAfter!),
-                        ].join(', '),
-                      ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => _open(context, r),
-                    ),
+                  ShortList(
+                    children: [
+                      for (final r in sorted)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            r.situation.isEmpty
+                                ? r.automaticThought
+                                : r.situation,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text(
+                            [
+                              formatDate(context, r.at),
+                              if (r.emotion.isNotEmpty) r.emotion,
+                              if (r.intensityBefore case final before?)
+                                r.intensityAfter == null
+                                    ? '$before'
+                                    : l10n.stressChange(
+                                        before,
+                                        r.intensityAfter!,
+                                      ),
+                            ].join(', '),
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _open(context, r),
+                        ),
+                    ],
+                  ),
                 ],
               );
             },

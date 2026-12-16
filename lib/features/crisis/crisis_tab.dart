@@ -167,21 +167,26 @@ class _CrisisHistory extends StatelessWidget {
         ],
         SectionTitle(l10n.history),
         if (entries.isEmpty) Text(l10n.noCrisisYet),
-        for (final e in sorted)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(crisisKinds[e.kind]!.of(context)),
-            subtitle: Text(
-              [
-                formatDateTime(context, e.at),
-                for (final t in e.triggers) crisisTriggers[t]?.of(context) ?? t,
-              ].join(', '),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => onOpen(e),
-          ),
+        ShortList(
+          children: [
+            for (final e in sorted)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(crisisKinds[e.kind]!.of(context)),
+                subtitle: Text(
+                  [
+                    formatDateTime(context, e.at),
+                    for (final t in e.triggers)
+                      crisisTriggers[t]?.of(context) ?? t,
+                  ].join(', '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => onOpen(e),
+              ),
+          ],
+        ),
       ],
     );
   }

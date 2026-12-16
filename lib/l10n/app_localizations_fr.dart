@@ -1772,4 +1772,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get moreInfo => 'En savoir plus';
+
+  @override
+  String seeAll(int count) {
+    return 'Tout voir ($count)';
+  }
+
+  @override
+  String get seeLess => 'Voir moins';
 }

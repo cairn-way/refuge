@@ -1538,4 +1538,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notThisTime => 'Not this time';
+
+  @override
+  String get imaginedPlace => 'Imagined safe place';
+
+  @override
+  String get imaginedPlaceEmpty =>
+      'A place, real or made up, where you feel safe, described through your senses. Prepare it while calm and go there a few times before you need it, so that it comes back more easily during a crisis.';
+
+  @override
+  String get imaginedPlaceReady =>
+      'Go there now and then when you are well. It also opens from your crisis plan.';
+
+  @override
+  String get goThere => 'Go there';
+
+  @override
+  String get describePlace => 'Describe it';
+
+  @override
+  String get editPlace => 'Edit';
+
+  @override
+  String get goToImaginedPlace => 'Go to my safe place';
+
+  @override
+  String get placeEditIntro =>
+      'Pick a calm place, real or made up: a room, a beach, a forest, a place that does not exist. Describe what you notice there with each sense, in short sentences. About 4% of people do not see pictures in their mind. If that is you, go through sounds, touch, or what you know about the place. Any field can stay empty.';
+
+  @override
+  String get placeWarningTitle => 'Before you start';
+
+  @override
+  String get placeWarning =>
+      'Pick a place that is not tied to any painful memory, preferably with nobody else in it. In people who have been through trauma, the place can turn and bring memories back. If that happens, open your eyes and stop. The Soothe tab has ways to come back down. For trauma, see a trained professional.';
+
+  @override
+  String get placeName => 'Its name';
+
+  @override
+  String get placeNameHint =>
+      'A word to find it again, for example \"the cabin\".';
+
+  @override
+  String get placeSight => 'What I see';
+
+  @override
+  String get placeSightHint => 'The colours, the light, the shapes around me.';
+
+  @override
+  String get placeSound => 'What I hear';
+
+  @override
+  String get placeSoundHint =>
+      'For example rain on the roof, the wind, or silence.';
+
+  @override
+  String get placeTouch => 'What I feel on my skin';
+
+  @override
+  String get placeTouchHint =>
+      'The temperature, the ground under my feet, a blanket, the air.';
+
+  @override
+  String get placeSmell => 'The smells';
+
+  @override
+  String get placeSmellHint => 'For example wood, grass, bread.';
+
+  @override
+  String get placeGoThere =>
+      'You are going to your safe place. Read each step, then close your eyes if you like and stay there a moment before moving on.';
+
+  @override
+  String placeGoTo(String name) {
+    return 'You are going to your place: $name. Read each step, then close your eyes if you like and stay there a moment before moving on.';
+  }
+
+  @override
+  String get placeYouSee => 'What you see';
+
+  @override
+  String get placeYouHear => 'What you hear';
+
+  @override
+  String get placeYouFeel => 'On your skin';
+
+  @override
+  String get placeYouSmell => 'The smells';
+
+  @override
+  String get placeStay =>
+      'Stay there as long as you like. If the place turns unpleasant, open your eyes and come back here.';
+
+  @override
+  String get placeNext => 'Next';
+
+  @override
+  String get placeDone => 'Done';
 }

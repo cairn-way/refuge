@@ -125,6 +125,7 @@ void main() {
       'behavioural_activation',
       'thought_record',
       'self_compassion',
+      'imagined_place',
     ];
     for (final id in ids) {
       expect(evidenceById(id).references, isNotEmpty, reason: id);

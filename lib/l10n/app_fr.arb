@@ -855,5 +855,41 @@
   "afterCrisisTitle": "Après la crise",
   "afterCrisisBody": "Si vous vous en voulez depuis votre dernière crise, un exercice court propose de vous écrire comme vous écririez à un ami. Il peut remuer. À faire quand vous êtes reposé(e), ou pas du tout. La note sera rangée dans l'onglet Pensées.",
   "afterCrisisTry": "Essayer",
-  "notThisTime": "Pas cette fois"
+  "notThisTime": "Pas cette fois",
+  "imaginedPlace": "Lieu sûr imaginé",
+  "imaginedPlaceEmpty": "Un endroit, réel ou inventé, où vous vous sentez en sécurité, décrit avec vos sens. Préparez-le au calme et allez-y quelques fois avant d'en avoir besoin, pour qu'il revienne plus facilement pendant une crise.",
+  "imaginedPlaceReady": "Allez-y de temps en temps quand vous allez bien. Il s'ouvre aussi depuis votre plan de crise.",
+  "goThere": "Y aller",
+  "describePlace": "Le décrire",
+  "editPlace": "Modifier",
+  "goToImaginedPlace": "Aller dans mon lieu sûr",
+  "placeEditIntro": "Choisissez un endroit calme, réel ou inventé : une pièce, une plage, une forêt, un lieu qui n'existe pas. Décrivez ce que vous y percevez avec chaque sens, en phrases courtes. Environ 4 % des gens ne voient pas d'images dans leur tête. Si c'est votre cas, passez par les sons, le toucher ou ce que vous savez de l'endroit. Chaque champ peut rester vide.",
+  "placeWarningTitle": "Avant de commencer",
+  "placeWarning": "Choisissez un lieu qui n'est lié à aucun souvenir pénible, de préférence sans personne d'autre. Chez des personnes qui ont vécu un traumatisme, le lieu peut se troubler et faire remonter des souvenirs. Si cela arrive, ouvrez les yeux et arrêtez. Il y a de quoi redescendre dans l'onglet Apaiser. Pour un trauma, voyez un professionnel formé.",
+  "placeName": "Son nom",
+  "placeNameHint": "Un mot pour le retrouver, par exemple « la cabane ».",
+  "placeSight": "Ce que je vois",
+  "placeSightHint": "Les couleurs, la lumière, les formes autour de moi.",
+  "placeSound": "Ce que j'entends",
+  "placeSoundHint": "Par exemple la pluie sur le toit, le vent, ou le silence.",
+  "placeTouch": "Ce que je sens sur ma peau",
+  "placeTouchHint": "La température, le sol sous mes pieds, un plaid, l'air.",
+  "placeSmell": "Les odeurs",
+  "placeSmellHint": "Par exemple le bois, l'herbe, le pain.",
+  "placeGoThere": "Vous allez dans votre lieu sûr. Lisez chaque étape, puis fermez les yeux si vous voulez et restez-y un moment avant de passer à la suite.",
+  "placeGoTo": "Vous allez dans votre lieu : {name}. Lisez chaque étape, puis fermez les yeux si vous voulez et restez-y un moment avant de passer à la suite.",
+  "@placeGoTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeYouSee": "Ce que vous voyez",
+  "placeYouHear": "Ce que vous entendez",
+  "placeYouFeel": "Sur votre peau",
+  "placeYouSmell": "Les odeurs",
+  "placeStay": "Restez-y aussi longtemps que vous voulez. Si le lieu devient désagréable, ouvrez les yeux et revenez ici.",
+  "placeNext": "Suivant",
+  "placeDone": "Terminer"
 }

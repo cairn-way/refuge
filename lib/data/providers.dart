@@ -63,6 +63,11 @@ final crisisPlanProvider =
       () => SettingNotifier(c.crisisPlan),
     );
 
+final imaginedPlaceProvider =
+    AsyncNotifierProvider<SettingNotifier<ImaginedPlace>, ImaginedPlace>(
+      () => SettingNotifier(c.imaginedPlace),
+    );
+
 final reminderSettingsProvider =
     AsyncNotifierProvider<SettingNotifier<ReminderSettings>, ReminderSettings>(
       () => SettingNotifier(c.reminders),
@@ -93,6 +98,7 @@ void invalidateStoredData(WidgetRef ref) {
     exposureAttemptsProvider,
     compassionNotesProvider,
     crisisPlanProvider,
+    imaginedPlaceProvider,
     reminderSettingsProvider,
     breathingPreferencesProvider,
     compassionOfferProvider,

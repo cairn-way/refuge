@@ -136,6 +136,7 @@ void main() {
       ),
     );
     await crisisPlan.write(db, const CrisisPlan(safePlace: 'chambre'));
+    await imaginedPlace.write(db, const ImaginedPlace(sound: 'la pluie'));
     await compassionOffer.write(db, CompassionOffer(declinedUpTo: day));
 
     final codec = const BackupCodec(iterations: 1000);
@@ -159,6 +160,7 @@ void main() {
     expect(note.blameBefore, 8);
     expect(note.blameAfter, isNull);
     expect((await crisisPlan.read(copy)).safePlace, 'chambre');
+    expect((await imaginedPlace.read(copy)).sound, 'la pluie');
     expect((await compassionOffer.read(copy)).declinedUpTo, day);
   });
 

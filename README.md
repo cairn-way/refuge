@@ -18,6 +18,7 @@ Refuge is not a medical device and does not replace care.
 | AQ-10 autism screening for adults | recommended by NICE CG142, weaker in specialist clinics (Allison 2012, Ashwood 2016) |
 | Crisis log for meltdowns and shutdowns (functional analysis) | clinical recommendation, no trial (NICE CG142 1.5.3) |
 | Crisis plan: dark, large-text screen with a message to show and a contact to text | clinical practice and lived accounts, no trial (Lewis 2023, Phung 2021) |
+| Imagined safe place, described sense by sense while calm and recalled one sense at a time from the crisis plan | limited, two small lab studies, none in autistic adults (Sun 2025, Drujan 2023, Griessenauer 2026, Dance 2022) |
 | Ambient sounds (waves, rain, stream, wood fire) with a sleep timer | limited (Buxton 2021, Alvarsson 2010, Lynn 2014, Riedy 2021) |
 | Self-compassion writing offered after a logged crisis (what you would tell a friend, then yourself) | limited, one uncontrolled pilot of a full programme in autistic adults (Leary 2007, Shapira 2010, Ferrari 2019, Cai 2024) |
 

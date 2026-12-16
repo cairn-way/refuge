@@ -11,6 +11,8 @@ import 'package:refuge/features/crisis/crisis_calendar.dart';
 import 'package:refuge/features/crisis/crisis_entry_edit_page.dart';
 import 'package:refuge/features/crisis/crisis_plan_edit_page.dart';
 import 'package:refuge/features/crisis/crisis_plan_view.dart';
+import 'package:refuge/features/crisis/imagined_place_edit_page.dart';
+import 'package:refuge/features/crisis/imagined_place_view.dart';
 import 'package:refuge/features/crisis/today_check.dart';
 import 'package:refuge/features/sleep/sleep_section.dart';
 import 'package:refuge/l10n/app_localizations.dart';
@@ -29,6 +31,7 @@ class CrisisTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final plan = ref.watch(crisisPlanProvider).value;
+    final place = ref.watch(imaginedPlaceProvider).value;
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
@@ -57,6 +60,32 @@ class CrisisTab extends ConsumerWidget {
                 ),
               ],
             ),
+          if (place != null) ...[
+            const SizedBox(height: 8),
+            ActionCard(
+              title: l10n.imaginedPlace,
+              body: place.isEmpty
+                  ? l10n.imaginedPlaceEmpty
+                  : l10n.imaginedPlaceReady,
+              actions: [
+                if (!place.isEmpty)
+                  FilledButton.icon(
+                    onPressed: () => openImaginedPlace(context, place),
+                    icon: const Icon(Icons.landscape_outlined),
+                    label: Text(l10n.goThere),
+                  ),
+                OutlinedButton(
+                  onPressed: () => pushPage<void>(
+                    context,
+                    ImaginedPlaceEditPage(place: place),
+                  ),
+                  child: Text(
+                    place.isEmpty ? l10n.describePlace : l10n.editPlace,
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 8),
           const TodayCheck(),
           const AfterCrisisCard(),

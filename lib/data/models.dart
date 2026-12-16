@@ -367,6 +367,42 @@ class CrisisPlan {
   };
 }
 
+/// A place described through each sense, built while calm and recalled in a
+/// crisis.
+class ImaginedPlace {
+  const ImaginedPlace({
+    this.name = '',
+    this.sight = '',
+    this.sound = '',
+    this.touch = '',
+    this.smell = '',
+  });
+
+  factory ImaginedPlace.fromJson(Map<String, Object?> json) => ImaginedPlace(
+    name: json['name'] as String? ?? '',
+    sight: json['sight'] as String? ?? '',
+    sound: json['sound'] as String? ?? '',
+    touch: json['touch'] as String? ?? '',
+    smell: json['smell'] as String? ?? '',
+  );
+
+  final String name;
+  final String sight;
+  final String sound;
+  final String touch;
+  final String smell;
+
+  bool get isEmpty => [sight, sound, touch, smell].every((v) => v.isEmpty);
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'sight': sight,
+    'sound': sound,
+    'touch': touch,
+    'smell': smell,
+  };
+}
+
 /// A day marked without a crisis. Crisis days come from [CrisisEntry].
 class DayCheck implements Entry {
   const DayCheck({required this.day, required this.mood});

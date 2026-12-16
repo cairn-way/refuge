@@ -3767,6 +3767,462 @@ extension CompassionNoteToInsertable on CompassionNote {
   }
 }
 
+class $SelfMessagesTable extends SelfMessages
+    with TableInfo<$SelfMessagesTable, SelfMessage> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SelfMessagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SelfMessageKind, String> kind =
+      GeneratedColumn<String>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<SelfMessageKind>($SelfMessagesTable.$converterkind);
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secondsMeta = const VerificationMeta(
+    'seconds',
+  );
+  @override
+  late final GeneratedColumn<int> seconds = GeneratedColumn<int>(
+    'seconds',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, position, kind, body, seconds];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'self_messages';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SelfMessage> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('seconds')) {
+      context.handle(
+        _secondsMeta,
+        seconds.isAcceptableOrUnknown(data['seconds']!, _secondsMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SelfMessage map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SelfMessage(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      kind: $SelfMessagesTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      seconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seconds'],
+      ),
+    );
+  }
+
+  @override
+  $SelfMessagesTable createAlias(String alias) {
+    return $SelfMessagesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SelfMessageKind, String, String> $converterkind =
+      const EnumNameConverter<SelfMessageKind>(SelfMessageKind.values);
+}
+
+class SelfMessagesCompanion extends UpdateCompanion<SelfMessage> {
+  final Value<String> id;
+  final Value<int> position;
+  final Value<SelfMessageKind> kind;
+  final Value<String> body;
+  final Value<int?> seconds;
+  final Value<int> rowid;
+  const SelfMessagesCompanion({
+    this.id = const Value.absent(),
+    this.position = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.body = const Value.absent(),
+    this.seconds = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SelfMessagesCompanion.insert({
+    required String id,
+    required int position,
+    required SelfMessageKind kind,
+    required String body,
+    this.seconds = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       position = Value(position),
+       kind = Value(kind),
+       body = Value(body);
+  static Insertable<SelfMessage> custom({
+    Expression<String>? id,
+    Expression<int>? position,
+    Expression<String>? kind,
+    Expression<String>? body,
+    Expression<int>? seconds,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (position != null) 'position': position,
+      if (kind != null) 'kind': kind,
+      if (body != null) 'body': body,
+      if (seconds != null) 'seconds': seconds,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SelfMessagesCompanion copyWith({
+    Value<String>? id,
+    Value<int>? position,
+    Value<SelfMessageKind>? kind,
+    Value<String>? body,
+    Value<int?>? seconds,
+    Value<int>? rowid,
+  }) {
+    return SelfMessagesCompanion(
+      id: id ?? this.id,
+      position: position ?? this.position,
+      kind: kind ?? this.kind,
+      body: body ?? this.body,
+      seconds: seconds ?? this.seconds,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(
+        $SelfMessagesTable.$converterkind.toSql(kind.value),
+      );
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (seconds.present) {
+      map['seconds'] = Variable<int>(seconds.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SelfMessagesCompanion(')
+          ..write('id: $id, ')
+          ..write('position: $position, ')
+          ..write('kind: $kind, ')
+          ..write('body: $body, ')
+          ..write('seconds: $seconds, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class _$SelfMessageInsertable implements Insertable<SelfMessage> {
+  SelfMessage _object;
+  _$SelfMessageInsertable(this._object);
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    return SelfMessagesCompanion(
+      id: Value(_object.id),
+      position: Value(_object.position),
+      kind: Value(_object.kind),
+      body: Value(_object.body),
+      seconds: Value(_object.seconds),
+    ).toColumns(false);
+  }
+}
+
+extension SelfMessageToInsertable on SelfMessage {
+  _$SelfMessageInsertable toInsertable() {
+    return _$SelfMessageInsertable(this);
+  }
+}
+
+class $MediaFilesTable extends MediaFiles
+    with TableInfo<$MediaFilesTable, MediaFile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaFilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mimeMeta = const VerificationMeta('mime');
+  @override
+  late final GeneratedColumn<String> mime = GeneratedColumn<String>(
+    'mime',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<Uint8List> bytes = GeneratedColumn<Uint8List>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, mime, bytes];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_files';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaFile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('mime')) {
+      context.handle(
+        _mimeMeta,
+        mime.isAcceptableOrUnknown(data['mime']!, _mimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mimeMeta);
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MediaFile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaFile(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      mime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime'],
+      )!,
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}bytes'],
+      )!,
+    );
+  }
+
+  @override
+  $MediaFilesTable createAlias(String alias) {
+    return $MediaFilesTable(attachedDatabase, alias);
+  }
+}
+
+class MediaFilesCompanion extends UpdateCompanion<MediaFile> {
+  final Value<String> id;
+  final Value<String> mime;
+  final Value<Uint8List> bytes;
+  final Value<int> rowid;
+  const MediaFilesCompanion({
+    this.id = const Value.absent(),
+    this.mime = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaFilesCompanion.insert({
+    required String id,
+    required String mime,
+    required Uint8List bytes,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       mime = Value(mime),
+       bytes = Value(bytes);
+  static Insertable<MediaFile> custom({
+    Expression<String>? id,
+    Expression<String>? mime,
+    Expression<Uint8List>? bytes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (mime != null) 'mime': mime,
+      if (bytes != null) 'bytes': bytes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaFilesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? mime,
+    Value<Uint8List>? bytes,
+    Value<int>? rowid,
+  }) {
+    return MediaFilesCompanion(
+      id: id ?? this.id,
+      mime: mime ?? this.mime,
+      bytes: bytes ?? this.bytes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (mime.present) {
+      map['mime'] = Variable<String>(mime.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<Uint8List>(bytes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaFilesCompanion(')
+          ..write('id: $id, ')
+          ..write('mime: $mime, ')
+          ..write('bytes: $bytes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class _$MediaFileInsertable implements Insertable<MediaFile> {
+  MediaFile _object;
+  _$MediaFileInsertable(this._object);
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    return MediaFilesCompanion(
+      id: Value(_object.id),
+      mime: Value(_object.mime),
+      bytes: Value(_object.bytes),
+    ).toColumns(false);
+  }
+}
+
+extension MediaFileToInsertable on MediaFile {
+  _$MediaFileInsertable toInsertable() {
+    return _$MediaFileInsertable(this);
+  }
+}
+
 class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -3994,6 +4450,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CompassionNotesTable compassionNotes = $CompassionNotesTable(
     this,
   );
+  late final $SelfMessagesTable selfMessages = $SelfMessagesTable(this);
+  late final $MediaFilesTable mediaFiles = $MediaFilesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -4011,6 +4469,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     exposureLadders,
     exposureAttempts,
     compassionNotes,
+    selfMessages,
+    mediaFiles,
     settings,
   ];
   @override
@@ -6830,6 +7290,382 @@ typedef $$CompassionNotesTableProcessedTableManager =
       CompassionNote,
       PrefetchHooks Function()
     >;
+typedef $$SelfMessagesTableCreateCompanionBuilder =
+    SelfMessagesCompanion Function({
+      required String id,
+      required int position,
+      required SelfMessageKind kind,
+      required String body,
+      Value<int?> seconds,
+      Value<int> rowid,
+    });
+typedef $$SelfMessagesTableUpdateCompanionBuilder =
+    SelfMessagesCompanion Function({
+      Value<String> id,
+      Value<int> position,
+      Value<SelfMessageKind> kind,
+      Value<String> body,
+      Value<int?> seconds,
+      Value<int> rowid,
+    });
+
+class $$SelfMessagesTableFilterComposer
+    extends Composer<_$AppDatabase, $SelfMessagesTable> {
+  $$SelfMessagesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<SelfMessageKind, SelfMessageKind, String>
+  get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seconds => $composableBuilder(
+    column: $table.seconds,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SelfMessagesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SelfMessagesTable> {
+  $$SelfMessagesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seconds => $composableBuilder(
+    column: $table.seconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SelfMessagesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SelfMessagesTable> {
+  $$SelfMessagesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<SelfMessageKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<int> get seconds =>
+      $composableBuilder(column: $table.seconds, builder: (column) => column);
+}
+
+class $$SelfMessagesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SelfMessagesTable,
+          SelfMessage,
+          $$SelfMessagesTableFilterComposer,
+          $$SelfMessagesTableOrderingComposer,
+          $$SelfMessagesTableAnnotationComposer,
+          $$SelfMessagesTableCreateCompanionBuilder,
+          $$SelfMessagesTableUpdateCompanionBuilder,
+          (
+            SelfMessage,
+            BaseReferences<_$AppDatabase, $SelfMessagesTable, SelfMessage>,
+          ),
+          SelfMessage,
+          PrefetchHooks Function()
+        > {
+  $$SelfMessagesTableTableManager(_$AppDatabase db, $SelfMessagesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SelfMessagesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SelfMessagesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SelfMessagesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<SelfMessageKind> kind = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<int?> seconds = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SelfMessagesCompanion(
+                id: id,
+                position: position,
+                kind: kind,
+                body: body,
+                seconds: seconds,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int position,
+                required SelfMessageKind kind,
+                required String body,
+                Value<int?> seconds = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SelfMessagesCompanion.insert(
+                id: id,
+                position: position,
+                kind: kind,
+                body: body,
+                seconds: seconds,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SelfMessagesTable, SelfMessage>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SelfMessagesTable,
+                    SelfMessage
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SelfMessagesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SelfMessagesTable,
+      SelfMessage,
+      $$SelfMessagesTableFilterComposer,
+      $$SelfMessagesTableOrderingComposer,
+      $$SelfMessagesTableAnnotationComposer,
+      $$SelfMessagesTableCreateCompanionBuilder,
+      $$SelfMessagesTableUpdateCompanionBuilder,
+      (
+        SelfMessage,
+        BaseReferences<_$AppDatabase, $SelfMessagesTable, SelfMessage>,
+      ),
+      SelfMessage,
+      PrefetchHooks Function()
+    >;
+typedef $$MediaFilesTableCreateCompanionBuilder = MediaFilesCompanion Function({
+  required String id,
+  required String mime,
+  required Uint8List bytes,
+  Value<int> rowid,
+});
+typedef $$MediaFilesTableUpdateCompanionBuilder = MediaFilesCompanion Function({
+  Value<String> id,
+  Value<String> mime,
+  Value<Uint8List> bytes,
+  Value<int> rowid,
+});
+
+class $$MediaFilesTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaFilesTable> {
+  $$MediaFilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mime => $composableBuilder(
+    column: $table.mime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MediaFilesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaFilesTable> {
+  $$MediaFilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mime => $composableBuilder(
+    column: $table.mime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MediaFilesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaFilesTable> {
+  $$MediaFilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get mime =>
+      $composableBuilder(column: $table.mime, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+}
+
+class $$MediaFilesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaFilesTable,
+          MediaFile,
+          $$MediaFilesTableFilterComposer,
+          $$MediaFilesTableOrderingComposer,
+          $$MediaFilesTableAnnotationComposer,
+          $$MediaFilesTableCreateCompanionBuilder,
+          $$MediaFilesTableUpdateCompanionBuilder,
+          (
+            MediaFile,
+            BaseReferences<_$AppDatabase, $MediaFilesTable, MediaFile>,
+          ),
+          MediaFile,
+          PrefetchHooks Function()
+        > {
+  $$MediaFilesTableTableManager(_$AppDatabase db, $MediaFilesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaFilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaFilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MediaFilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> mime = const Value.absent(),
+                Value<Uint8List> bytes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaFilesCompanion(
+                id: id,
+                mime: mime,
+                bytes: bytes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String mime,
+                required Uint8List bytes,
+                Value<int> rowid = const Value.absent(),
+              }) => MediaFilesCompanion.insert(
+                id: id,
+                mime: mime,
+                bytes: bytes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MediaFilesTable, MediaFile>(table),
+                  BaseReferences<_$AppDatabase, $MediaFilesTable, MediaFile>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MediaFilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaFilesTable,
+      MediaFile,
+      $$MediaFilesTableFilterComposer,
+      $$MediaFilesTableOrderingComposer,
+      $$MediaFilesTableAnnotationComposer,
+      $$MediaFilesTableCreateCompanionBuilder,
+      $$MediaFilesTableUpdateCompanionBuilder,
+      (MediaFile, BaseReferences<_$AppDatabase, $MediaFilesTable, MediaFile>),
+      MediaFile,
+      PrefetchHooks Function()
+    >;
 typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   required String key,
   required String value,
@@ -6990,6 +7826,10 @@ class $AppDatabaseManager {
       $$ExposureAttemptsTableTableManager(_db, _db.exposureAttempts);
   $$CompassionNotesTableTableManager get compassionNotes =>
       $$CompassionNotesTableTableManager(_db, _db.compassionNotes);
+  $$SelfMessagesTableTableManager get selfMessages =>
+      $$SelfMessagesTableTableManager(_db, _db.selfMessages);
+  $$MediaFilesTableTableManager get mediaFiles =>
+      $$MediaFilesTableTableManager(_db, _db.mediaFiles);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
 }

@@ -126,6 +126,7 @@ void main() {
       'thought_record',
       'self_compassion',
       'imagined_place',
+      'self_messages',
     ];
     for (final id in ids) {
       expect(evidenceById(id).references, isNotEmpty, reason: id);

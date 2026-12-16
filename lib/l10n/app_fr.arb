@@ -891,5 +891,64 @@
   "placeYouSmell": "Les odeurs",
   "placeStay": "Restez-y aussi longtemps que vous voulez. Si le lieu devient désagréable, ouvrez les yeux et revenez ici.",
   "placeNext": "Suivant",
-  "placeDone": "Terminer"
+  "placeDone": "Terminer",
+  "selfMessages": "Messages pour moi",
+  "mySelfMessages": "Mes messages",
+  "selfMessagesIntro": "Pendant une crise, les mêmes pensées tournent en boucle et le recul disparaît. Un jour calme, écrivez, enregistrez ou filmez ce que vous aurez besoin d'entendre à ce moment-là. Pendant la crise, ils s'ouvrent depuis le plan, un par un, dans l'ordre de cette liste.",
+  "selfMessagesIdeas": "Quelques idées : « Ce que j'ai perçu n'est pas forcément la réalité. » « Je n'ai rien à régler maintenant. » « Ça passe toujours, même si je n'y crois pas sur le moment. » « Je relirai la situation demain, reposé(e). »",
+  "selfMessagesLoopTitle": "Une fois, pas en boucle",
+  "selfMessagesLoop": "Lisez ou écoutez vos messages une fois, puis passez à ce que dit votre plan. Les rejouer sans arrêt pour se rassurer entretient l'anxiété au lieu de la calmer. Si vous vous surprenez à le faire, fermez l'écran et changez d'activité.",
+  "noSelfMessage": "Aucun message pour l'instant.",
+  "reorderHint": "Faites glisser un message pour changer l'ordre.",
+  "addTextMessage": "Écrire",
+  "addAudioMessage": "Enregistrer ma voix",
+  "addVideoMessage": "Me filmer",
+  "textMessage": "Message écrit",
+  "audioMessage": "Message audio",
+  "videoMessage": "Message vidéo",
+  "selfMessageBody": "Message",
+  "selfMessageBodyHint": "Court, avec des mots simples, comme si vous parliez à vous-même au pire moment.",
+  "selfMessageTitle": "Titre",
+  "selfMessageTitleHint": "Facultatif. S'affiche sous l'enregistrement pendant la crise.",
+  "deleteSelfMessageQuestion": "Supprimer ce message ?",
+  "stopRecording": "Arrêter",
+  "recordAgain": "Recommencer",
+  "filmAgain": "Refilmer",
+  "switchCamera": "Changer de caméra",
+  "recordLimit": "{minutes, plural, =1{1 minute au plus.} other{{minutes} minutes au plus.}}",
+  "@recordLimit": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "microphoneDenied": "Refuge n'a pas accès au micro. Autorisez-le dans les réglages.",
+  "cameraDenied": "Refuge n'a pas accès à la caméra ou au micro. Autorisez-les dans les réglages.",
+  "noCamera": "Aucune caméra trouvée.",
+  "recordingFailed": "L'enregistrement n'a pas marché : {error}",
+  "@recordingFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "videoUnavailable": "Les vidéos se lisent sur le téléphone ou dans la version web, pas sur cet ordinateur.",
+  "play": "Lire",
+  "pause": "Pause",
+  "nextMessage": "Message suivant",
+  "previousMessage": "Précédent",
+  "messagePosition": "{index} sur {count}",
+  "@messagePosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "film": "Filmer"
 }

@@ -14,6 +14,7 @@ import 'package:refuge/features/crisis/crisis_plan_view.dart';
 import 'package:refuge/features/crisis/imagined_place_edit_page.dart';
 import 'package:refuge/features/crisis/imagined_place_view.dart';
 import 'package:refuge/features/crisis/today_check.dart';
+import 'package:refuge/features/self_messages/self_messages_page.dart';
 import 'package:refuge/features/sleep/sleep_section.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
@@ -32,6 +33,7 @@ class CrisisTab extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final plan = ref.watch(crisisPlanProvider).value;
     final place = ref.watch(imaginedPlaceProvider).value;
+    final messages = ref.watch(selfMessagesProvider).value ?? const [];
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
@@ -45,9 +47,11 @@ class CrisisTab extends ConsumerWidget {
           if (plan != null)
             ActionCard(
               title: l10n.crisisPlan,
-              body: plan.isEmpty ? l10n.crisisPlanEmpty : l10n.crisisPlanReady,
+              body: plan.isEmpty && messages.isEmpty
+                  ? l10n.crisisPlanEmpty
+                  : l10n.crisisPlanReady,
               actions: [
-                if (!plan.isEmpty)
+                if (!plan.isEmpty || messages.isNotEmpty)
                   FilledButton.icon(
                     onPressed: () => openCrisisPlan(context, plan),
                     icon: const Icon(Icons.shield_outlined),
@@ -57,6 +61,11 @@ class CrisisTab extends ConsumerWidget {
                   onPressed: () =>
                       pushPage<void>(context, CrisisPlanEditPage(plan: plan)),
                   child: Text(plan.isEmpty ? l10n.writePlan : l10n.editPlan),
+                ),
+                OutlinedButton(
+                  onPressed: () =>
+                      pushPage<void>(context, const SelfMessagesPage()),
+                  child: Text(l10n.selfMessages),
                 ),
               ],
             ),

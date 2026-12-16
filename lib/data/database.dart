@@ -168,6 +168,20 @@ class CompassionNotes extends Table with EntryColumns {
   IntColumn get blameAfter => integer().nullable()();
 }
 
+@UseRowClass(SelfMessage, generateInsertable: true)
+class SelfMessages extends Table with EntryColumns {
+  IntColumn get position => integer()();
+  TextColumn get kind => textEnum<SelfMessageKind>()();
+  TextColumn get body => text()();
+  IntColumn get seconds => integer().nullable()();
+}
+
+@UseRowClass(MediaFile, generateInsertable: true)
+class MediaFiles extends Table with EntryColumns {
+  TextColumn get mime => text()();
+  BlobColumn get bytes => blob()();
+}
+
 class Settings extends Table {
   TextColumn get key => text()();
   TextColumn get value => text()();
@@ -189,6 +203,8 @@ class Settings extends Table {
     ExposureLadders,
     ExposureAttempts,
     CompassionNotes,
+    SelfMessages,
+    MediaFiles,
     Settings,
   ],
 )
@@ -196,7 +212,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -206,6 +222,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.exposureAttempts);
       },
       from2To3: (m, schema) => m.createTable(schema.compassionNotes),
+      from3To4: (m, schema) async {
+        await m.createTable(schema.selfMessages);
+        await m.createTable(schema.mediaFiles);
+      },
     ),
   );
 

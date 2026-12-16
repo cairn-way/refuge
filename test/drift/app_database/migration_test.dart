@@ -11,6 +11,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -104,6 +105,28 @@ void main() {
           ),
         ]);
         expect(await newDb.select(newDb.compassionNotes).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v3 to v4 keeps the existing rows', () async {
+    const settings = [
+      v3.SettingsData(key: 'crisis_plan', value: '{"safePlace":"chambre"}'),
+    ];
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 3,
+      newVersion: 4,
+      createOld: v3.DatabaseAtV3.new,
+      createNew: v4.DatabaseAtV4.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) => batch.insertAll(oldDb.settings, settings),
+      validateItems: (newDb) async {
+        expect(await newDb.select(newDb.settings).get(), const [
+          v4.SettingsData(key: 'crisis_plan', value: '{"safePlace":"chambre"}'),
+        ]);
+        expect(await newDb.select(newDb.selfMessages).get(), isEmpty);
+        expect(await newDb.select(newDb.mediaFiles).get(), isEmpty);
       },
     );
   });

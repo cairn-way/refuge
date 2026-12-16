@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:refuge/core/dates.dart';
 
@@ -314,6 +316,77 @@ class BreathingPreferences {
     'view': view.name,
     'vibrate': vibrate,
     'voice': voice,
+  };
+}
+
+enum SelfMessageKind { text, audio, video }
+
+/// Something said to oneself on a calm day, to read or hear during a crisis.
+/// A recording is kept apart, in a [MediaFile] with the same id, so that the
+/// list loads without it.
+class SelfMessage implements Entry {
+  const SelfMessage({
+    required this.id,
+    required this.position,
+    required this.kind,
+    required this.body,
+    this.seconds,
+  });
+
+  factory SelfMessage.fromJson(Map<String, Object?> json) => SelfMessage(
+    id: json['id'] as String,
+    position: json['position'] as int,
+    kind: SelfMessageKind.values.byName(json['kind'] as String),
+    body: json['body'] as String,
+    seconds: json['seconds'] as int?,
+  );
+
+  @override
+  final String id;
+  final int position;
+  final SelfMessageKind kind;
+
+  /// The message itself, or the title of a recording.
+  final String body;
+  final int? seconds;
+
+  SelfMessage movedTo(int position) => SelfMessage(
+    id: id,
+    position: position,
+    kind: kind,
+    body: body,
+    seconds: seconds,
+  );
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'position': position,
+    'kind': kind.name,
+    'body': body,
+    'seconds': seconds,
+  };
+}
+
+class MediaFile implements Entry {
+  const MediaFile({required this.id, required this.mime, required this.bytes});
+
+  factory MediaFile.fromJson(Map<String, Object?> json) => MediaFile(
+    id: json['id'] as String,
+    mime: json['mime'] as String,
+    bytes: base64Decode(json['bytes'] as String),
+  );
+
+  @override
+  final String id;
+  final String mime;
+  final Uint8List bytes;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'mime': mime,
+    'bytes': base64Encode(bytes),
   };
 }
 

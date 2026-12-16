@@ -21,6 +21,7 @@ Refuge is not a medical device and does not replace care.
 | Imagined safe place, described sense by sense while calm and recalled one sense at a time from the crisis plan | limited, two small lab studies, none in autistic adults (Sun 2025, Drujan 2023, Griessenauer 2026, Dance 2022) |
 | Ambient sounds (waves, rain, stream, wood fire) with a sleep timer | limited (Buxton 2021, Alvarsson 2010, Lynn 2014, Riedy 2021) |
 | Self-compassion writing offered after a logged crisis (what you would tell a friend, then yourself) | limited, one uncontrolled pilot of a full programme in autistic adults (Leary 2007, Shapira 2010, Ferrari 2019, Cai 2024) |
+| Messages to oneself for a crisis, written, spoken or filmed on a calm day, opened from the crisis plan | limited, from complete crisis tools set up with a clinician (Bryan 2017, Bush 2017), not tested on their own |
 
 Full references are in `lib/content/evidence.dart` and on the in-app Sources page.
 
@@ -45,9 +46,17 @@ dart run tool/voice_assets.dart            # every line
 dart run tool/voice_assets.dart release    # only the lines named
 ```
 
+## Recorded messages
+
+The messages to oneself can be recordings. A voice is recorded with [record](https://pub.dev/packages/record) on every platform. On Linux that plugin runs `parecord` and `ffmpeg`, which have to be installed (`pulseaudio-utils` and `ffmpeg` on Ubuntu). The Flatpak has neither, so recording fails there with a message. A video is filmed with [camera](https://pub.dev/packages/camera), which works on Android, iOS and the web only. [video_player](https://pub.dev/packages/video_player) plays it on Android, iOS, macOS and the web. Linux and Windows show a line instead: the one plugin that plays video there ships a closed-source library.
+
+A voice lasts 3 minutes at most and a video 1 minute (medium resolution), since both are kept in the database and in every backup. This is what the `CAMERA` and `RECORD_AUDIO` permissions are for on Android.
+
 ## Data
 
 Everything stays on the device, in a SQLite database (drift) encrypted with SQLite3MultipleCiphers. The 256-bit key is generated on first launch and kept by `flutter_secure_storage`: Keystore on Android, Keychain on macOS and iOS, libsecret on Linux, Credential Manager on Windows. Android cloud backup and the transfer to a new phone are off, since the database would arrive without its key. There is no account, server or analytics.
+
+Recordings are stored in the database too. The players can only read files, so a recording is written to a `refuge-media` folder in the app's cache while it plays, and deleted afterwards. The folder is emptied at each launch, in case the app was stopped in between. The plugins also record into that folder first, and the file is deleted once it has been read into the database.
 
 The key is never replaced while a database exists. On Android the plugin is told not to erase its storage when the Keystore fails (`resetOnError: false`). If the key or the database cannot be read, Refuge opens on a recovery screen, with the help lines still in reach. It offers to try again, to restore a backup file or to start over. The last two move the database into a `set-aside-<date>` folder next to it and never delete it.
 

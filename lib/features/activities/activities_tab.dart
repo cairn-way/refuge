@@ -123,9 +123,7 @@ class _ActivityLists extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (best.isNotEmpty) ...[
-          SectionTitle(l10n.whatHelped),
-          Text(l10n.whatHelpedHint, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 4),
+          SectionTitle(l10n.whatHelped, info: l10n.whatHelpedHint),
           for (final a in best)
             ListTile(
               contentPadding: EdgeInsets.zero,

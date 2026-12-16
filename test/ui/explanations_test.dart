@@ -35,4 +35,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining(intro), findsOneWidget);
   });
+
+  testWidgets('a section note opens from the icon beside its title', (
+    tester,
+  ) async {
+    const note = 'Des sons de nature pour se poser';
+    await tester.pumpWidget(testApp(testDatabase()));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining(note), findsNothing);
+    await tester.scrollUntilVisible(find.byTooltip('En savoir plus'), 200);
+    await tester.tap(find.byTooltip('En savoir plus'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(note), findsOneWidget);
+  });
 }

@@ -71,16 +71,20 @@ class _History extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (changes.length >= _minSessionsForAverage) ...[
-          Text(
-            l10n.breathingAverage(
-              formatSignedDecimal(context, mean(changes)!),
-              changes.length,
-            ),
-            style: theme.textTheme.bodyLarge,
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  l10n.breathingAverage(
+                    formatSignedDecimal(context, mean(changes)!),
+                    changes.length,
+                  ),
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ),
+              InfoButton(text: l10n.breathingAverageNote),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(l10n.breathingAverageNote, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 8),
         ],
         for (final s in recent.take(_historyLength))
           ListTile(

@@ -47,11 +47,13 @@ class CrisisTab extends ConsumerWidget {
           if (plan != null)
             ActionCard(
               title: l10n.crisisPlan,
-              body: plan.isEmpty && messages.isEmpty
+              body: plan.isEmpty && messages.isEmpty && (place?.isEmpty ?? true)
                   ? l10n.crisisPlanEmpty
                   : l10n.crisisPlanReady,
               actions: [
-                if (!plan.isEmpty || messages.isNotEmpty)
+                if (!plan.isEmpty ||
+                    messages.isNotEmpty ||
+                    !(place?.isEmpty ?? true))
                   FilledButton.icon(
                     onPressed: () => openCrisisPlan(context, plan),
                     icon: const Icon(Icons.shield_outlined),

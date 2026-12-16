@@ -109,8 +109,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Future<void> _openPlan() async {
     final plan = await ref.read(crisisPlanProvider.future);
     final messages = await ref.read(selfMessagesProvider.future);
+    final place = await ref.read(imaginedPlaceProvider.future);
     if (!mounted) return;
-    if (plan.isEmpty && messages.isEmpty) {
+    if (plan.isEmpty && messages.isEmpty && place.isEmpty) {
       await pushPage<void>(context, CrisisPlanEditPage(plan: plan));
     } else {
       await openCrisisPlan(context, plan);

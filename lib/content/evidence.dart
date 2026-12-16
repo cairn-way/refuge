@@ -256,6 +256,23 @@ const evidence = [
     ],
   ),
   Evidence(
+    id: 'imagined_place',
+    title: Bilingual('Lieu sûr imaginé', 'Imagined safe place'),
+    level: EvidenceLevel.limited,
+    summary: Bilingual(
+      "On décrit au calme un lieu, réel ou inventé, où l'on se sent en sécurité, avec chacun de ses sens, puis on s'y rend en pensée quand ça monte. L'exercice vient des thérapies qui préparent au travail sur le trauma. Pour l'imagerie guidée en général, une méta-analyse d'essais randomisés trouve une baisse de l'anxiété et de la dépression chez des patients atteints de maladies physiques, qui écoutaient un enregistrement pendant au moins cinq jours. Les essais sont petits et leurs résultats très variables. Le lieu sûr lui-même n'a été testé que dans deux études en laboratoire. Après un souvenir triste, chez 54 adultes, il a fait remonter l'humeur positive mieux que la rumination, mais pas baisser l'humeur négative. Chez 60 adultes en bonne santé, il a détendu, et le montrer en réalité virtuelle n'a rien ajouté. Des réfugiés traumatisés qui s'entraînaient seuls avec des enregistrements l'ont préféré aux autres exercices, dans une étude sans groupe témoin. Il n'a été étudié ni chez les adultes autistes, ni en pleine crise. Environ 4 % des gens ont peu ou pas d'images mentales, et ils rapportent plus souvent des traits autistiques. Pour eux, l'exercice passe par les sons et le toucher, ce qui n'a pas été testé.",
+      'While calm, you describe a place, real or made up, where you feel safe, through each of your senses, then you go there in your mind when things build up. The exercise comes from therapies that prepare people for trauma work. For guided imagery in general, a meta-analysis of randomised trials finds lower anxiety and depression in patients with physical illness who listened to a recording for at least five days. The trials are small and their results vary widely. The safe place itself has only been tested in two lab studies. After a sad memory, in 54 adults, it lifted positive mood more than rumination did, but did not lower negative mood more. In 60 healthy adults it was relaxing, and showing it in virtual reality added nothing. Traumatised refugees who practised alone with recordings preferred it to the other exercises, in a study without a control group. It has not been studied in autistic adults, or during a crisis. About 4% of people have little or no mental imagery, and they report autistic traits more often. For them the exercise goes through sounds and touch, which has not been tested.',
+    ),
+    references: [
+      'Sun Y, Deng Q, Yan X, Liu Z. Effect of audio-recorded guided imagery on psychological distress among medical populations: a systematic review and meta-analysis of randomised controlled trials. Cure & Care. 2025;1(1):100009.',
+      'Drujan M, Fallgatter AJ, Batra A, Fuhr K. Imagining a safe place: emotion regulation with detachment intervention. Imagination, Cognition and Personality. 2023;43(1):42-57.',
+      'Griessenauer F, Pfannerstill F, Probst T. AI-generated personalized visualization of the safe place in virtual reality vs traditional safe place imagery: randomized controlled trial. JMIR AI. 2026;5:e82647.',
+      'Zehetmair C, Nagy E, Leetz C, Cranz A, Kindermann D, Reddemann L, Nikendei C. Self-practice of stabilizing and guided imagery techniques for traumatized refugees via digital audio files: qualitative study. Journal of Medical Internet Research. 2020;22(9):e17906.',
+      'Dance CJ, Ipser A, Simner J. The prevalence of aphantasia (imagery weakness) in the general population. Consciousness and Cognition. 2022;97:103243.',
+      'Zeman A. Aphantasia and hyperphantasia: exploring imagery vividness extremes. Trends in Cognitive Sciences. 2024;28(5):467-480.',
+    ],
+  ),
+  Evidence(
     id: 'ambient_sounds',
     title: Bilingual("Sons d'ambiance", 'Ambient sounds'),
     level: EvidenceLevel.limited,

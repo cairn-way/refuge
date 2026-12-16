@@ -150,6 +150,13 @@ const crisisPlan = SettingDocument(
   CrisisPlan(),
 );
 
+const imaginedPlace = SettingDocument(
+  'imagined_place',
+  ImaginedPlace.fromJson,
+  _imaginedPlaceJson,
+  ImaginedPlace(),
+);
+
 const reminders = SettingDocument(
   'reminders',
   ReminderSettings.fromJson,
@@ -175,6 +182,7 @@ Map<String, Object?> _breathingPreferencesJson(BreathingPreferences p) =>
     p.toJson();
 Map<String, Object?> _compassionOfferJson(CompassionOffer o) => o.toJson();
 Map<String, Object?> _crisisPlanJson(CrisisPlan plan) => plan.toJson();
+Map<String, Object?> _imaginedPlaceJson(ImaginedPlace place) => place.toJson();
 Map<String, Object?> _remindersJson(ReminderSettings s) => s.toJson();
 
 final List<EntryCollection> entryCollections = [
@@ -193,6 +201,7 @@ final List<EntryCollection> entryCollections = [
 
 const List<SettingDocument> settingDocuments = [
   crisisPlan,
+  imaginedPlace,
   reminders,
   breathingPreferences,
   compassionOffer,

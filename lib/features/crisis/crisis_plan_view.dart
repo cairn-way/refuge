@@ -1,5 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:refuge/data/models.dart';
+import 'package:refuge/data/providers.dart';
+import 'package:refuge/features/crisis/imagined_place_view.dart';
 import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,21 +10,22 @@ import 'package:url_launcher/url_launcher.dart';
 Future<void> openCrisisPlan(BuildContext context, CrisisPlan plan) =>
     pushInstant<void>(context, CrisisPlanView(plan: plan));
 
-final _bigButton = OutlinedButton.styleFrom(
+final nightButton = OutlinedButton.styleFrom(
   foregroundColor: AppColors.nightText,
   side: const BorderSide(color: AppColors.nightMuted),
   padding: const EdgeInsets.all(20),
   textStyle: const TextStyle(fontSize: 20),
 );
 
-class CrisisPlanView extends StatelessWidget {
+class CrisisPlanView extends ConsumerWidget {
   const CrisisPlanView({super.key, required this.plan});
 
   final CrisisPlan plan;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final place = ref.watch(imaginedPlaceProvider).value;
     Widget section(String title, String body) => Padding(
       padding: const EdgeInsets.only(bottom: 32),
       child: Column(
@@ -64,11 +68,21 @@ class CrisisPlanView extends StatelessWidget {
                 section(l10n.planDoNow, plan.whatHelps),
               if (plan.safePlace.isNotEmpty)
                 section(l10n.planGoTo, plan.safePlace),
+              if (place != null && !place.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
+                  child: OutlinedButton.icon(
+                    style: nightButton,
+                    onPressed: () => openImaginedPlace(context, place),
+                    icon: const Icon(Icons.landscape_outlined),
+                    label: Text(l10n.goToImaginedPlace),
+                  ),
+                ),
               if (plan.messageForOthers.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 32),
                   child: OutlinedButton.icon(
-                    style: _bigButton,
+                    style: nightButton,
                     onPressed: () => pushInstant<void>(
                       context,
                       _MessageScreen(message: plan.messageForOthers),
@@ -81,7 +95,7 @@ class CrisisPlanView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 32),
                   child: OutlinedButton.icon(
-                    style: _bigButton,
+                    style: nightButton,
                     onPressed: () => launchUrl(
                       Uri(
                         scheme: 'sms',

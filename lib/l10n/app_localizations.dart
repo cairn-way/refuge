@@ -2561,6 +2561,180 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Pas cette fois'**
   String get notThisTime;
+
+  /// No description provided for @imaginedPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu sûr imaginé'**
+  String get imaginedPlace;
+
+  /// No description provided for @imaginedPlaceEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un endroit, réel ou inventé, où vous vous sentez en sécurité, décrit avec vos sens. Préparez-le au calme et allez-y quelques fois avant d\'en avoir besoin, pour qu\'il revienne plus facilement pendant une crise.'**
+  String get imaginedPlaceEmpty;
+
+  /// No description provided for @imaginedPlaceReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Allez-y de temps en temps quand vous allez bien. Il s\'ouvre aussi depuis votre plan de crise.'**
+  String get imaginedPlaceReady;
+
+  /// No description provided for @goThere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Y aller'**
+  String get goThere;
+
+  /// No description provided for @describePlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le décrire'**
+  String get describePlace;
+
+  /// No description provided for @editPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get editPlace;
+
+  /// No description provided for @goToImaginedPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller dans mon lieu sûr'**
+  String get goToImaginedPlace;
+
+  /// No description provided for @placeEditIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un endroit calme, réel ou inventé : une pièce, une plage, une forêt, un lieu qui n\'existe pas. Décrivez ce que vous y percevez avec chaque sens, en phrases courtes. Environ 4 % des gens ne voient pas d\'images dans leur tête. Si c\'est votre cas, passez par les sons, le toucher ou ce que vous savez de l\'endroit. Chaque champ peut rester vide.'**
+  String get placeEditIntro;
+
+  /// No description provided for @placeWarningTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant de commencer'**
+  String get placeWarningTitle;
+
+  /// No description provided for @placeWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un lieu qui n\'est lié à aucun souvenir pénible, de préférence sans personne d\'autre. Chez des personnes qui ont vécu un traumatisme, le lieu peut se troubler et faire remonter des souvenirs. Si cela arrive, ouvrez les yeux et arrêtez. Il y a de quoi redescendre dans l\'onglet Apaiser. Pour un trauma, voyez un professionnel formé.'**
+  String get placeWarning;
+
+  /// No description provided for @placeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son nom'**
+  String get placeName;
+
+  /// No description provided for @placeNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un mot pour le retrouver, par exemple « la cabane ».'**
+  String get placeNameHint;
+
+  /// No description provided for @placeSight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que je vois'**
+  String get placeSight;
+
+  /// No description provided for @placeSightHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les couleurs, la lumière, les formes autour de moi.'**
+  String get placeSightHint;
+
+  /// No description provided for @placeSound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que j\'entends'**
+  String get placeSound;
+
+  /// No description provided for @placeSoundHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple la pluie sur le toit, le vent, ou le silence.'**
+  String get placeSoundHint;
+
+  /// No description provided for @placeTouch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que je sens sur ma peau'**
+  String get placeTouch;
+
+  /// No description provided for @placeTouchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La température, le sol sous mes pieds, un plaid, l\'air.'**
+  String get placeTouchHint;
+
+  /// No description provided for @placeSmell.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les odeurs'**
+  String get placeSmell;
+
+  /// No description provided for @placeSmellHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple le bois, l\'herbe, le pain.'**
+  String get placeSmellHint;
+
+  /// No description provided for @placeGoThere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous allez dans votre lieu sûr. Lisez chaque étape, puis fermez les yeux si vous voulez et restez-y un moment avant de passer à la suite.'**
+  String get placeGoThere;
+
+  /// No description provided for @placeGoTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous allez dans votre lieu : {name}. Lisez chaque étape, puis fermez les yeux si vous voulez et restez-y un moment avant de passer à la suite.'**
+  String placeGoTo(String name);
+
+  /// No description provided for @placeYouSee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous voyez'**
+  String get placeYouSee;
+
+  /// No description provided for @placeYouHear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous entendez'**
+  String get placeYouHear;
+
+  /// No description provided for @placeYouFeel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur votre peau'**
+  String get placeYouFeel;
+
+  /// No description provided for @placeYouSmell.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les odeurs'**
+  String get placeYouSmell;
+
+  /// No description provided for @placeStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restez-y aussi longtemps que vous voulez. Si le lieu devient désagréable, ouvrez les yeux et revenez ici.'**
+  String get placeStay;
+
+  /// No description provided for @placeNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get placeNext;
+
+  /// No description provided for @placeDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get placeDone;
 }
 
 class _AppLocalizationsDelegate

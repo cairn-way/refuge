@@ -1766,4 +1766,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get film => 'Filmer';
+
+  @override
+  String get howItWorks => 'Comment ça marche';
 }

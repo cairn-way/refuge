@@ -74,7 +74,7 @@ class SleepPage extends ConsumerWidget {
           return PageBody(
             bottomPadding: fabClearance,
             children: [
-              IntroCard(text: l10n.sleepIntro),
+              IntroCard(text: l10n.sleepIntro, collapsed: entries.isNotEmpty),
               if (summary != null) ...[
                 SectionTitle(l10n.lastTwoWeeks(summary.nights)),
                 Text(

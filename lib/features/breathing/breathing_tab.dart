@@ -18,7 +18,11 @@ class BreathingTab extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return PageBody(
       children: [
-        IntroCard(text: l10n.breatheIntro),
+        IntroCard(
+          text: l10n.breatheIntro,
+          collapsed:
+              ref.watch(breathingSessionsProvider).value?.isNotEmpty ?? false,
+        ),
         const SizedBox(height: 8),
         for (final exercise in soothingExercises)
           Card.outlined(

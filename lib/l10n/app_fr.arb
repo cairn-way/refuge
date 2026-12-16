@@ -950,5 +950,6 @@
       }
     }
   },
-  "film": "Filmer"
+  "film": "Filmer",
+  "howItWorks": "Comment ça marche"
 }

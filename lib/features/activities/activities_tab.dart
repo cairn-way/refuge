@@ -53,7 +53,10 @@ class ActivitiesTab extends ConsumerWidget {
       body: PageBody(
         bottomPadding: fabClearance,
         children: [
-          IntroCard(text: l10n.activitiesIntro),
+          IntroCard(
+            text: l10n.activitiesIntro,
+            collapsed: ref.watch(activitiesProvider).value?.isNotEmpty ?? false,
+          ),
           AsyncBody(
             value: ref.watch(activitiesProvider),
             builder: (activities) => _ActivityLists(

@@ -16,7 +16,12 @@ class MeasureTab extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return PageBody(
       children: [
-        IntroCard(text: l10n.measureIntro),
+        IntroCard(
+          text: l10n.measureIntro,
+          collapsed:
+              ref.watch(questionnaireResultsProvider).value?.isNotEmpty ??
+              false,
+        ),
         const SizedBox(height: 8),
         AsyncBody(
           value: ref.watch(questionnaireResultsProvider),

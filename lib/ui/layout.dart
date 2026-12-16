@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:refuge/l10n/app_localizations.dart';
 import 'package:refuge/ui/smooth_scroll.dart';
 
 const maxContentWidth = 720.0;
@@ -57,17 +58,37 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
-class IntroCard extends StatelessWidget {
-  const IntroCard({super.key, required this.text});
+class IntroCard extends StatefulWidget {
+  const IntroCard({super.key, required this.text, this.collapsed = false});
 
   final String text;
 
+  /// Once the tool has been used, the explanation waits behind a button.
+  final bool collapsed;
+
+  @override
+  State<IntroCard> createState() => _IntroCardState();
+}
+
+class _IntroCardState extends State<IntroCard> {
+  var _open = false;
+
   @override
   Widget build(BuildContext context) {
+    if (widget.collapsed && !_open) {
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () => setState(() => _open = true),
+          icon: const Icon(Icons.info_outline),
+          label: Text(AppLocalizations.of(context).howItWorks),
+        ),
+      );
+    }
     return Card.filled(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+        child: Text(widget.text, style: Theme.of(context).textTheme.bodyMedium),
       ),
     );
   }

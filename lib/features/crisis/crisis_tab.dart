@@ -106,7 +106,11 @@ class CrisisTab extends ConsumerWidget {
           const CrisisCalendar(),
           const SleepSection(),
           const SizedBox(height: 16),
-          IntroCard(text: l10n.crisisIntro),
+          IntroCard(
+            text: l10n.crisisIntro,
+            collapsed:
+                ref.watch(crisisEntriesProvider).value?.isNotEmpty ?? false,
+          ),
           AsyncBody(
             value: ref.watch(crisisEntriesProvider),
             builder: (entries) => _CrisisHistory(

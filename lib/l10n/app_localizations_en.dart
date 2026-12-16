@@ -1767,4 +1767,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreInfo => 'More information';
+
+  @override
+  String seeAll(int count) {
+    return 'See all ($count)';
+  }
+
+  @override
+  String get seeLess => 'See less';
 }

@@ -2957,6 +2957,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'En savoir plus'**
   String get moreInfo;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir ({count})'**
+  String seeAll(int count);
+
+  /// No description provided for @seeLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir moins'**
+  String get seeLess;
 }
 
 class _AppLocalizationsDelegate

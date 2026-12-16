@@ -122,14 +122,18 @@ class SleepPage extends ConsumerWidget {
                 ),
               SectionTitle(l10n.history),
               if (sorted.isEmpty) Text(l10n.noNightYet),
-              for (final e in sorted)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(formatDate(context, e.night)),
-                  subtitle: Text(nightLine(context, e)),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => openSleepEntry(context, entries, e),
-                ),
+              ShortList(
+                children: [
+                  for (final e in sorted)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(formatDate(context, e.night)),
+                      subtitle: Text(nightLine(context, e)),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => openSleepEntry(context, entries, e),
+                    ),
+                ],
+              ),
             ],
           );
         },

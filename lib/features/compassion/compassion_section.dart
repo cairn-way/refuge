@@ -45,28 +45,34 @@ class CompassionSection extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SectionTitle(l10n.compassionNotes),
-                for (final note in sorted)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.favorite_outline),
-                    title: Text(
-                      _title(note),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: Text(
-                      [
-                        formatDate(context, note.at),
-                        if (note.blameBefore case final before?)
-                          note.blameAfter == null
-                              ? '$before'
-                              : l10n.stressChange(before, note.blameAfter!),
-                      ].join(', '),
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () =>
-                        pushPage<void>(context, CompassionEditPage(note: note)),
-                  ),
+                ShortList(
+                  children: [
+                    for (final note in sorted)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.favorite_outline),
+                        title: Text(
+                          _title(note),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        subtitle: Text(
+                          [
+                            formatDate(context, note.at),
+                            if (note.blameBefore case final before?)
+                              note.blameAfter == null
+                                  ? '$before'
+                                  : l10n.stressChange(before, note.blameAfter!),
+                          ].join(', '),
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => pushPage<void>(
+                          context,
+                          CompassionEditPage(note: note),
+                        ),
+                      ),
+                  ],
+                ),
               ],
             );
           },

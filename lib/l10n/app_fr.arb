@@ -952,5 +952,8 @@
   },
   "film": "Filmer",
   "howItWorks": "Comment ça marche",
-  "moreInfo": "En savoir plus"
+  "moreInfo": "En savoir plus",
+  "seeAll": "Tout voir ({count})",
+  "@seeAll": {"placeholders": {"count": {"type": "int"}}},
+  "seeLess": "Voir moins"
 }

@@ -86,20 +86,24 @@ class _History extends StatelessWidget {
             ],
           ),
         ],
-        for (final s in recent.take(_historyLength))
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              exerciseById(s.protocol)?.name.of(context) ?? s.protocol,
-            ),
-            subtitle: Text(formatDateTime(context, s.at)),
-            trailing: s.change == null
-                ? null
-                : Text(
-                    l10n.stressChange(s.stressBefore!, s.stressAfter!),
-                    style: theme.textTheme.titleMedium,
-                  ),
-          ),
+        ShortList(
+          children: [
+            for (final s in recent.take(_historyLength))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  exerciseById(s.protocol)?.name.of(context) ?? s.protocol,
+                ),
+                subtitle: Text(formatDateTime(context, s.at)),
+                trailing: s.change == null
+                    ? null
+                    : Text(
+                        l10n.stressChange(s.stressBefore!, s.stressAfter!),
+                        style: theme.textTheme.titleMedium,
+                      ),
+              ),
+          ],
+        ),
       ],
     );
   }

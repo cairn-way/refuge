@@ -8,4 +8,5 @@ export 'layout.dart';
 export 'note_field.dart';
 export 'routes.dart';
 export 'scale_slider.dart';
+export 'short_list.dart';
 export 'sparkline.dart';

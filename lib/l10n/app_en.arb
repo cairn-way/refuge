@@ -473,5 +473,7 @@
   "messagePosition": "{index} of {count}",
   "film": "Film",
   "howItWorks": "How it works",
-  "moreInfo": "More information"
+  "moreInfo": "More information",
+  "seeAll": "See all ({count})",
+  "seeLess": "See less"
 }

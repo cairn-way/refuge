@@ -37,27 +37,31 @@ class ExposureSection extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SectionTitle(l10n.exposureLadders),
-                for (final ladder in sorted)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.stairs_outlined),
-                    title: Text(
-                      ladder.fear,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: Text(
-                      [
-                        formatDate(context, ladder.at),
-                        l10n.stepCount(ladder.steps.length),
-                      ].join(', '),
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => pushPage<void>(
-                      context,
-                      LadderPage(ladderId: ladder.id),
-                    ),
-                  ),
+                ShortList(
+                  children: [
+                    for (final ladder in sorted)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.stairs_outlined),
+                        title: Text(
+                          ladder.fear,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        subtitle: Text(
+                          [
+                            formatDate(context, ladder.at),
+                            l10n.stepCount(ladder.steps.length),
+                          ].join(', '),
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => pushPage<void>(
+                          context,
+                          LadderPage(ladderId: ladder.id),
+                        ),
+                      ),
+                  ],
+                ),
               ],
             );
           },

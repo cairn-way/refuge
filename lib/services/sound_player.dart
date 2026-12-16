@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:clock/clock.dart';
@@ -20,8 +21,22 @@ abstract interface class LoopPlayer {
   Future<void> dispose();
 }
 
+/// Two players take turns and cross-fade, because a player that loops on its
+/// own goes back to the start after the end and leaves a gap of silence.
 class AudioLoopPlayer implements LoopPlayer {
-  final _player = AudioPlayer();
+  static const crossfade = Duration(seconds: 3);
+  static const _margin = Duration(milliseconds: 500);
+  static const _step = Duration(milliseconds: 50);
+
+  var _current = AudioPlayer();
+  var _next = AudioPlayer();
+  String? _asset;
+  Duration? _length;
+  double _volume = 1;
+  Timer? _handoff;
+  Timer? _fade;
+  final _fading = Stopwatch();
+  var _generation = 0;
 
   // The playback service asks Android for the audio focus, so that it knows
   // when another app takes the sound. The player must not ask a second time.
@@ -29,31 +44,130 @@ class AudioLoopPlayer implements LoopPlayer {
     android: const AudioContextAndroid(audioFocus: AndroidAudioFocus.none),
   );
 
+  bool get _crossfading => _fading.elapsedTicks > 0 || _fading.isRunning;
+
   @override
   Future<void> play(String asset, double volume) async {
-    await _player.stop();
-    await _player.setReleaseMode(ReleaseMode.loop);
-    await _player.play(
-      AssetSource(asset),
-      volume: volume,
-      ctx: _onAndroid ? _focusLeftToService : null,
-    );
+    await stop();
+    final generation = _generation;
+    _asset = asset;
+    _volume = volume;
+    for (final player in [_current, _next]) {
+      if (_onAndroid) await player.setAudioContext(_focusLeftToService);
+      await player.setReleaseMode(ReleaseMode.stop);
+      await player.setSource(AssetSource(asset));
+    }
+    final length = await _current.getDuration();
+    if (generation != _generation) return;
+    if (length == null || length < crossfade * 3) {
+      _length = null;
+      await _current.setReleaseMode(ReleaseMode.loop);
+    } else {
+      _length = length;
+    }
+    await _current.setVolume(volume);
+    await _current.resume();
+    _schedule(Duration.zero);
+  }
+
+  void _schedule(Duration position) {
+    _handoff?.cancel();
+    final length = _length;
+    if (length == null) return;
+    var wait = length - crossfade - _margin - position;
+    if (wait.isNegative) wait = Duration.zero;
+    _handoff = Timer(wait, _handOver);
+  }
+
+  Future<void> _handOver() async {
+    final generation = _generation;
+    await _next.setVolume(0);
+    await _next.resume();
+    if (generation != _generation) return;
+    _fading
+      ..reset()
+      ..start();
+    _fade = Timer.periodic(_step, (_) => _stepFade());
+  }
+
+  Future<void> _stepFade() async {
+    final generation = _generation;
+    final progress = _fading.elapsedMicroseconds / crossfade.inMicroseconds;
+    if (progress < 1) return _applyVolumes(progress);
+    _fade?.cancel();
+    _fading
+      ..stop()
+      ..reset();
+    final outgoing = _current;
+    _current = _next;
+    _next = outgoing;
+    await _current.setVolume(_volume);
+    await outgoing.stop();
+    if (generation == _generation) _schedule(crossfade);
+  }
+
+  // Equal power, so that the two noises do not dip in the middle.
+  Future<void> _applyVolumes(double progress) async {
+    await _current.setVolume(_volume * cos(progress * pi / 2));
+    await _next.setVolume(_volume * sin(progress * pi / 2));
   }
 
   @override
-  Future<void> setVolume(double volume) => _player.setVolume(volume);
+  Future<void> setVolume(double volume) async {
+    _volume = volume;
+    if (_crossfading) {
+      await _applyVolumes(
+        _fading.elapsedMicroseconds / crossfade.inMicroseconds,
+      );
+    } else {
+      await _current.setVolume(volume);
+    }
+  }
 
   @override
-  Future<void> pause() => _player.pause();
+  Future<void> pause() async {
+    _handoff?.cancel();
+    _fade?.cancel();
+    _fading.stop();
+    await _current.pause();
+    if (_crossfading) await _next.pause();
+  }
 
   @override
-  Future<void> resume() => _player.resume();
+  Future<void> resume() async {
+    if (_asset == null) return;
+    if (_crossfading) {
+      _fade?.cancel();
+      await _current.resume();
+      await _next.resume();
+      _fading.start();
+      _fade = Timer.periodic(_step, (_) => _stepFade());
+    } else {
+      await _current.resume();
+      _schedule(await _current.getCurrentPosition() ?? Duration.zero);
+    }
+  }
 
   @override
-  Future<void> stop() => _player.stop();
+  Future<void> stop() async {
+    _generation++;
+    _asset = null;
+    _handoff?.cancel();
+    _fade?.cancel();
+    _fading
+      ..stop()
+      ..reset();
+    await _current.stop();
+    await _next.stop();
+  }
 
   @override
-  Future<void> dispose() => _player.dispose();
+  Future<void> dispose() async {
+    _handoff?.cancel();
+    _fade?.cancel();
+    await _current.dispose();
+    await _next.dispose();
+  }
 }
 
 final loopPlayerProvider = Provider<LoopPlayer>((ref) {
